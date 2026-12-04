@@ -1,0 +1,58 @@
+---
+import Curriculum from './Curriculum.astro';
+import { locales, type Locale } from '../content';
+import type { LessonId } from '../content/curriculum';
+
+interface Props {
+  locale: Locale;
+  lesson: LessonId;
+  home: string;
+}
+
+const { locale, lesson, home } = Astro.props;
+const { copy } = locales[locale];
+const close = { en: 'Close', tr: 'Kapat', fa: 'بستن' }[locale];
+---
+<div class="lesson-contents">
+  <a class="text-link" href={`${home}#curriculum`} data-contents-fallback>{copy.curriculum}</a>
+  <button class="contents-button" type="button" aria-haspopup="dialog" aria-controls="lesson-contents-dialog" data-contents-open hidden>
+    {copy.curriculum}
+  </button>
+  <aside class="lesson-sidebar" aria-labelledby="curriculum-title">
+    <Curriculum locale={locale} current={lesson} />
+  </aside>
+  <dialog id="lesson-contents-dialog" class="contents-drawer" aria-labelledby="curriculum-title">
+    <form method="dialog">
+      <button class="contents-button" autofocus>{close}</button>
+    </form>
+  </dialog>
+</div>
+
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>('[data-contents-open]');
+  const fallback = document.querySelector<HTMLAnchorElement>('[data-contents-fallback]');
+  const drawer = document.querySelector<HTMLDialogElement>('.contents-drawer');
+  const sidebar = document.querySelector<HTMLElement>('.lesson-sidebar');
+  const curriculum = sidebar?.querySelector('section');
+
+  if (trigger && fallback && drawer?.showModal && sidebar && curriculum) {
+    const wide = matchMedia('(min-width: 74rem)');
+    fallback.hidden = true;
+    trigger.hidden = false;
+
+    trigger.addEventListener('click', () => {
+      drawer.append(curriculum);
+      drawer.showModal();
+    });
+
+    drawer.addEventListener('close', () => {
+      sidebar.append(curriculum);
+      if (wide.matches) curriculum.querySelector<HTMLElement>('[aria-current="page"]')?.focus();
+      else trigger.focus();
+    });
+
+    wide.addEventListener('change', () => {
+      if (wide.matches && drawer.open) drawer.close();
+    });
+  }
+</script>

@@ -136,10 +136,40 @@ test('guide explanations and practice evidence remain available without JavaScri
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
   await page.goto('learn/name-inputs-outputs/');
+  await page.setViewportSize({ width: 390, height: 760 });
+  await expect(page.locator('[data-contents-fallback]')).toBeVisible();
+  await expect(page.locator('[data-contents-fallback]')).toHaveAttribute('href', /#curriculum$/);
   await expect(page.locator('[data-activity]')).toBeHidden();
   await page.getByText('Reveal the explanation', { exact: true }).click();
   await expect(page.getByText('The student supplies the time.', { exact: true })).toBeVisible();
   await page.getByText('Check your work', { exact: true }).click();
   await expect(page.locator('[data-learner-task] details p')).toBeVisible();
   await context.close();
+});
+
+test('lesson curriculum adapts from an RTL drawer to a wide sidebar', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto('fa/learn/last-available-seat/');
+  await page.getByRole('checkbox').check();
+
+  const trigger = page.getByRole('button', { name: 'برنامهٔ درسی', exact: true });
+  const drawer = page.getByRole('dialog');
+  await trigger.click();
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole('button', { name: 'بستن' })).toBeFocused();
+  await expect(drawer.locator('progress')).toHaveAttribute('value', '1');
+  await expect(drawer.locator('a[aria-current="page"]')).toBeVisible();
+  const bounds = (await drawer.boundingBox())!;
+  expect(bounds.x + bounds.width).toBeCloseTo(768, 0);
+  await page.keyboard.press('Escape');
+  await expect(drawer).toBeHidden();
+  await expect(trigger).toBeFocused();
+
+  await trigger.click();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(drawer).toBeHidden();
+  await expect(trigger).toBeHidden();
+  const sidebar = page.getByRole('complementary');
+  await expect(sidebar.locator('a[aria-current="page"]')).toBeFocused();
+  await expect(sidebar.locator('progress')).toHaveAttribute('value', '1');
 });

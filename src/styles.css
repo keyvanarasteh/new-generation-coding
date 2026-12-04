@@ -1,3 +1,11 @@
+@font-face {
+  font-family: Vazirmatn;
+  src: url('./assets/fonts/vazirmatn-variable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   font-family: "Avenir Next", Avenir, system-ui, sans-serif;
   color-scheme: light dark;
@@ -32,8 +40,9 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; line-height: 1.65; }
-html[lang="fa"] { font-family: Tahoma, "Geeza Pro", "Segoe UI", system-ui, sans-serif; }
-html[lang="fa"] :is(h1, h2, h3, .eyebrow) { letter-spacing: normal; }
+html[lang="fa"] { font-family: Vazirmatn, Tahoma, "Geeza Pro", "Segoe UI", system-ui, sans-serif; }
+html[lang="fa"] :is(h1, h2, h3, .eyebrow) { letter-spacing: normal; line-height: 1.35; }
+:is(pre, code, kbd, samp) { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 a { color: inherit; }
 a:focus-visible, summary:focus-visible, main:focus-visible {
   outline: 3px solid var(--accent);
@@ -42,7 +51,7 @@ a:focus-visible, summary:focus-visible, main:focus-visible {
 
 h1, h2, h3, p, blockquote { margin: 0; }
 h1, h2, h3 { line-height: 1.22; text-wrap: balance; }
-h1 { font-size: clamp(2.6rem, 6vw, 5rem); letter-spacing: -.06em; line-height: 1.1; }
+h1 { font-size: clamp(2rem, 6vw, 5rem); letter-spacing: -.06em; line-height: 1.1; }
 h2 { font-size: clamp(1.75rem, 3.4vw, 2.8rem); letter-spacing: -.04em; }
 h3 { font-size: 1.2rem; }
 p { color: var(--muted); }
@@ -189,7 +198,79 @@ button:focus-visible, input:focus-visible {
 .lesson-row a { display: inline-flex; align-items: center; min-block-size: 2.75rem; overflow-wrap: anywhere; }
 .lesson-row span { color: var(--accent); font-size: .9rem; font-weight: 700; }
 
-.lesson-back { margin-block-start: .75rem; }
+.lesson-layout { padding-block-start: .75rem; }
+.lesson-body { min-inline-size: 0; }
+.lesson-sidebar { display: none; }
+.lesson-contents a[hidden] { display: none; }
+.contents-button {
+  min-block-size: 2.75rem;
+  padding: .4rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: var(--soft);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.contents-drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline: 0 auto;
+  inline-size: min(100%, 23rem);
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.contents-drawer[open] { display: flex; flex-direction: column; }
+.contents-drawer::backdrop { background: rgb(0 0 0 / 55%); }
+.contents-drawer form {
+  flex: none;
+  display: flex;
+  justify-content: end;
+  padding: .5rem 1rem;
+  padding-block-start: max(.5rem, env(safe-area-inset-top));
+}
+.contents-drawer .curriculum {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+  padding-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  padding-block-end: max(1rem, env(safe-area-inset-bottom));
+  scroll-padding-block: .5rem;
+}
+html:has(.contents-drawer[open]) { overflow: hidden; }
+.lesson-contents #curriculum-title { font-size: 1.3rem; }
+.lesson-contents .lesson-row a[aria-current="page"] { color: var(--accent); font-weight: 750; }
+
+@media (min-width: 74rem) {
+  .lesson-layout {
+    inline-size: min(100% - 3rem, 88rem);
+    display: grid;
+    grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: start;
+  }
+  .lesson-contents { position: sticky; inset-block-start: 1rem; }
+  .lesson-contents > :is(a, button) { display: none; }
+  .lesson-sidebar {
+    display: block;
+    max-block-size: calc(100dvb - 2rem);
+    overflow: auto;
+    scroll-padding-block: 1rem;
+    padding: 1rem .9rem;
+    border: 1px solid var(--line);
+    border-radius: .85rem;
+    background: var(--paper);
+  }
+  .lesson-sidebar .curriculum { padding: 0; border: 0; }
+}
+
 .lesson-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -197,7 +278,7 @@ button:focus-visible, input:focus-visible {
   padding-block: 1.5rem clamp(2rem, 5vw, 4rem);
 }
 
-.lesson-grid h1 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
+.lesson-grid h1 { font-size: clamp(2rem, 5vw, 4.5rem); }
 .lesson-grid h2 { font-size: clamp(1.2rem, 3vw, 1.65rem); }
 .completion { margin-block-start: 1rem; }
 .completion label { display: inline-flex; align-items: center; gap: .55rem; min-block-size: 2.75rem; font-weight: 700; cursor: pointer; }
@@ -210,7 +291,7 @@ button:focus-visible, input:focus-visible {
 
 .micro-guide { padding-block: 1rem 2rem; }
 .micro-header { margin-block-end: clamp(1rem, 4vw, 2.5rem); }
-.micro-header h1 { font-size: clamp(2.2rem, 5vw, 4rem); }
+.micro-header h1 { font-size: clamp(2rem, 5vw, 4rem); }
 .micro-header .lead { max-inline-size: 63ch; margin-block-end: 0; }
 .micro-grid {
   display: grid;
@@ -311,6 +392,12 @@ button:focus-visible, input:focus-visible {
 
 @media (max-width: 48rem) {
   .micro-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 30rem) {
+  .header-content { column-gap: .5rem; }
+  .lesson-navigation { display: grid; }
+  .lesson-navigation a:last-child { margin-inline-start: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .micro-trace li[aria-current="step"], .micro-selection li:last-child { animation: step-in .22s ease-out; }
@@ -438,7 +525,7 @@ html[dir="rtl"] body {
 }
 
 .support-page { padding-block: clamp(1.5rem, 5vw, 4rem); max-inline-size: 49rem; }
-.support-page h1 { font-size: clamp(2.25rem, 5vw, 4rem); }
+.support-page h1 { font-size: clamp(2rem, 5vw, 4rem); }
 .support-page .lead { max-inline-size: 65ch; }
 .support-card {
   padding: clamp(1rem, 4vw, 1.7rem);
@@ -478,7 +565,7 @@ html[dir="rtl"] body {
 .support-actions button:disabled { opacity: .7; cursor: default; }
 .support-actions .secondary-button { background: var(--soft); color: var(--ink); }
 .support-links { padding-inline-start: 1.25rem; }
-.support-links a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+.support-links a { display: inline-flex; align-items: center; min-block-size: 2.75rem; max-inline-size: 100%; overflow-wrap: anywhere; }
 .support-nav a { text-decoration: underline; text-underline-offset: .23em; }
 [data-support-status]:not(:empty) { margin-block-start: .35rem; }
 

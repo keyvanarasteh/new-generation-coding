@@ -20,13 +20,13 @@ The course follows a study-room booking rule from problem statement and flowchar
 
 [Open the course on GitHub Pages](https://keyvanarasteh.github.io/new-generation-coding/)
 
-The static Astro site serves English at `/`, Turkish at `/tr/`, and Persian at `/fa/`. The interface and lesson are translated in each language. Persian uses a right-to-left layout. The site uses semantic HTML, native controls, keyboard focus indicators, and a text equivalent for the diagram. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+The static Astro site serves English at `/`, Turkish at `/tr/`, and Persian at `/fa/`. The interface and lesson are translated in each language. Persian uses a right-to-left layout and self-hosted Vazirmatn. The site uses semantic HTML, native controls, keyboard focus indicators, and a text equivalent for the diagram. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Vazirmatn v33.003](https://github.com/rastikerdar/vazirmatn/releases/tag/v33.003)
 
 ### Curriculum and progress
 
 The course has 33 micro-guides across problem solving, flowcharts and logic, programming foundations, language workshops, DevOps-style planned coding with AI, testing and delivery, and practice projects. Each guide has its own address. Learners can compare outcomes, classify cards, order steps, or trace a process before revealing the explanation. Motion honors the browser’s reduced-motion preference.
 
-Marking a lesson as done updates the curriculum progress meter. Progress is stored in the current browser and restored on later visits, including when switching between English, Turkish, and Persian. Clearing site data resets progress.
+Marking a lesson as done updates the curriculum progress meter. Open **Curriculum** from a lesson on a phone or tablet, or use the sidebar on a wide display. Progress is stored in the current browser and restored on later visits, including when switching between English, Turkish, and Persian. Clearing site data resets progress.
 
 The classification tree lives in `src/content/curriculum.ts` and supports up to six category levels. To add a micro-guide, choose a stable ID, write the three localized versions in the matching file under `src/content/guides/`, and place the ID in the tree. The build validates that each guide appears exactly once and that its activity has corresponding examples in all three languages. Lesson links and completion records use the ID, so you can move a guide to another category without breaking links or progress.
 
@@ -102,3 +102,5 @@ Follow deployments in the [GitHub Actions workflow](https://github.com/keyvanara
 ## License
 
 [Apache License 2.0](LICENSE)
+
+[Vazirmatn · SIL Open Font License 1.1](public/vazirmatn-ofl.txt)

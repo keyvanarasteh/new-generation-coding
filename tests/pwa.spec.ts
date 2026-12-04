@@ -79,6 +79,11 @@ test('unvisited lessons open offline with activities and localized fallback', as
 
   await page.goto('fa/learn/test-boundaries/?offline-test=1');
   await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
+  const font = await page.evaluate(async () => {
+    const faces = await document.fonts.load('400 16px Vazirmatn', 'فارسی');
+    return faces.some((face) => face.status === 'loaded');
+  });
+  expect(font).toBe(true);
   await page.locator('[data-compare]').nth(1).click();
   await expect(page.locator('[data-case-row][data-selected]')).toContainText('قبول');
   await page.getByRole('checkbox').check();

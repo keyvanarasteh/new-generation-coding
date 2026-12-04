@@ -125,7 +125,8 @@ export const legalDocuments: Record<LegalSlug, Record<Locale, Document>> = {
       title: 'License and third-party notices',
       description: 'The project license and the tools used to build and host the site.',
       sections: [
-        ['Course license', 'New Generation Coding is distributed under Apache License 2.0. The repository LICENSE file contains the governing license text.'],
+        ['Course license', 'The original course source and materials are distributed under Apache License 2.0. The repository LICENSE file contains the governing license text.'],
+        ['Persian typography', 'Vazirmatn is provided by the Vazirmatn Project Authors under the SIL Open Font License 1.1. The course serves the font from this site.'],
         ['Build and test tools', 'Astro is distributed under the MIT License. Sharp and Playwright are distributed under Apache License 2.0. These tools have their own dependency notices. GitHub Pages hosts the rendered site, and Qrofessor Core API receives feedback and optional diagnostics under their respective service terms.'],
       ],
     },
@@ -133,7 +134,8 @@ export const legalDocuments: Record<LegalSlug, Record<Locale, Document>> = {
       title: 'Lisans ve üçüncü taraf bildirimleri',
       description: 'Proje lisansı ve sitenin derleme ve barındırma araçları.',
       sections: [
-        ['Ders lisansı', 'Yeni Nesil Kodlama Apache Lisansı 2.0 ile dağıtılır. Geçerli lisans metni depodaki LICENSE dosyasındadır.'],
+        ['Ders lisansı', 'Dersin özgün kaynak kodu ve materyalleri Apache Lisansı 2.0 ile dağıtılır. Geçerli lisans metni depodaki LICENSE dosyasındadır.'],
+        ['Farsça yazı tipi', 'Vazirmatn, Vazirmatn Projesi yazarları tarafından SIL Açık Yazı Tipi Lisansı 1.1 ile sunulur. Yazı tipi bu siteden yüklenir.'],
         ['Derleme ve test araçları', 'Astro MIT Lisansı, Sharp ve Playwright Apache Lisansı 2.0 ile dağıtılır. Araçların bağımlılıkları kendi lisans bildirimlerine sahiptir. GitHub Pages oluşturulan siteyi barındırır. Qrofessor Core API geri bildirim ve isteğe bağlı tanılamaları kendi hizmet koşulları kapsamında alır.'],
       ],
     },
@@ -141,7 +143,8 @@ export const legalDocuments: Record<LegalSlug, Record<Locale, Document>> = {
       title: 'مجوز و اطلاعیه‌های طرف ثالث',
       description: 'مجوز پروژه و ابزارهای ساخت و میزبانی سایت.',
       sections: [
-        ['مجوز دوره', 'برنامه‌نویسی نسل نو تحت مجوز آپاچی ۲٫۰ توزیع می‌شود. متن حاکم مجوز در فایل LICENSE مخزن آمده است.'],
+        ['مجوز دوره', 'کد منبع و مطالب اصلی دوره با مجوز آپاچی ۲٫۰ توزیع می‌شوند. متن حاکم مجوز در فایل LICENSE مخزن آمده است.'],
+        ['قلم فارسی', 'وزیرمتن ساختهٔ پدیدآورندگان پروژهٔ وزیرمتن است و با مجوز آزاد قلم SIL نسخهٔ ۱٫۱ منتشر می‌شود. قلم از همین وب‌سایت بارگیری می‌شود.'],
         ['ابزارهای ساخت و آزمون', 'Astro با مجوز MIT و Sharp و Playwright با مجوز آپاچی ۲٫۰ توزیع می‌شوند. وابستگی‌های آن‌ها اطلاعیه‌های جداگانه دارند. گیت‌هاب پیجز میزبان سایت است و Qrofessor Core API طبق شرایط خدمات خود بازخورد و گزارش اختیاری عیب‌یابی را دریافت می‌کند.'],
       ],
     },

@@ -1,28 +1,33 @@
 ---
 import { locales, type Locale } from '../content';
-import { lessonPath, lessonTitle, type Topic } from '../content/curriculum';
+import { lessonPath, lessonTitle, type LessonId, type Topic } from '../content/curriculum';
 
 interface Props {
   children: Topic['children'];
   locale: Locale;
+  current?: LessonId;
   topLevel?: boolean;
 }
 
-const { children, locale, topLevel = false } = Astro.props;
+const { children, locale, current, topLevel = false } = Astro.props;
 const { copy } = locales[locale];
+
+function containsCurrent(child: Topic | LessonId): boolean {
+  return typeof child === 'string' ? child === current : child.children.some(containsCurrent);
+}
 ---
 <ul class="topic-list">
   {children.map((child, index) => (
     <li>
       {typeof child === 'string' ? (
         <div class="lesson-row">
-          <a href={lessonPath(locale, child)}>{lessonTitle(locale, child)}</a>
+          <a href={lessonPath(locale, child)} aria-current={child === current ? 'page' : undefined}>{lessonTitle(locale, child)}</a>
           <span data-completed={child} hidden>{copy.done}</span>
         </div>
       ) : (
-        <details open={!topLevel || index === 0}>
+        <details open={current ? containsCurrent(child) : !topLevel || index === 0}>
           <summary>{child.title[locale]}</summary>
-          <Astro.self children={child.children} locale={locale} />
+          <Astro.self children={child.children} locale={locale} current={current} />
         </details>
       )}
     </li>

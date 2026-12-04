@@ -1,14 +1,15 @@
 ---
 import { locales, type Locale } from '../content';
-import { curriculum } from '../content/curriculum';
+import { curriculum, type LessonId } from '../content/curriculum';
 import TopicList from './TopicList.astro';
 import PilotPath from './PilotPath.astro';
 
 interface Props {
   locale: Locale;
+  current?: LessonId;
 }
 
-const { locale } = Astro.props;
+const { locale, current } = Astro.props;
 const { copy } = locales[locale];
 ---
 <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title">
@@ -19,7 +20,7 @@ const { copy } = locales[locale];
       <progress aria-labelledby="progress-label"></progress>
     </div>
   </div>
-  <PilotPath locale={locale} />
-  <TopicList children={curriculum} locale={locale} topLevel />
+  {!current && <PilotPath locale={locale} />}
+  <TopicList children={curriculum} locale={locale} current={current} topLevel />
   <p class="storage-warning" data-storage-warning hidden role="status">{copy.storageWarning}</p>
 </section>
