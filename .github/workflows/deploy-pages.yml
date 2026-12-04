@@ -43,6 +43,7 @@ jobs:
         env:
           SITE_BASE: ${{ steps.pages.outcome == 'success' && (steps.pages.outputs.base_path || '/') || '/new-generation-coding/' }}
           SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
+          PAGES_GA4_MEASUREMENT_ID: ${{ steps.pages.outcome == 'success' && vars.PAGES_GA4_MEASUREMENT_ID || '' }}
       - name: Verify the shared language examples
         run: npm run test:examples
       - name: Install Chromium
@@ -51,6 +52,15 @@ jobs:
         run: npm test
         env:
           SITE_BASE: ${{ steps.pages.outcome == 'success' && (steps.pages.outputs.base_path || '/') || '/new-generation-coding/' }}
+      - name: Verify analytics consent with a simulated Google tag
+        run: |
+          npm run build -- --outDir "$TEST_DIST_DIR"
+          npm test -- tests/analytics.spec.ts
+        env:
+          SITE_BASE: /new-generation-coding/
+          SITE_ORIGIN: http://127.0.0.1:4389
+          PAGES_GA4_MEASUREMENT_ID: G-NGCTEST42
+          TEST_DIST_DIR: .astro/ngc-analytics
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

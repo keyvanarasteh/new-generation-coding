@@ -5,6 +5,7 @@ import CourseSplash from './CourseSplash.astro';
 import PwaControls from './PwaControls.astro';
 import PwaHead from './PwaHead.astro';
 import SiteNavigation from './SiteNavigation.astro';
+import AnalyticsConsent from './AnalyticsConsent.astro';
 import { supportCopy } from '../support/copy';
 
 interface Props {
@@ -23,6 +24,7 @@ const localePath = (language: Locale) => `${homePath(language)}${path}`;
 const languages = Object.keys(locales) as Locale[];
 const localizedUrl = (language: Locale) =>
   Astro.site ? new URL(localePath(language), Astro.site).href : localePath(language);
+const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? localizedUrl(locale) : undefined;
 ---
 <!doctype html>
 <html lang={locale} dir={direction}>
@@ -59,6 +61,8 @@ const localizedUrl = (language: Locale) =>
         </div>
       </div>
     </header>
+
+    {analyticsPage && <AnalyticsConsent locale={locale} pageUrl={analyticsPage} />}
 
     <slot />
     <footer class="frame footer">

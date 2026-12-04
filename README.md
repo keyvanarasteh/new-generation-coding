@@ -56,6 +56,18 @@ Settings can capture one sanitized browser diagnostic locally. Capture starts of
 
 Automated submission tests intercept both endpoints. The public API’s preflight can be checked separately without creating a live report.
 
+### Optional Google Analytics
+
+Analytics stays off unless a GitHub Pages release has a configured GA4 web measurement ID and the learner opts in. English, Turkish, and Persian learners can change their choice in **Settings → Optional analytics**. The integration measures canonical home and lesson visits. It skips visits with a query string or fragment and excludes support, settings, legal, and offline pages.
+
+Before enabling it, use a separate GA4 staging property to verify the actual tag requests and page views. In the GA4 web stream, turn off enhanced measurement, Google Signals, advertising personalization, and any Ads or additional tag destinations. In the stream's Google tag settings, also turn off every automatic event detection option and user-provided data capabilities, then publish the tag container; the Enhanced Measurement switch alone does not change them. Agree on the production property's access and retention, and check the sanitized request fields and withdrawal with Google Tag Assistant or GA4 DebugView. [Google page view configuration](https://developers.google.com/analytics/devguides/collection/ga4/views) · [Google Consent Mode](https://developers.google.com/tag-platform/security/concepts/consent-mode)
+
+The integration passes its options with `gtag('set', …)` before `js` because the served tag configures itself on `js` and ignores a repeated `config`.
+
+For production, set the GitHub Actions repository variable `PAGES_GA4_MEASUREMENT_ID` to the approved web stream ID and rerun the Pages workflow. Test a clean browser session before and after consenting. To disable collection for new releases, remove the variable and redeploy. Installed clients receive the new behavior when they apply the site update. Google keeps data already collected according to the property's settings.
+
+The workflow runs a separate fixture build with a simulated tag and a test ID. The fixture is excluded from the Pages artifact and makes no requests to Google.
+
 ### Verify a release
 
 The [shared booking contract](examples/booking/cases.json) supplies the same three cases to the Python, JavaScript, and Go examples. The example checks also verify that the intentionally faulty comparison fails only the zero-seat case. Run the examples with Node.js, Python 3, and Go installed.
