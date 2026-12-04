@@ -15,3 +15,5 @@ Use one activity and one priority label on each open pull request. Keep existing
 | `LOW` | Deferred behind higher priority work |
 
 Open work in rotation as `ACTIVE`. Use `ON-HOLD` for a plan-only draft awaiting implementation. Replace the previous label when activity or priority changes. If migrating older names, use `CRITICAL` in place of `critical` and `PRIORITY-LEVEL-HIGH` in place of `important`.
+
+Contributors without label permissions can leave labeling to a maintainer. Use the [contribution guide](../../CONTRIBUTING.md) to prepare the pull request.
