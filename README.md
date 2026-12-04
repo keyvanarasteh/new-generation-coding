@@ -101,7 +101,7 @@ Follow deployments in the [GitHub Actions workflow](https://github.com/keyvanara
 
 ## Contributing
 
-Start with the [LAT knowledge graph](lat.md/lat.md), [repository instructions](AGENTS.md), and [PR label standards](docs/plans/pr-labels.md).
+Issues and pull requests are welcome, including lesson ideas, translations, accessibility improvements, and code fixes. Start with the [contribution guide](CONTRIBUTING.md), [LAT knowledge graph](lat.md/lat.md), and [PR label standards](docs/plans/pr-labels.md).
 
 ## License
 
