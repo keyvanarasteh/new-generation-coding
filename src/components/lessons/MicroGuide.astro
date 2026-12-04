@@ -3,7 +3,7 @@ import type { Locale } from '../../content';
 import type { Guide } from '../../content/guides/model';
 import { activityCopy } from '../../content/activity-copy';
 import { visualCopy } from '../../content/visual-copy';
-import { lessonPurpose, type LessonId } from '../../content/curriculum';
+import type { LessonId } from '../../content/curriculum';
 import BookingEvidence from './BookingEvidence.astro';
 
 interface Props {
@@ -20,21 +20,15 @@ const isNested = lesson === 'trace-nested-decision';
 const isStateTrace = lesson === 'watch-variable-change' || lesson === 'walk-through-list' || lesson === 'function-input-result';
 const evidence = ['checkable-agent-task', 'read-the-diff', 'first-function-python', 'first-function-javascript', 'first-function-go', 'same-inputs-two-languages'].some((id) => id === lesson);
 const number = new Intl.NumberFormat(locale);
-const [title, concept, scenario, prompt, examples, explanation] = guide.text[locale];
+const [, , scenario, prompt, examples, explanation] = guide.text[locale];
 const ordered = examples.map(([label, outcome], index) => ({ label, outcome, index }));
 const shuffled = [...ordered.slice(1), ordered[0]];
 ---
 <div class="micro-guide">
-  <header class="micro-header">
-    <h1 id="lesson-title">{title}</h1>
-    <p class="lead">{lessonPurpose(locale, lesson)}</p>
-    <p class="micro-concept">{concept}</p>
-  </header>
-
   <div class="micro-grid">
     <div class="micro-context">
       <section aria-labelledby="scenario-title">
-        <h2 id="scenario-title">{labels.scenario}</h2>
+        <h2 id="scenario-title" tabindex="-1">{labels.scenario}</h2>
         <p>{scenario}</p>
       </section>
       {guide.snippets?.map(({ label, source }) => (
@@ -46,7 +40,7 @@ const shuffled = [...ordered.slice(1), ordered[0]];
     </div>
 
     <section class="micro-practice" aria-labelledby="practice-title">
-      <h2 id="practice-title">{labels.practice}</h2>
+      <h2 id="practice-title" tabindex="-1">{labels.practice}</h2>
       <p>{prompt}</p>
       <div class="micro-activity" data-activity={guide.mode} hidden>
         {guide.mode === 'compare' && (

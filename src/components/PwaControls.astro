@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import type { Locale } from '../content';
 import { pwaCopy } from '../pwa/copy';
 
@@ -11,40 +12,22 @@ const { locale, base } = Astro.props;
 const copy = pwaCopy[locale];
 ---
 <div class="pwa-controls" data-course-pwa data-scope={`${base}/`}>
-  <p data-connection-status hidden role="status">{copy.offline}</p>
   <details data-install-options>
-    <summary>{copy.options}</summary>
-    <button type="button" data-install-app hidden>{copy.install}</button>
+    <summary><Icon name="download" /><span>{copy.options}</span><Icon name="chevron" class="disclosure-arrow" /></summary>
+    <button class="contents-button" type="button" data-install-app hidden>{copy.install}</button>
     <p data-install-help>{copy.instructions}</p>
     <p data-offline-ready hidden>{copy.offlineReady}</p>
   </details>
-  <div class="pwa-update" data-update-notice hidden>
-    <p role="status">{copy.update}</p>
-    <button type="button" data-apply-update>{copy.reload}</button>
-  </div>
 </div>
 <script>import '../pwa/client';</script>
 
 <style>
-  .pwa-controls { flex-basis: 100%; }
+  .pwa-controls {
+    flex-basis: 100%;
+    border-block-start: 1px solid var(--line);
+    padding-block-start: .5rem;
+  }
   .pwa-controls details { border: 0; margin: 0; }
-  .pwa-controls summary { width: fit-content; }
+  .pwa-controls summary { inline-size: fit-content; padding-inline: .5rem; }
   .pwa-controls p { max-inline-size: 65ch; padding-block: .25rem; }
-  .pwa-controls button {
-    min-block-size: 2.75rem;
-    padding: .35rem .7rem;
-    font: inherit;
-    font-weight: 650;
-    color: var(--ink);
-    background: var(--soft);
-    border: 1px solid var(--line);
-    border-radius: .4rem;
-    cursor: pointer;
-  }
-  .pwa-update {
-    margin-block: .55rem;
-    padding: .65rem;
-    border-inline-start: .2rem solid var(--accent);
-    background: var(--paper);
-  }
 </style>

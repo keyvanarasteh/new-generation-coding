@@ -2,7 +2,9 @@
 import SiteLayout from './SiteLayout.astro';
 import Curriculum from './Curriculum.astro';
 import Flowchart from './Flowchart.astro';
+import Icon from './Icon.astro';
 import { locales, type Locale } from '../content';
+import { lessonPath } from '../content/curriculum';
 
 interface Props {
   locale: Locale;
@@ -10,40 +12,59 @@ interface Props {
 
 const { locale } = Astro.props;
 const { copy } = locales[locale];
+const stepIcons = ['target', 'branch', 'check'] as const;
 ---
 <SiteLayout locale={locale}>
-    <main id="main" class="frame" tabindex="-1">
-      <section class="hero" aria-labelledby="intro">
+  <main id="main" tabindex="-1">
+    <div class="hero-band">
+      <section class="frame hero" aria-labelledby="intro">
         <div>
           <p class="eyebrow">{copy.methodLabel}</p>
           <h1 id="intro">{copy.intro}</h1>
           <p class="lead">{copy.lead}</p>
-          <a class="primary-link" href="#curriculum">{copy.curriculum}</a>
+          <div class="hero-actions">
+            <a class="primary-link" data-course-start href={lessonPath(locale, 'first-decision')}>
+              <Icon name="arrow" class="directional-icon" /><span>{copy.startLearning}</span>
+            </a>
+            <a class="primary-link" data-course-continue hidden>
+              <Icon name="arrow" class="directional-icon" />
+              <span class="continue-label"><small>{copy.continueLearning}</small><strong data-continue-title></strong></span>
+            </a>
+            <a class="contents-button" href="#curriculum"><Icon name="book" />{copy.curriculum}</a>
+          </div>
         </div>
-        <Flowchart copy={copy} locale={locale} />
+        <details class="hero-preview">
+          <summary>
+            <Icon name="branch" />
+            <span><strong>{copy.lessonTitles['first-decision']}</strong><span>{copy.diagram}</span></span>
+            <Icon name="chevron" class="disclosure-arrow" />
+          </summary>
+          <Flowchart copy={copy} locale={locale} />
+        </details>
       </section>
+    </div>
 
+    <div class="frame">
       <Curriculum locale={locale} />
 
-      <section class="section method" aria-labelledby="method">
-        <div>
-          <h2 id="method">{copy.methodTitle}</h2>
-          <p>{copy.methodBody}</p>
-        </div>
-        <ol class="steps" aria-label={copy.habits}>
-          {copy.steps.map((step) => (
-            <li><strong>{step.title}</strong><p>{step.text}</p></li>
+      <section class="home-method" aria-labelledby="method">
+        <h2 id="method">{copy.methodTitle}</h2>
+        <p>{copy.methodBody}</p>
+        <ol class="method-cards" aria-label={copy.habits}>
+          {copy.steps.map((step, index) => (
+            <li>
+              <span class="icon-badge"><Icon name={stepIcons[index]} /></span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
           ))}
         </ol>
-      </section>
-
-      <section class="section agent" aria-labelledby="agent">
-        <div>
-          <h2 id="agent">{copy.aiTitle}</h2>
+        <details class="home-agent">
+          <summary><Icon name="message" /><span>{copy.aiTitle}</span><Icon name="chevron" class="disclosure-arrow" /></summary>
           <p>{copy.aiBody}</p>
-        </div>
-        <blockquote>{copy.aiPrompt}</blockquote>
+          <blockquote>{copy.aiPrompt}</blockquote>
+        </details>
       </section>
-    </main>
-
+    </div>
+  </main>
 </SiteLayout>

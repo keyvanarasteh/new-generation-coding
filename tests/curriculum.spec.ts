@@ -173,3 +173,105 @@ test('lesson curriculum adapts from an RTL drawer to a wide sidebar', async ({ p
   await expect(sidebar.locator('a[aria-current="page"]')).toBeFocused();
   await expect(sidebar.locator('progress')).toHaveAttribute('value', '1');
 });
+
+test('home cards and the guided sequence work with the keyboard and without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 760 } });
+  try {
+    const page = await context.newPage();
+    for (const [url, start] of [['./', 'Start learning'], ['tr/', 'Öğrenmeye başla'], ['fa/', 'شروع یادگیری']]) {
+      await page.goto(url);
+      await expect(page.getByRole('searchbox')).toHaveCount(0);
+      await expect(page.getByRole('link', { name: start })).toHaveAttribute('href', /learn\/first-decision\/$/);
+      const card = page.locator('.topic-list-root > li > details').first();
+      await expect(card).not.toHaveAttribute('open');
+      await card.locator('summary').first().press('Enter');
+      await expect(card.getByRole('link').first()).toBeVisible();
+      const pilot = page.locator('.pilot-path');
+      await expect(pilot).not.toHaveAttribute('open');
+      await pilot.locator('summary').press('Space');
+      await expect(pilot.getByRole('link').first()).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    }
+  } finally {
+    await context.close();
+  }
+});
+
+test('lesson jumps clear the sticky header and previous and next links remain usable', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 760 });
+  await page.goto('fa/learn/build-room-booking-checker/');
+  const header = page.locator('.site-header');
+  const jump = page.getByRole('navigation', { name: 'رفتن به بخش‌های درس' }).locator('a[href="#task-title"]');
+  await jump.press('Enter');
+  await expect(page).toHaveURL(/#task-title$/);
+  const task = page.locator('#task-title');
+  await expect(task).toBeFocused();
+  const taskBounds = (await task.boundingBox())!;
+  const headerBounds = (await header.boundingBox())!;
+  expect(taskBounds.y).toBeGreaterThanOrEqual(headerBounds.y + headerBounds.height);
+  await expect(page.getByRole('button', { name: 'منو' })).toBeInViewport();
+  await page.locator('.lesson-navigation a').last().click();
+  await expect(page).toHaveURL(/learn\/build-library-checkout-checker\/$/);
+});
+
+test('localized curriculum search opens matches and restores topics when cleared', async ({ page }) => {
+  for (const [prefix, query] of [['', 'last available seat'], ['tr/', 'son boş koltuğu'], ['fa/', 'آخرين صندلي']]) {
+    await page.goto(prefix || './');
+    const search = page.getByRole('searchbox');
+    const curriculum = page.locator('.home-curriculum > .topic-list-root');
+    const firstTopic = curriculum.locator(':scope > li > details').first();
+    await firstTopic.locator(':scope > summary').click();
+    await search.fill(query);
+    await expect(curriculum.getByRole('link')).toHaveCount(1);
+    await expect(curriculum.getByRole('link')).toHaveAttribute('href', /last-available-seat\/$/);
+    await search.fill('zzzxxyy');
+    await expect(curriculum.getByRole('link')).toHaveCount(0);
+    await expect(page.locator('[data-curriculum-search] [role="status"]')).not.toBeEmpty();
+    await search.press('Escape');
+    await expect(firstTopic).toHaveAttribute('open');
+    await expect(curriculum.locator(':scope > li > details[open]')).toHaveCount(1);
+  }
+});
+
+test('the homepage offers the first unfinished lesson in the selected language', async ({ page, context }) => {
+  await page.goto('learn/describe-the-problem/');
+  await page.getByRole('checkbox').check();
+  const home = await context.newPage();
+  await home.goto('fa/');
+  const resume = home.getByRole('link', { name: /ادامهٔ یادگیری/ });
+  await expect(resume).toHaveAttribute('href', /fa\/learn\/name-inputs-outputs\/$/);
+  await page.getByRole('checkbox').uncheck();
+  await expect(resume).toBeHidden();
+  await expect(home.getByRole('link', { name: 'شروع یادگیری' })).toBeVisible();
+});
+
+test('phone navigation is reachable and leaves the footer and lesson anchors unobstructed', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('fa/learn/first-decision/');
+  const bar = page.getByRole('navigation', { name: 'پیمایش اصلی' });
+  const curriculum = bar.getByRole('button', { name: 'برنامهٔ درسی' });
+  await expect(curriculum).toHaveAttribute('aria-expanded', 'false');
+  await expect(bar).toBeInViewport();
+  const target = (await curriculum.boundingBox())!;
+  expect(target.height).toBeGreaterThanOrEqual(44);
+  await curriculum.click();
+  const drawer = page.getByRole('dialog', { name: 'برنامهٔ درسی' });
+  await expect(drawer).toBeVisible();
+  await expect(drawer.locator('[aria-current="page"]')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(curriculum).toBeFocused();
+  await bar.getByRole('link', { name: 'صفحهٔ اصلی دوره' }).click();
+  await bar.getByRole('link', { name: 'برنامهٔ درسی' }).click();
+  await expect(page).toHaveURL(/fa\/#curriculum$/);
+  await expect(page.locator('#curriculum')).toBeFocused();
+  await bar.getByRole('link', { name: 'تنظیمات' }).click();
+  await expect(page).toHaveURL(/fa\/settings\/$/);
+  await expect(bar.getByRole('link', { name: 'تنظیمات' })).toHaveAttribute('aria-current', 'page');
+  await page.keyboard.press('End');
+  await expect(page.locator('.pwa-controls summary')).toBeInViewport();
+  const footer = (await page.locator('footer').boundingBox())!;
+  const bottom = (await bar.boundingBox())!;
+  expect(footer.y + footer.height).toBeLessThanOrEqual(bottom.y);
+  await page.setViewportSize({ width: 1024, height: 720 });
+  await expect(bar).toBeHidden();
+});

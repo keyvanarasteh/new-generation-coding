@@ -62,6 +62,7 @@ test('the site menu opens from the reading edge and links to appearance settings
   await expect(drawer.getByRole('button', { name: 'بستن' })).toBeFocused();
   const bounds = (await drawer.boundingBox())!;
   expect(bounds.x + bounds.width).toBe(width);
+  expect(bounds.height).toBe(844);
   await page.mouse.click(5, 300);
   await expect(drawer).toBeHidden();
   await expect(trigger).toBeFocused();
@@ -77,6 +78,12 @@ test('the site menu opens from the reading edge and links to appearance settings
   const turkishDrawer = page.getByRole('dialog', { name: 'Menü' });
   await expect(turkishDrawer.getByRole('link', { name: 'Geri bildirim' })).toHaveAttribute('aria-current', 'page');
   expect((await turkishDrawer.boundingBox())?.x).toBe(0);
+
+  await page.goto('fa/');
+  await trigger.click();
+  await drawer.locator('a[href$="#curriculum"]').click();
+  await expect(page).toHaveURL(/#curriculum$/);
+  await expect(page.locator('#curriculum')).toBeFocused();
 });
 
 test('feedback requires acknowledgment and retains the draft if delivery is limited', async ({ page }) => {
@@ -193,5 +200,61 @@ test('feedback, settings, and legal documents are localized and linked', async (
     await expect(page.locator('[data-feedback-form]')).toBeVisible();
     await page.goto(prefix + 'settings/');
     await expect(page.locator('[data-diagnostic-settings]')).toBeVisible();
+  }
+});
+
+test('a simultaneous tap inside the drawer does not cancel a backdrop tap', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('learn/first-decision/');
+  const trigger = page.getByRole('button', { name: 'Menu', exact: true });
+  const drawer = page.getByRole('dialog', { name: 'Menu' });
+  await trigger.click();
+
+  const backdropTouch = { pointerId: 1, pointerType: 'touch', clientX: 380, clientY: 250, bubbles: true };
+  await drawer.dispatchEvent('pointerdown', backdropTouch);
+  await drawer.locator('.drawer-header').dispatchEvent('pointerdown', {
+    pointerId: 2, pointerType: 'touch', clientX: 100, clientY: 40, bubbles: true,
+  });
+  await drawer.dispatchEvent('pointerup', backdropTouch);
+  await expect(drawer).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
+test('shared light and dark theme colors meet contrast targets', async ({ page }) => {
+  const pairs = [
+    ['--ink', '--paper', 4.5], ['--ink', '--canvas', 4.5], ['--muted', '--paper', 4.5],
+    ['--muted', '--canvas', 4.5], ['--muted', '--soft', 4.5], ['--accent', '--paper', 4.5],
+    ['--accent', '--canvas', 4.5], ['--accent', '--soft', 4.5], ['--button-text', '--button', 4.5],
+    ['--highlight-ink', '--highlight', 4.5], ['--notice-ink', '--notice-surface', 4.5],
+    ['--control-line', '--paper', 3], ['--control-line', '--canvas', 3],
+  ] as const;
+
+  await page.goto('settings/');
+  for (const theme of ['light', 'dark']) {
+    await page.getByLabel('Color mode').selectOption(theme);
+    const ratios = await page.evaluate((tokens) => {
+      const probe = document.createElement('span');
+      document.body.append(probe);
+      function luminance(token: string) {
+        probe.style.color = `var(${token})`;
+        const rgb = getComputedStyle(probe).color.match(/\d+/g)!.map(Number);
+        return rgb.reduce((sum, channel, index) => {
+          const value = channel / 255;
+          const linear = value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+          return sum + linear * [0.2126, 0.7152, 0.0722][index];
+        }, 0);
+      }
+
+      const result = tokens.map(([foreground, background]) => {
+        const a = luminance(foreground);
+        const b = luminance(background);
+        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      });
+      probe.remove();
+      return result;
+    }, pairs);
+    pairs.forEach(([foreground, background, minimum], index) => {
+      expect(ratios[index], `${theme}: ${foreground} on ${background}`).toBeGreaterThanOrEqual(minimum);
+    });
   }
 });

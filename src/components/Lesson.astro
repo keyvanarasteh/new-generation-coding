@@ -1,11 +1,13 @@
 ---
+import Icon from './Icon.astro';
+import { taskCopy } from '../content/projects';
 import SiteLayout from './SiteLayout.astro';
 import FirstDecision from './lessons/FirstDecision.astro';
 import MicroGuide from './lessons/MicroGuide.astro';
 import LearnerTask from './lessons/LearnerTask.astro';
 import LessonContents from './LessonContents.astro';
 import { locales, type Locale } from '../content';
-import { lessonIds, lessonPath, lessonTitle, type LessonId } from '../content/curriculum';
+import { lessonIds, lessonPath, lessonPurpose, lessonTitle, type LessonId } from '../content/curriculum';
 import { activityCopy } from '../content/activity-copy';
 import { guides } from '../content/guides';
 import { visualCopy } from '../content/visual-copy';
@@ -32,6 +34,16 @@ const next = lessonIds[position + 1];
     <LessonContents locale={locale} lesson={lesson} home={home} />
     <div class="lesson-body">
       <article aria-labelledby="lesson-title">
+        <header class="lesson-heading">
+          <h1 id="lesson-title">{title}</h1>
+          <p class="lead">{lessonPurpose(locale, lesson)}</p>
+          {guide && <p class="lesson-concept">{description}</p>}
+          <nav class="lesson-jumps" aria-label={labels.jumpTo}>
+            <a href="#scenario-title"><Icon name="file" />{labels.scenario}</a>
+            <a href={guide ? '#practice-title' : '#flowchart'}><Icon name="branch" />{guide ? labels.practice : copy.trace}</a>
+            <a href="#task-title"><Icon name="check" />{taskCopy[locale].heading}</a>
+          </nav>
+        </header>
         {guide ? <MicroGuide guide={guide} lesson={lesson} locale={locale} /> : <FirstDecision locale={locale} />}
         {lesson === 'first-decision' && (
           <a class="text-link" href={lessonPath(locale, 'last-available-seat')}>{visualCopy[locale].bookingTransfer}</a>
@@ -46,8 +58,8 @@ const next = lessonIds[position + 1];
         </div>
       </article>
       <nav class="lesson-navigation" aria-label={labels.navigate}>
-        {previous && <a href={lessonPath(locale, previous)}><small>{labels.previousLesson}</small>{lessonTitle(locale, previous)}</a>}
-        {next && <a href={lessonPath(locale, next)}><small>{labels.nextLesson}</small>{lessonTitle(locale, next)}</a>}
+        {previous && <a href={lessonPath(locale, previous)}><small><Icon name="arrow" class="previous-icon" />{labels.previousLesson}</small>{lessonTitle(locale, previous)}</a>}
+        {next && <a href={lessonPath(locale, next)}><small>{labels.nextLesson}<Icon name="arrow" class="directional-icon" /></small>{lessonTitle(locale, next)}</a>}
       </nav>
     </div>
   </main>

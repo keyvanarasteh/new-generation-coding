@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { locales, type Locale } from '../content';
 import { lessonPath, lessonTitle, type LessonId, type Topic } from '../content/curriculum';
 
@@ -16,17 +17,17 @@ function containsCurrent(child: Topic | LessonId): boolean {
   return typeof child === 'string' ? child === current : child.children.some(containsCurrent);
 }
 ---
-<ul class="topic-list">
-  {children.map((child, index) => (
+<ul class:list={['topic-list', topLevel && 'topic-list-root']}>
+  {children.map((child) => (
     <li>
       {typeof child === 'string' ? (
         <div class="lesson-row">
           <a href={lessonPath(locale, child)} aria-current={child === current ? 'page' : undefined}>{lessonTitle(locale, child)}</a>
-          <span data-completed={child} hidden>{copy.done}</span>
+          <span class="lesson-done" data-completed={child} hidden><Icon name="check" /><span class="visually-hidden">{copy.done}</span></span>
         </div>
       ) : (
-        <details open={current ? containsCurrent(child) : !topLevel || index === 0}>
-          <summary>{child.title[locale]}</summary>
+        <details open={current ? containsCurrent(child) : !topLevel}>
+          <summary><Icon name={topLevel ? "book" : "list"} /><span>{child.title[locale]}</span><Icon name="chevron" class="disclosure-arrow" /></summary>
           <Astro.self children={child.children} locale={locale} current={current} />
         </details>
       )}

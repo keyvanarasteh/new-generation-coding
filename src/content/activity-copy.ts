@@ -21,6 +21,7 @@ const en = {
   previousLesson: 'Previous lesson',
   nextLesson: 'Next lesson',
   navigate: 'Lesson navigation',
+  jumpTo: 'Jump within this lesson',
 };
 
 export const activityCopy: Record<Locale, typeof en> = {
@@ -46,6 +47,7 @@ export const activityCopy: Record<Locale, typeof en> = {
     previousLesson: 'Önceki ders',
     nextLesson: 'Sonraki ders',
     navigate: 'Dersler arasında gezinme',
+    jumpTo: 'Ders içi bağlantılar',
   },
   fa: {
     scenario: 'سناریو',
@@ -68,5 +70,6 @@ export const activityCopy: Record<Locale, typeof en> = {
     previousLesson: 'درس قبلی',
     nextLesson: 'درس بعدی',
     navigate: 'پیمایش درس‌ها',
+    jumpTo: 'رفتن به بخش‌های درس',
   },
 };
