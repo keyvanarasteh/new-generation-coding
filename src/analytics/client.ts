@@ -120,6 +120,12 @@ export function initializeAnalytics(panel: HTMLElement) {
       localStorage.setItem(key, value);
     } catch {
       storageFailed = true;
+      // A rejected write must not leave an earlier grant for the next page.
+      try {
+        localStorage.removeItem(key);
+      } catch {
+        // Storage is fully blocked, so no saved grant can be read either.
+      }
     }
     const current = preference();
     if (current === 'granted') loadTag();
