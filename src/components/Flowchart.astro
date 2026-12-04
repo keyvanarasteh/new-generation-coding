@@ -1,0 +1,163 @@
+---
+import type { Copy } from '../content';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+---
+<figure class="flowchart" id="flowchart" tabindex="-1">
+  <figcaption>{copy.diagram} <span aria-hidden="true">/</span> {copy.lessonTitle}</figcaption>
+  <div class="chart" aria-hidden="true">
+    <div class="node terminal">{copy.begin}</div>
+    <div class="connector">↓</div>
+    <div class="node action"><span>{copy.input}</span></div>
+    <div class="connector">↓</div>
+    <div class="decision"><span>{copy.check}</span></div>
+    <div class="fork">
+      <div class="branch">
+        <span class="branch-label">{copy.yes}</span>
+        <div class="connector">↓</div>
+        <div class="node action"><span>{copy.pass}</span></div>
+        <div class="connector">↓</div>
+        <div class="node terminal">{copy.end}</div>
+      </div>
+      <div class="branch">
+        <span class="branch-label">{copy.no}</span>
+        <div class="connector">↓</div>
+        <div class="node action"><span>{copy.retry}</span></div>
+        <div class="connector">↓</div>
+        <div class="node terminal">{copy.end}</div>
+      </div>
+    </div>
+  </div>
+  <p class="visually-hidden">{copy.traceBody} {copy.answer}</p>
+</figure>
+
+<style>
+  .flowchart {
+    margin: 0;
+    min-inline-size: 0;
+    border: 1px solid var(--line);
+    border-radius: 1.15rem;
+    background: var(--paper);
+    box-shadow: 0 12px 32px var(--shadow);
+    overflow: hidden;
+  }
+
+  figcaption {
+    padding: .85rem 1.15rem;
+    border-block-end: 1px solid var(--line);
+    font-size: .875rem;
+    font-weight: 650;
+  }
+
+  figcaption span {
+    color: var(--muted);
+    margin-inline: .2em;
+  }
+
+  .chart {
+    display: grid;
+    justify-items: center;
+    padding: 1.4rem .85rem;
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 16px 16px;
+    font-size: .9375rem;
+  }
+
+  .node {
+    max-inline-size: 100%;
+    padding: .38rem .72rem;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    text-align: center;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+
+  .terminal {
+    min-inline-size: 5rem;
+    border-radius: 4rem;
+  }
+
+  .action { transform: skewX(-8deg); }
+  .action span { display: block; transform: skewX(8deg); }
+  .decision {
+    display: grid;
+    place-items: center;
+    position: relative;
+    isolation: isolate;
+    inline-size: min(100%, 12rem);
+    min-block-size: 5rem;
+    padding: 1.1rem 1.9rem;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .decision::before,
+  .decision::after {
+    position: absolute;
+    z-index: -1;
+    content: '';
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  }
+
+  .decision::before { inset: 0; background: var(--ink); }
+  .decision::after { inset: 2px 3px; background: var(--soft); }
+
+  @media (forced-colors: active) {
+    .decision::before { background: CanvasText; forced-color-adjust: none; }
+    .decision::after { background: Canvas; forced-color-adjust: none; }
+  }
+
+  .connector {
+    color: var(--accent);
+    line-height: 1.35;
+    font-size: 1.15rem;
+    font-weight: 650;
+  }
+
+  .fork {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    inline-size: min(100%, 22rem);
+    padding-block-start: .8rem;
+  }
+
+  .fork::before,
+  .fork::after {
+    position: absolute;
+    content: '';
+  }
+
+  .fork::before {
+    inset-block-start: 0;
+    inset-inline-start: 50%;
+    block-size: .8rem;
+    border-inline-start: 1px solid var(--accent);
+  }
+
+  .fork::after {
+    inset-block-start: .8rem;
+    inset-inline: 25%;
+    border-block-start: 1px solid var(--accent);
+  }
+
+  .branch {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    padding-inline: .35rem;
+  }
+
+  .branch-label {
+    margin-block-start: .3rem;
+    padding-inline: .3rem;
+    background: var(--paper);
+    color: var(--accent);
+    font-weight: 700;
+  }
+</style>
