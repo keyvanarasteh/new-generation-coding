@@ -73,12 +73,15 @@ test('the splash resolves and only marks the first home visit in a tab', async (
 });
 
 test('unvisited lessons open offline with activities and localized fallback', async ({ page, context }) => {
-  await page.goto('./');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('settings/');
   await waitForWorker(page);
+  await page.getByLabel('Color mode').selectOption('dark');
   await context.setOffline(true);
 
   await page.goto('fa/learn/test-boundaries/?offline-test=1');
   await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(19, 26, 22)');
   const font = await page.evaluate(async () => {
     const faces = await document.fonts.load('400 16px Vazirmatn', 'فارسی');
     return faces.some((face) => face.status === 'loaded');

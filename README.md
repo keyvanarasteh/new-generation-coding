@@ -50,7 +50,7 @@ The Astro build generates the legacy ICO, regular and maskable PNG icons, Apple 
 
 ### Feedback, optional diagnostics, and legal notices
 
-The footer links to localized feedback, settings, and legal pages. Public feedback uses `POST https://qrofessor.com/api/public-feedback` and warns learners about possible public visibility before sending. It collects no contact fields or attachments. To contact the maintainer privately, use the email link on the feedback or privacy page.
+The site menu and footer link to localized feedback, settings, and legal pages. The menu opens from the left in English and Turkish and from the right in Persian. In **Settings → Appearance**, choose **System**, **Light**, or **Dark**. The course saves an explicit choice in this browser and applies it across languages and offline pages. Public feedback uses `POST https://qrofessor.com/api/public-feedback` and warns learners about possible public visibility before sending. It collects no contact fields or attachments. To contact the maintainer privately, use the email link on the feedback or privacy page.
 
 Settings can capture one sanitized browser diagnostic locally. Capture starts off. After inspection, the learner can delete the draft or explicitly submit it to `POST https://qrofessor.com/api/telemetry/ingest`. Reports use a stable random request ID for retries. Neither submission path uses credentials, performs a background upload, or uploads raw error messages, stacks, or unrelated browser data. The service worker caches support and legal pages and leaves submissions on the network.
 

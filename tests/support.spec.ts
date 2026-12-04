@@ -18,6 +18,67 @@ async function respond(route: Route, status: number) {
   });
 }
 
+test('appearance follows the system unless a course preference is saved', async ({ page, context }) => {
+  const canvas = page.locator('html');
+  const override = page.locator('[data-theme-override]');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('settings/');
+  const choice = page.getByLabel('Color mode');
+  await expect(choice).toHaveValue('system');
+  await expect(canvas).toHaveCSS('background-color', 'rgb(19, 26, 22)');
+
+  const secondTab = await context.newPage();
+  await secondTab.goto('tr/settings/');
+  await choice.selectOption('light');
+  await expect(canvas).toHaveCSS('background-color', 'rgb(245, 247, 243)');
+  await expect(override).toHaveAttribute('content', '#f5f7f3');
+  await expect(override).not.toHaveAttribute('media');
+  await expect(secondTab.getByLabel('Renk modu')).toHaveValue('light');
+
+  await page.goto('fa/settings/');
+  const persianChoice = page.getByLabel('حالت رنگ');
+  await expect(persianChoice).toHaveValue('light');
+  await persianChoice.selectOption('dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('fa/learn/first-decision/');
+  await expect(canvas).toHaveCSS('background-color', 'rgb(19, 26, 22)');
+
+  await page.goto('fa/settings/');
+  await persianChoice.selectOption('system');
+  await expect(canvas).toHaveCSS('background-color', 'rgb(245, 247, 243)');
+  await expect(override).toHaveAttribute('media', 'not all');
+  await expect(secondTab.getByLabel('Renk modu')).toHaveValue('system');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(canvas).toHaveCSS('background-color', 'rgb(19, 26, 22)');
+});
+
+test('the site menu opens from the reading edge and links to appearance settings', async ({ page }) => {
+  const width = 390;
+  await page.setViewportSize({ width, height: 844 });
+  await page.goto('fa/learn/first-decision/');
+  const trigger = page.getByRole('button', { name: 'منو', exact: true });
+  const drawer = page.getByRole('dialog', { name: 'منو' });
+  await trigger.click();
+  await expect(drawer.getByRole('button', { name: 'بستن' })).toBeFocused();
+  const bounds = (await drawer.boundingBox())!;
+  expect(bounds.x + bounds.width).toBe(width);
+  await page.mouse.click(5, 300);
+  await expect(drawer).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await trigger.press('Enter');
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await trigger.press('Enter');
+  await drawer.getByRole('link', { name: 'تنظیمات' }).click();
+  await expect(page.getByLabel('حالت رنگ')).toBeVisible();
+
+  await page.goto('tr/feedback/');
+  await page.getByRole('button', { name: 'Menü' }).click();
+  const turkishDrawer = page.getByRole('dialog', { name: 'Menü' });
+  await expect(turkishDrawer.getByRole('link', { name: 'Geri bildirim' })).toHaveAttribute('aria-current', 'page');
+  expect((await turkishDrawer.boundingBox())?.x).toBe(0);
+});
+
 test('feedback requires acknowledgment and retains the draft if delivery is limited', async ({ page }) => {
   const submissions: { payload: unknown; headers: Record<string, string> }[] = [];
   await page.route(endpoint + '/public-feedback', async (route) => {

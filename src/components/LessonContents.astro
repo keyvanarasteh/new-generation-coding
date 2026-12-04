@@ -21,7 +21,7 @@ const close = { en: 'Close', tr: 'Kapat', fa: 'بستن' }[locale];
   <aside class="lesson-sidebar" aria-labelledby="curriculum-title">
     <Curriculum locale={locale} current={lesson} />
   </aside>
-  <dialog id="lesson-contents-dialog" class="contents-drawer" aria-labelledby="curriculum-title">
+  <dialog id="lesson-contents-dialog" class="side-drawer contents-drawer" aria-labelledby="curriculum-title">
     <form method="dialog">
       <button class="contents-button" autofocus>{close}</button>
     </form>

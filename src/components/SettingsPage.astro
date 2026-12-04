@@ -17,6 +17,16 @@ const home = courseHome(locale);
       <h1>{copy.settings}</h1>
       <p class="lead">{copy.settingsIntro}</p>
     </header>
+    <section class="support-card appearance-choice" data-appearance-choice aria-labelledby="appearance-title" hidden>
+      <h2 id="appearance-title">{copy.appearance}</h2>
+      <label for="color-mode">{copy.colorMode}</label>
+      <select id="color-mode">
+        <option value="system">{copy.modes.system}</option>
+        <option value="light">{copy.modes.light}</option>
+        <option value="dark">{copy.modes.dark}</option>
+      </select>
+      <p role="status" hidden>{copy.appearanceStorageUnavailable}</p>
+    </section>
     <section class="support-card" aria-labelledby="diagnostic-title">
       <h2 id="diagnostic-title">{copy.reports}</h2>
       <p>{copy.purpose}</p>

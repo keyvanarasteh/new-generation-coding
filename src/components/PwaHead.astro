@@ -10,9 +10,69 @@ interface Props {
 const { locale, base } = Astro.props;
 const { copy } = locales[locale];
 const manifest = locale === 'en' ? 'manifest.webmanifest' : `manifest-${locale}.webmanifest`;
+const themeKey = `ngc-color-mode:${base}/`;
 ---
+<meta name="theme-color" media="not all" data-theme-override />
 <meta name="theme-color" content={theme.light} media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content={theme.dark} media="(prefers-color-scheme: dark)" />
+<script is:inline define:vars={{ themeKey, theme }}>
+  const root = document.documentElement;
+  const override = document.querySelector('[data-theme-override]');
+
+  const apply = (mode) => {
+    if (mode === 'light' || mode === 'dark') {
+      root.dataset.colorMode = mode;
+      override.content = theme[mode];
+      override.removeAttribute('media');
+    } else {
+      delete root.dataset.colorMode;
+      override.media = 'not all';
+    }
+  };
+
+  const load = () => {
+    try {
+      apply(localStorage.getItem(themeKey));
+    } catch {
+      // A choice can still be applied for the current page.
+    }
+  };
+
+  load();
+  document.addEventListener('DOMContentLoaded', () => {
+    const setting = document.querySelector('[data-appearance-choice]');
+    const select = setting?.querySelector('select');
+    const warning = setting?.querySelector('[role="status"]');
+    const sync = () => { if (select) select.value = root.dataset.colorMode ?? 'system'; };
+
+    if (select && setting && warning) {
+      sync();
+      select.addEventListener('change', () => {
+        const mode = select.value;
+        apply(mode);
+        try {
+          if (mode === 'system') localStorage.removeItem(themeKey);
+          else localStorage.setItem(themeKey, mode);
+          warning.hidden = true;
+        } catch {
+          warning.hidden = false;
+        }
+      });
+      setting.hidden = false;
+    }
+
+    addEventListener('storage', (event) => {
+      if (event.key !== themeKey && event.key !== null) return;
+      load();
+      sync();
+    });
+    addEventListener('pageshow', (event) => {
+      if (!event.persisted) return;
+      load();
+      sync();
+    });
+  }, { once: true });
+</script>
 {import.meta.env.PROD && (
   <>
     <link rel="icon" href={`${base}/favicon.ico`} sizes="16x16 32x32 48x48" />

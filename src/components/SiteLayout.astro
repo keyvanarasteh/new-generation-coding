@@ -4,6 +4,7 @@ import '../styles.css';
 import CourseSplash from './CourseSplash.astro';
 import PwaControls from './PwaControls.astro';
 import PwaHead from './PwaHead.astro';
+import SiteNavigation from './SiteNavigation.astro';
 import { supportCopy } from '../support/copy';
 
 interface Props {
@@ -45,14 +46,17 @@ const localizedUrl = (language: Locale) =>
           <img src={`${base}/favicon.svg`} alt="" width="32" height="32" />
           {copy.brand}
         </a>
-        <nav aria-label={copy.language}>
-          {languages.map((language) => (
-            <a href={localePath(language)} lang={language} dir={locales[language].direction}
-              hreflang={language} aria-current={language === locale ? 'page' : undefined}>
-              {locales[language].label}
-            </a>
-          ))}
-        </nav>
+        <div class="header-tools">
+          <nav aria-label={copy.language}>
+            {languages.map((language) => (
+              <a href={localePath(language)} lang={language} dir={locales[language].direction}
+                hreflang={language} aria-current={language === locale ? 'page' : undefined}>
+                {locales[language].label}
+              </a>
+            ))}
+          </nav>
+          <SiteNavigation locale={locale} home={homePath(locale)} path={path} />
+        </div>
       </div>
     </header>
 

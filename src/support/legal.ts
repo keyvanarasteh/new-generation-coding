@@ -73,7 +73,7 @@ export const legalDocuments: Record<LegalSlug, Record<Locale, Document>> = {
       title: 'Cookies and browser storage',
       description: 'Progress, the offline cache, and diagnostic preferences.',
       sections: [
-        ['What this course stores', 'The course code sets no cookies. Browser storage keeps completed lessons and, if enabled, the diagnostic preference and one draft. Session storage records that the launch screen was shown in the tab. The service worker caches the published course and its assets for offline reading.'],
+        ['What this course stores', 'The course code sets no cookies. Browser storage keeps completed lessons, your chosen color mode, and, if enabled, the diagnostic preference and one draft. Session storage records that the launch screen was shown in the tab. The service worker caches the published course and its assets for offline reading.'],
         ['Clear saved data', 'Turning off diagnostics in Settings removes the local diagnostic draft. Clearing site data in your browser removes progress, preferences, and cached lessons for that site. GitHub and external sites can have their own storage practices.'],
       ],
     },
@@ -81,7 +81,7 @@ export const legalDocuments: Record<LegalSlug, Record<Locale, Document>> = {
       title: 'Çerezler ve tarayıcı deposu',
       description: 'İlerleme, çevrimdışı önbellek ve tanılama tercihleri.',
       sections: [
-        ['Dersin sakladığı veriler', 'Ders kodu çerez oluşturmaz. Tarayıcı deposunda tamamlanan dersler ve açılırsa tanılama tercihi ile bir taslak tutulur. Oturum deposu açılış ekranının sekmede gösterildiğini hatırlar. Servis çalışanı yayımlanan dersi ve dosyalarını çevrimdışı erişim için önbelleğe alır.'],
+        ['Dersin sakladığı veriler', 'Ders kodu çerez oluşturmaz. Tarayıcı deposunda tamamlanan dersler, seçilen renk modu ve açılırsa tanılama tercihi ile bir taslak tutulur. Oturum deposu açılış ekranının sekmede gösterildiğini hatırlar. Servis çalışanı yayımlanan dersi ve dosyalarını çevrimdışı erişim için önbelleğe alır.'],
         ['Kayıtlı verileri silme', 'Ayarlar’dan tanılamayı kapatmak yerel taslağı siler. Tarayıcıdan site verilerini temizlemek ilerlemeyi, tercihleri ve önbellekteki dersleri kaldırır. GitHub ve harici siteler farklı yöntemler kullanabilir.'],
       ],
     },
@@ -89,7 +89,7 @@ export const legalDocuments: Record<LegalSlug, Record<Locale, Document>> = {
       title: 'کوکی و فضای ذخیره‌سازی مرورگر',
       description: 'پیشرفت، حافظهٔ آفلاین و تنظیمات عیب‌یابی.',
       sections: [
-        ['دوره چه چیزی ذخیره می‌کند', 'کد دوره کوکی تنظیم نمی‌کند. فضای مرورگر درس‌های تکمیل‌شده و در صورت فعال‌سازی، تنظیم عیب‌یابی و یک پیش‌نویس را نگه می‌دارد. فضای نشست نمایش صفحهٔ شروع در زبانه را ثبت می‌کند. سرویس‌ورکر دوره و فایل‌های منتشرشده را برای دسترسی آفلاین ذخیره می‌کند.'],
+        ['دوره چه چیزی ذخیره می‌کند', 'کد دوره کوکی تنظیم نمی‌کند. فضای مرورگر درس‌های تکمیل‌شده، حالت رنگ انتخابی و در صورت فعال‌سازی، تنظیم عیب‌یابی و یک پیش‌نویس را نگه می‌دارد. فضای نشست نمایش صفحهٔ شروع در زبانه را ثبت می‌کند. سرویس‌ورکر دوره و فایل‌های منتشرشده را برای دسترسی آفلاین ذخیره می‌کند.'],
         ['پاک کردن داده‌های ذخیره‌شده', 'خاموش کردن عیب‌یابی در تنظیمات پیش‌نویس محلی را حذف می‌کند. پاک کردن داده‌های سایت در مرورگر، پیشرفت، تنظیمات و درس‌های آفلاین را برمی‌دارد. گیت‌هاب و سایت‌های بیرونی ممکن است روش‌های ذخیره‌سازی خودشان را داشته باشند.'],
       ],
     },

@@ -1,0 +1,55 @@
+---
+import { locales, type Locale } from '../content';
+import { supportCopy } from '../support/copy';
+
+interface Props {
+  locale: Locale;
+  home: string;
+  path: string;
+}
+
+const { locale, home, path } = Astro.props;
+const support = supportCopy[locale];
+const { copy } = locales[locale];
+---
+<button class="contents-button" type="button" aria-haspopup="dialog" aria-controls="site-menu" data-site-menu-open hidden>
+  {support.menu}
+</button>
+<dialog id="site-menu" class="side-drawer site-drawer" aria-labelledby="site-menu-title">
+  <div class="drawer-header">
+    <strong id="site-menu-title">{support.menu}</strong>
+    <form method="dialog">
+      <button class="contents-button" autofocus>{support.closeMenu}</button>
+    </form>
+  </div>
+  <nav aria-labelledby="site-menu-title">
+    <a href={home} aria-current={path === '' ? 'page' : undefined}>{support.home}</a>
+    <a href={`${home}#curriculum`}>{copy.curriculum}</a>
+    <a href={`${home}settings/`} aria-current={path === 'settings/' ? 'page' : undefined}>{support.settings}</a>
+    <a href={`${home}feedback/`} aria-current={path === 'feedback/' ? 'page' : undefined}>{support.feedback}</a>
+    <a href={`${home}legal/`} aria-current={path === 'legal/' ? 'page' : undefined}>{support.legal}</a>
+  </nav>
+</dialog>
+
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>('[data-site-menu-open]');
+  const drawer = document.querySelector<HTMLDialogElement>('#site-menu');
+
+  if (trigger && typeof drawer?.showModal === 'function') {
+    trigger.hidden = false;
+    trigger.addEventListener('click', () => drawer.showModal());
+    drawer.addEventListener('close', () => trigger.focus({ preventScroll: true }));
+
+    let pressedBackdrop = false;
+    const outsideDrawer = ({ clientX, clientY }: MouseEvent) => {
+      const bounds = drawer.getBoundingClientRect();
+      return clientX < bounds.left || clientX > bounds.right || clientY < bounds.top || clientY > bounds.bottom;
+    };
+    drawer.addEventListener('pointerdown', (event) => { pressedBackdrop = outsideDrawer(event); });
+    drawer.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('nav a')) drawer.close();
+      else if (pressedBackdrop && event.target === drawer && outsideDrawer(event)) drawer.close();
+      pressedBackdrop = false;
+    });
+  }
+</script>
