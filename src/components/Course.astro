@@ -12,6 +12,8 @@ const { copy, direction } = locales[locale];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const localePath = (language: Locale) => language === 'en' ? `${base}/` : `${base}/${language}/`;
 const languages = Object.keys(locales) as Locale[];
+const localizedUrl = (language: Locale) =>
+  Astro.site ? new URL(localePath(language), Astro.site).href : localePath(language);
 ---
 <!doctype html>
 <html lang={locale} dir={direction}>
@@ -21,8 +23,9 @@ const languages = Object.keys(locales) as Locale[];
     <meta name="description" content={copy.description} />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
-    {languages.map((language) => <link rel="alternate" hreflang={language} href={localePath(language)} />)}
-    <link rel="alternate" hreflang="x-default" href={localePath('en')} />
+    {Astro.site && <link rel="canonical" href={localizedUrl(locale)} />}
+    {languages.map((language) => <link rel="alternate" hreflang={language} href={localizedUrl(language)} />)}
+    <link rel="alternate" hreflang="x-default" href={localizedUrl('en')} />
     <title>{copy.brand}</title>
   </head>
   <body>

@@ -18,6 +18,8 @@ The starter lesson follows a simple rule. A score of 60 or higher passes. Learne
 
 ## The site
 
+[Open the course on GitHub Pages](https://keyvanarasteh.github.io/new-generation-coding/)
+
 The static Astro site serves English at `/`, Turkish at `/tr/`, and Persian at `/fa/`. The interface and lesson are translated in each language. Persian uses a right-to-left layout. The site uses semantic HTML, native controls, keyboard focus indicators, and a text equivalent for the diagram. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 
 ### Run locally
@@ -36,6 +38,19 @@ SITE_BASE=/new-generation-coding/ npm run build
 ```
 
 Localized copy lives in `src/content/en.ts`, `src/content/tr.ts`, and `src/content/fa.ts`. Shared markup lives in `src/components/`.
+
+### Deploy to GitHub Pages
+
+Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. This is already configured for this repository. The workflow builds and publishes `dist/` whenever you push to `main`. It reads the public URL and base path from the repository’s Pages settings. [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+Use the deployment script to check the Pages build locally or redeploy the current remote `main` branch. The local build uses the dependencies installed by `npm ci`. Manual deployment requires an authenticated GitHub CLI.
+
+```sh
+scripts/deploy-page.sh --dry-run
+scripts/deploy-page.sh
+```
+
+Follow deployments in the [GitHub Actions workflow](https://github.com/keyvanarasteh/new-generation-coding/actions/workflows/deploy-pages.yml).
 
 ## License
 
