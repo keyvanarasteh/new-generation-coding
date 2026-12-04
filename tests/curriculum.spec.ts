@@ -269,9 +269,10 @@ test('phone navigation is reachable and leaves the footer and lesson anchors uno
   await expect(bar.getByRole('link', { name: 'تنظیمات' })).toHaveAttribute('aria-current', 'page');
   await page.keyboard.press('End');
   await expect(page.locator('.pwa-controls summary')).toBeInViewport();
-  const footer = (await page.locator('footer').boundingBox())!;
-  const bottom = (await bar.boundingBox())!;
-  expect(footer.y + footer.height).toBeLessThanOrEqual(bottom.y);
+  await expect.poll(() => bar.evaluate((nav) => {
+    const footer = document.querySelector('footer')!;
+    return footer.getBoundingClientRect().bottom - nav.getBoundingClientRect().top;
+  })).toBeLessThanOrEqual(0);
   await page.setViewportSize({ width: 1024, height: 720 });
   await expect(bar).toBeHidden();
 });
