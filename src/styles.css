@@ -327,3 +327,101 @@ button:focus-visible, input:focus-visible {
   block-size: .5rem;
   border-inline-start: 1px solid var(--accent);
 }
+
+.micro-results, .booking-evidence table { border-collapse: collapse; inline-size: 100%; margin-block: .85rem; }
+.micro-results th, .micro-results td, .booking-evidence th, .booking-evidence td {
+  border-block-end: 1px solid var(--line);
+  padding: .5rem;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.micro-results thead, .booking-evidence thead { background: var(--soft); }
+.micro-results [data-selected] { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--soft); }
+[data-activity="compare"] .micro-outcome {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.classification-bins, .nested-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.classification-bins { margin-block: .8rem; }
+.classification-bins > div {
+  border: 1px dashed var(--accent);
+  border-radius: .45rem;
+  padding: .45rem;
+  min-inline-size: 0;
+}
+.classification-bins ul { list-style: none; padding: 0; margin: 0; }
+.classification-bins li { padding: .25rem .35rem; background: var(--soft); border-radius: .3rem; margin-block-start: .35rem; overflow-wrap: anywhere; }
+.order-diagram { display: grid; justify-items: start; margin-block: .75rem; }
+.order-diagram .micro-selection { inline-size: 100%; }
+.diagram-terminal, .diagram-node {
+  display: inline-block;
+  background: var(--canvas);
+  border: 1px solid var(--accent);
+  border-radius: .4rem;
+  padding: .3rem .6rem;
+  overflow-wrap: anywhere;
+}
+.diagram-terminal { border-radius: 2rem; font-weight: 700; }
+.micro-selection [aria-current="step"], .diagram-node[data-active] {
+  background: var(--soft);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.micro-selection [data-blocked-step] { outline-style: dashed; }
+.nested-diagram { padding-block: .55rem; }
+.nested-branches { margin-block-start: .45rem; }
+.nested-branches > div { border-inline-start: 1px solid var(--accent); padding-inline-start: .45rem; min-inline-size: 0; }
+.nested-branches span { display: block; color: var(--accent); font-weight: 700; }
+.loop-diagram { border-inline-start: 2px dashed var(--accent); padding-inline-start: .7rem; margin-block: .65rem; }
+.loop-diagram > span { color: var(--accent); font-size: 1.6rem; }
+.booking-evidence { margin-block-start: 1.5rem; }
+.booking-flow { background: var(--soft); padding: .6rem .8rem; margin-block-start: .55rem; }
+.evidence-table { overflow-x: auto; }
+.evidence-table:focus-visible { outline: 3px solid var(--accent); }
+[data-test-status] { font-weight: 700; }
+[data-test-status="fail"] { text-decoration: underline dotted; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .classification-bins li, .diagram-node[data-active], .micro-selection [aria-current="step"], .micro-results [data-selected] {
+    animation: step-in .22s ease-out;
+  }
+}
+
+.pilot-path, .lesson-task {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: var(--paper);
+  margin-block: 1rem 1.5rem;
+}
+.pilot-path h2, .lesson-task h2 { font-size: clamp(1.35rem, 3vw, 2rem); }
+.pilot-path ol { padding-inline-start: 1.35rem; margin-block-end: 0; }
+.pilot-path a { display: inline-flex; align-items: center; min-block-size: 2.75rem; text-underline-offset: .2rem; }
+.common-mistake { margin-block-start: .85rem; }
+.common-mistake strong { color: var(--ink); margin-inline-end: .35em; }
+.project-brief {
+  border-block-start: 1px solid var(--line);
+  margin-block-start: 1.1rem;
+  padding-block-start: 1rem;
+}
+.project-brief dl { display: grid; gap: .75rem; }
+.project-brief dt { font-weight: 700; }
+.project-brief dd { margin-inline-start: 0; color: var(--muted); }
+.project-brief h4 { margin: 1rem 0 .25rem; }
+.project-brief ul { padding-inline-start: 1.25rem; margin-block: .4rem 0; }
+
+.micro-concept { margin-top: .6rem; max-inline-size: 64ch; }
+
+.micro-results [aria-current="step"] { background: var(--soft); outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .micro-results [aria-current="step"] { animation: step-in .22s ease-out; }
+}
+.booking-flow { display: grid; justify-items: center; margin-inline: auto; max-inline-size: 32rem; border-radius: .5rem; }
+.booking-flow > span { font-weight: 750; color: var(--accent); }

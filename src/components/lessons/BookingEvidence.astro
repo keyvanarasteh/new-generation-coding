@@ -1,0 +1,61 @@
+---
+import type { Locale } from '../../content';
+import { visualCopy } from '../../content/visual-copy';
+import cases from '../../../examples/booking/cases.json';
+import { canBook, canBookBeforeFix } from '../../../examples/booking/booking.mjs';
+
+interface Props {
+  locale: Locale;
+  compare?: boolean;
+}
+
+const { locale, compare = false } = Astro.props;
+const text = visualCopy[locale];
+const format = new Intl.NumberFormat(locale);
+const source = 'https://github.com/keyvanarasteh/new-generation-coding/tree/main/examples/booking';
+---
+<section class="booking-evidence" aria-labelledby="booking-evidence-title">
+  <h2 id="booking-evidence-title">{compare ? text.evidence : text.shared}</h2>
+  <p>{text.rule}</p>
+  <div class="booking-flow">
+    <div class="diagram-node">{text.readSeats}</div>
+    <span aria-hidden="true">↓</span>
+    <div class="diagram-node">{text.hasSeats}</div>
+    <div class="nested-branches">
+      <div><span>{text.yes}</span><div class="diagram-node">{text.accept}</div></div>
+      <div><span>{text.no}</span><div class="diagram-node">{text.decline}</div></div>
+    </div>
+  </div>
+
+  <div class="evidence-table" tabindex="0" role="region" aria-labelledby="booking-evidence-title">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{text.seats}</th>
+          <th scope="col">{text.expected}</th>
+          {compare && <th scope="col">{text.before} <code dir="ltr">&gt;= 0</code></th>}
+          {compare && <th scope="col">{text.after} <code dir="ltr">&gt; 0</code></th>}
+        </tr>
+      </thead>
+      <tbody>
+        {cases.map(({ freeSeats, expected }) => (
+          <tr>
+            <th scope="row">{format.format(freeSeats)}</th>
+            <td><code dir="ltr">{String(expected)}</code></td>
+            {compare && [canBookBeforeFix(freeSeats), canBook(freeSeats)].map((actual) => (
+              <td><code dir="ltr">{String(actual)}</code> <span data-test-status={actual === expected ? 'pass' : 'fail'}>{actual === expected ? text.passed : text.failed}</span></td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  {compare && (
+    <figure class="micro-code">
+      <figcaption>{text.before} · {text.after}</figcaption>
+      <pre dir="ltr" tabindex="0"><code>{'node examples/booking/booking.test.mjs before\nnode --test examples/booking/booking.test.mjs'}</code></pre>
+    </figure>
+  )}
+  <a class="text-link" href={source}>{text.reference}</a>
+</section>

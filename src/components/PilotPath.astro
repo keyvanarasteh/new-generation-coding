@@ -1,0 +1,21 @@
+---
+import type { Locale } from '../content';
+import { lessonPath, lessonTitle } from '../content/curriculum';
+import { pilotLessons } from '../content/pilot';
+import { visualCopy } from '../content/visual-copy';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const text = visualCopy[locale];
+---
+<section class="pilot-path" aria-labelledby="pilot-title">
+  <h2 id="pilot-title">{text.pilot}</h2>
+  <p>{text.pilotLead}</p>
+  <ol>
+    {pilotLessons.map((lesson) => (
+      <li><a href={lessonPath(locale, lesson)}>{lessonTitle(locale, lesson)}</a></li>
+    ))}
+  </ol>
+</section>

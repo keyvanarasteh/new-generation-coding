@@ -10,9 +10,14 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "playwright test",
+    "test:examples": "node scripts/check-booking-demo.mjs && node --test examples/booking/booking.test.mjs && python3 examples/booking/booking.py && go run examples/booking/booking.go"
   },
   "dependencies": {
     "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0"
   }
 }

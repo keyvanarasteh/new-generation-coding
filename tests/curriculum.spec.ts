@@ -1,0 +1,145 @@
+import { expect, test } from '@playwright/test';
+
+test('all localized lessons and alternate routes have tasks and activities', async ({ page, request }) => {
+  test.setTimeout(60_000);
+  for (const [locale, prefix, direction] of [['en', '', 'ltr'], ['tr', 'tr/', 'ltr'], ['fa', 'fa/', 'rtl']]) {
+    await page.goto(prefix || './');
+    await expect(page.locator('#curriculum progress')).toHaveAttribute('max', '33');
+    await expect(page.locator('.pilot-path a')).toHaveCount(7);
+    const links = await page.locator('.lesson-row a').evaluateAll((nodes) => nodes.map((node) => (node as HTMLAnchorElement).href));
+    expect(new Set(links).size).toBe(33);
+
+    for (let offset = 0; offset < links.length; offset += 8) {
+      await Promise.all(links.slice(offset, offset + 8).map(async (href) => {
+        const result = await request.get(href);
+        expect(result.ok(), href).toBe(true);
+        const html = await result.text();
+        expect(html, href).toContain(`<html lang="${locale}" dir="${direction}"`);
+        expect(html, href).toContain('data-learner-task');
+        expect(html, href).toContain('data-lesson=');
+        const sibling = new URL(href);
+        const slug = sibling.pathname.split('/').at(-2);
+        const basePath = sibling.pathname.replace(/(?:tr\/|fa\/)?learn\/[^/]+\/$/, '');
+        for (const alternate of [['en', ''], ['tr', 'tr/'], ['fa', 'fa/']]) {
+          const route = `${basePath}${alternate[1]}learn/${slug}/`;
+          expect(html, href).toContain(`hreflang="${alternate[0]}" href="`);
+          expect(html, href).toMatch(new RegExp(`hreflang="${alternate[0]}" href="[^"]*${route}"`));
+        }
+        expect(html, href).toMatch(/data-activity="(compare|classify|order|trace)"|data-trace-controls/);
+        if (href.includes('/build-')) expect(html, href).toContain('data-project-brief');
+      }));
+    }
+  }
+});
+
+test('keyboard sorting updates bins and progress survives a language change', async ({ page, context }) => {
+  await page.goto('learn/name-inputs-outputs/');
+  const selects = page.locator('select');
+  await selects.first().focus();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await selects.first().selectOption('input');
+  await selects.nth(1).selectOption('input');
+  await selects.nth(2).selectOption('input');
+  await expect(page.locator('[data-bin="input"] li')).toHaveCount(3);
+  await page.getByRole('button', { name: 'Check your choices' }).click();
+  await expect(page.locator('[data-outcome]')).toHaveText('Try again');
+  await selects.nth(1).selectOption('output');
+  await expect(page.locator('[data-bin="input"] li')).toHaveCount(2);
+  await expect(page.locator('[data-bin="output"] li')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Check your choices' }).click();
+  await expect(page.locator('[data-outcome]')).toHaveText('Correct');
+
+  const dashboard = await context.newPage();
+  await dashboard.goto('./');
+  await page.getByRole('checkbox').check();
+  await expect(dashboard.locator('progress')).toHaveAttribute('value', '1');
+  await page.reload();
+  await expect(page.getByRole('checkbox')).toBeChecked();
+  await page.getByRole('link', { name: 'فارسی' }).click();
+  await expect(page).toHaveURL(/\/fa\/learn\/name-inputs-outputs\/$/);
+  await expect(page.getByRole('checkbox')).toBeChecked();
+  await page.getByRole('checkbox').uncheck();
+  await expect(dashboard.locator('progress')).toHaveAttribute('value', '0');
+});
+
+test('sequence motion traces a blocked dependency and completes the corrected order', async ({ page }) => {
+  await page.goto('learn/put-steps-in-order/');
+  for (const index of [1, 2, 0]) await page.locator(`[data-order-choice="${index}"]`).click();
+  await page.getByRole('button', { name: 'Run this sequence' }).click();
+  await expect(page.locator('[data-outcome]')).toContainText('Read the requested slot');
+  await expect(page.locator('[data-blocked-step]')).toHaveCount(1);
+
+  await page.getByRole('button', { name: 'Start over' }).click();
+  for (const index of [0, 1, 2]) await page.locator(`[data-order-choice="${index}"]`).click();
+  await page.getByRole('button', { name: 'Run this sequence' }).click();
+  await page.getByRole('button', { name: 'Next step' }).click();
+  await page.getByRole('button', { name: 'Next step' }).click();
+  await expect(page.locator('[data-outcome]')).toContainText('End');
+  await expect(page.getByRole('button', { name: 'Next step' })).toBeDisabled();
+});
+
+test('loop and branching diagrams follow the current step', async ({ page }) => {
+  await page.goto('learn/repeat-until-done/');
+  await expect(page.locator('[data-remaining]')).toHaveText('2');
+  await page.getByRole('button', { name: 'Next step' }).click();
+  await expect(page.locator('[data-remaining]')).toHaveText('1');
+  await page.goto('learn/trace-nested-decision/');
+  await expect(page.locator('[data-path-node="0"]')).toHaveAttribute('data-active');
+  await page.getByRole('button', { name: 'Next step' }).click();
+  await expect(page.locator('[data-path-node="1"]')).toHaveAttribute('data-active');
+});
+
+test('state and truth tables show their checks', async ({ page }) => {
+  await page.goto('learn/watch-variable-change/');
+  await expect(page.locator('[data-step-state]').nth(0)).toContainText('2');
+  await expect(page.locator('[data-step-state]').nth(1)).toHaveText('—');
+  await page.getByRole('button', { name: 'Next step' }).click();
+  await expect(page.locator('[data-step-state]').nth(1)).toContainText('1');
+
+  await page.goto('learn/combine-and-or/');
+  await page.getByText('Reveal the truth table', { exact: true }).click();
+  const truthRows = page.locator('details').filter({ hasText: 'Reveal the truth table' }).locator('tbody tr');
+  await expect(truthRows).toHaveCount(4);
+  expect(await truthRows.last().locator('td').allTextContents()).toEqual(['true', 'true', 'true', 'true']);
+});
+
+test('booking boundary and diff evidence agree with the shared contract', async ({ page }) => {
+  await page.goto('learn/last-available-seat/');
+  const cases = page.locator('[data-compare]');
+  for (const count of [0, 1, 2]) {
+    await cases.nth(count).click();
+    await expect(page.locator('[data-seat][data-free]')).toHaveCount(count);
+    await expect(page.locator('[data-case-row][data-selected]')).toContainText(count ? 'Accepted' : 'Declined');
+  }
+
+  await page.goto('learn/read-the-diff/');
+  await expect(page.locator('.booking-evidence [data-test-status="fail"]')).toHaveCount(1);
+  await expect(page.locator('.booking-evidence [data-test-status="pass"]')).toHaveCount(5);
+  await expect(page.locator('.booking-evidence pre')).toContainText('node examples/booking/booking.test.mjs before');
+});
+
+test('mobile Persian and reduced motion keep content and diagrams usable', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const lesson of ['name-inputs-outputs', 'trace-nested-decision', 'read-the-diff', 'build-room-booking-checker']) {
+    await page.goto(`fa/learn/${lesson}/`);
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('[data-activity]')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+  await page.goto('fa/learn/repeat-until-done/');
+  expect(await page.locator('[aria-current="step"]').evaluate((node) => getComputedStyle(node).animationName)).toBe('none');
+});
+
+test('guide explanations and practice evidence remain available without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto('learn/name-inputs-outputs/');
+  await expect(page.locator('[data-activity]')).toBeHidden();
+  await page.getByText('Reveal the explanation', { exact: true }).click();
+  await expect(page.getByText('The student supplies the time.', { exact: true })).toBeVisible();
+  await page.getByText('Check your work', { exact: true }).click();
+  await expect(page.locator('[data-learner-task] details p')).toBeVisible();
+  await context.close();
+});

@@ -30,6 +30,31 @@ Marking a lesson as done updates the curriculum progress meter. Progress is stor
 
 The classification tree lives in `src/content/curriculum.ts` and supports up to six category levels. To add a micro-guide, choose a stable ID, write the three localized versions in the matching file under `src/content/guides/`, and place the ID in the tree. The build validates that each guide appears exactly once and that its activity has corresponding examples in all three languages. Lesson links and completion records use the ID, so you can move a guide to another category without breaking links or progress.
 
+### Teaching format
+
+Each guide explains why the skill matters, introduces an everyday scenario, invites a prediction, and demonstrates the result. The learner then gets a small task, a common mistake, and a check for the artifact they should produce. The three project briefs include basic, intermediate, and stretch variants, plus criteria for logic, verification, and review.
+
+Classification and purpose live in `src/content/curriculum.ts`. Each guide’s scenario and activity live in `src/content/guides/`. `src/content/practice.ts` gives every lesson a localized task and an expected result to check. The guide and its task share the same stable lesson ID.
+
+### Beginner pilot
+
+Use the **Guided booking sequence** from the curriculum. Ask the learner to explain the room rule, draw a flowchart, predict 0, 1, and 2 free seats, run the before-and-after tests, and review the change before committing it. Then ask them to attempt the booking project on their own.
+
+For each step, record whether the learner completed it unaided, which hint they needed, and where the explanation or visual caused confusion. Collect the diagram, test output, and focused diff with the learner’s agreement. Record observations anonymously and keep individual submissions outside this public repository. Fix repeated points of confusion and repeat the same walkthrough with another beginner.
+
+### Verify a release
+
+The [shared booking contract](examples/booking/cases.json) supplies the same three cases to the Python, JavaScript, and Go examples. The example checks also verify that the intentionally faulty comparison fails only the zero-seat case. Run the examples with Node.js, Python 3, and Go installed.
+
+```sh
+npm run test:examples
+npx playwright install chromium
+SITE_BASE=/new-generation-coding/ npm run build
+npm test
+```
+
+Browser checks cover all localized lesson routes, several keyboard and visual activities, mobile Persian layout, reduced motion, the text fallback, the three project briefs, and saved completion.
+
 ### Run locally
 
 Requires Node.js 22.23.4 or later and npm 9.6.5 or later.
@@ -49,7 +74,7 @@ Localized copy lives in `src/content/en.ts`, `src/content/tr.ts`, and `src/conte
 
 ### Deploy to GitHub Pages
 
-Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. This is already configured for this repository. The workflow builds and publishes `dist/` whenever you push to `main`. It reads the public URL and base path from the repository’s Pages settings. [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. This is already configured for this repository. The workflow verifies pull requests and verifies, builds, and publishes `dist/` on pushes to `main`. It reads the public URL and base path from the repository’s Pages settings. [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 Use the deployment script to check the Pages build locally or redeploy the current remote `main` branch. The local build uses the dependencies installed by `npm ci`. Manual deployment requires an authenticated GitHub CLI.
 

@@ -20,11 +20,14 @@ for (const activity of document.querySelectorAll<HTMLElement>('[data-activity]')
 function setupComparison(activity: HTMLElement, outcome: HTMLElement) {
   const choices = [...activity.querySelectorAll<HTMLButtonElement>('[data-compare]')];
   const capacity = activity.querySelector<HTMLElement>('[data-capacity]');
+  const rows = [...activity.querySelectorAll<HTMLTableRowElement>('[data-case-row]')];
 
   for (const [index, choice] of choices.entries()) {
     choice.addEventListener('click', () => {
       for (const item of choices) item.setAttribute('aria-pressed', String(item === choice));
       outcome.textContent = choice.dataset.compare!;
+      for (const [rowIndex, row] of rows.entries()) row.toggleAttribute('data-selected', rowIndex === index);
+      rows[index].cells[1].textContent = choice.dataset.compare!;
       if (capacity) {
         const seats = capacity.querySelectorAll<HTMLElement>('[data-seat]');
         seats.forEach((seat, slot) => seat.toggleAttribute('data-free', slot < index));
@@ -41,17 +44,23 @@ function setupTrace(activity: HTMLElement, outcome: HTMLElement) {
   const previous = activity.querySelector<HTMLButtonElement>('[data-previous-step]')!;
   const next = activity.querySelector<HTMLButtonElement>('[data-next-step]')!;
   const number = new Intl.NumberFormat(document.documentElement.lang);
+  const remaining = activity.querySelector<HTMLElement>('[data-remaining]');
+  const nodes = activity.querySelectorAll<HTMLElement>('[data-path-node]');
   let step = 0;
 
   function render() {
     for (const [index, example] of examples.entries()) {
       if (index === step) example.setAttribute('aria-current', 'step');
       else example.removeAttribute('aria-current');
+      const state = example.querySelector<HTMLElement>('[data-step-state]');
+      if (state) state.textContent = index <= step ? example.dataset.traceExample! : '—';
     }
     counter.textContent = labels.dataset.traceStep!
       .replace('{step}', number.format(step + 1))
       .replace('{total}', number.format(examples.length));
     outcome.textContent = examples[step].dataset.traceExample!;
+    if (remaining) remaining.textContent = number.format(Math.max(0, examples.length - 2 - step));
+    for (const node of nodes) node.toggleAttribute('data-active', Number(node.dataset.pathNode) === step);
     previous.setAttribute('aria-disabled', String(step === 0));
     next.setAttribute('aria-disabled', String(step === examples.length - 1));
   }
@@ -75,8 +84,10 @@ function setupOrdering(activity: HTMLElement, outcome: HTMLElement) {
   const order = activity.querySelector<HTMLElement>('[data-order]')!;
   const choices = [...activity.querySelectorAll<HTMLButtonElement>('[data-order-choice]')];
   const selection = activity.querySelector<HTMLOListElement>('[data-order-selection]')!;
+  const run = activity.querySelector<HTMLButtonElement>('[data-run-order]')!;
   const reset = activity.querySelector<HTMLButtonElement>('[data-reset-order]')!;
-  const selected: number[] = [];
+  const selected: HTMLButtonElement[] = [];
+  let cursor = 0;
   outcome.textContent = order.dataset.ready!;
 
   for (const choice of choices) {
@@ -86,19 +97,45 @@ function setupOrdering(activity: HTMLElement, outcome: HTMLElement) {
       item.dir = 'auto';
       item.textContent = choice.textContent;
       selection.append(item);
-      selected.push(Number(choice.dataset.orderChoice));
+      selected.push(choice);
       choice.setAttribute('aria-pressed', 'true');
       if (selected.length === choices.length) {
-        const correct = selected.every((index, position) => index === position);
+        const correct = selected.every((button, index) => Number(button.dataset.orderChoice) === index);
         outcome.textContent = correct ? order.dataset.correct! : order.dataset.retry!;
+        run.setAttribute('aria-disabled', 'false');
       }
     });
     choice.setAttribute('aria-pressed', 'false');
   }
+
+  run.addEventListener('click', () => {
+    if (run.getAttribute('aria-disabled') === 'true') return;
+    const active = selected[cursor];
+    const item = selection.children[cursor];
+    const required = Number(active.dataset.orderChoice) - 1;
+    const predecessor = choices.find((button) => Number(button.dataset.orderChoice) === required);
+    selection.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    item.setAttribute('aria-current', 'step');
+    if (predecessor && !selected.slice(0, cursor).includes(predecessor)) {
+      item.setAttribute('data-blocked-step', '');
+      outcome.textContent = `${order.dataset.blocked} · ${predecessor.textContent?.trim()}`;
+      run.setAttribute('aria-disabled', 'true');
+      return;
+    }
+    cursor += 1;
+    const finished = cursor === selected.length;
+    outcome.textContent = finished ? `${active.dataset.orderResult} · ${order.dataset.end}` : active.dataset.orderResult!;
+    run.setAttribute('aria-disabled', String(finished));
+    run.textContent = order.dataset.next!;
+  });
+
   reset.addEventListener('click', () => {
     for (const choice of choices) choice.setAttribute('aria-pressed', 'false');
     selection.replaceChildren();
     selected.length = 0;
+    cursor = 0;
+    run.setAttribute('aria-disabled', 'true');
+    run.textContent = order.dataset.run!;
     outcome.textContent = order.dataset.ready!;
     choices[0].focus();
   });
@@ -118,6 +155,16 @@ function setupClassification(activity: HTMLElement, outcome: HTMLElement) {
   }
   for (const select of selects) {
     select.addEventListener('change', () => {
+      const bin = board.querySelector<HTMLElement>(`[data-bin="${select.value}"]`);
+      const index = String(selects.indexOf(select));
+      board.querySelector(`[data-sorted="${index}"]`)?.remove();
+      if (bin) {
+        const card = document.createElement('li');
+        card.dataset.sorted = index;
+        card.dir = 'auto';
+        card.textContent = select.closest('label')!.querySelector('span')!.textContent;
+        bin.append(card);
+      }
       const result = select.closest('.micro-classification')!.querySelector<HTMLElement>('[data-classification-result]')!;
       result.hidden = true;
       sync();

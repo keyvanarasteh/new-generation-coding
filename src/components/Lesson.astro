@@ -2,10 +2,12 @@
 import SiteLayout from './SiteLayout.astro';
 import FirstDecision from './lessons/FirstDecision.astro';
 import MicroGuide from './lessons/MicroGuide.astro';
+import LearnerTask from './lessons/LearnerTask.astro';
 import { locales, type Locale } from '../content';
 import { lessonIds, lessonPath, lessonTitle, type LessonId } from '../content/curriculum';
 import { activityCopy } from '../content/activity-copy';
 import { guides } from '../content/guides';
+import { visualCopy } from '../content/visual-copy';
 
 interface Props {
   locale: Locale;
@@ -28,7 +30,11 @@ const next = lessonIds[position + 1];
   <main id="main" class="frame" tabindex="-1">
     <a class="text-link lesson-back" href={`${home}#curriculum`}>{copy.curriculum}</a>
     <article aria-labelledby="lesson-title">
-      {guide ? <MicroGuide guide={guide} locale={locale} /> : <FirstDecision locale={locale} />}
+      {guide ? <MicroGuide guide={guide} lesson={lesson} locale={locale} /> : <FirstDecision locale={locale} />}
+      {lesson === 'first-decision' && (
+        <a class="text-link" href={lessonPath(locale, 'last-available-seat')}>{visualCopy[locale].bookingTransfer}</a>
+      )}
+      <LearnerTask locale={locale} lesson={lesson} />
       <div class="completion lesson-completion" data-completion hidden>
         <label>
           <input type="checkbox" data-lesson={lesson} autocomplete="off" />

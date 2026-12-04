@@ -1,6 +1,7 @@
 ---
 import Flowchart from '../Flowchart.astro';
 import { locales, type Locale } from '../../content';
+import { lessonPurpose } from '../../content/curriculum';
 
 interface Props {
   locale: Locale;
@@ -13,7 +14,8 @@ const title = copy.lessonTitles['first-decision'];
 <section class="lesson-grid">
   <div>
     <h1 id="lesson-title">{title}</h1>
-    <p class="lead">{copy.lessonIntro}</p>
+    <p class="lead">{lessonPurpose(locale, "first-decision")}</p>
+    <p>{copy.lessonIntro}</p>
     <h2>{copy.trace}</h2>
     <p>{copy.traceBody}</p>
   </div>

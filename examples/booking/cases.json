@@ -1,0 +1,5 @@
+[
+  { "freeSeats": 0, "expected": false },
+  { "freeSeats": 1, "expected": true },
+  { "freeSeats": 2, "expected": true }
+]

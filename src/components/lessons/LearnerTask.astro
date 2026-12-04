@@ -1,0 +1,39 @@
+---
+import type { Locale } from '../../content';
+import type { LessonId } from '../../content/curriculum';
+import { practice } from '../../content/practice';
+import { projectBriefs, taskCopy } from '../../content/projects';
+
+interface Props {
+  locale: Locale;
+  lesson: LessonId;
+}
+const { locale, lesson } = Astro.props;
+const copy = taskCopy[locale];
+const [mistake, task, evidence] = practice[lesson][locale];
+const levels = projectBriefs[lesson]?.[locale];
+---
+<section class="lesson-task" data-learner-task aria-labelledby="task-title">
+  <h2 id="task-title">{copy.heading}</h2>
+  <p>{task}</p>
+  <p class="common-mistake"><strong>{copy.mistake}</strong> {mistake}</p>
+  <details>
+    <summary>{copy.evidence}</summary>
+    <p>{evidence}</p>
+  </details>
+
+  {levels && (
+    <section class="project-brief" data-project-brief aria-labelledby="project-title">
+      <h3 id="project-title">{copy.project}</h3>
+      <dl>
+        {levels.map((instruction, index) => (
+          <div><dt>{copy.levels[index]}</dt><dd>{instruction}</dd></div>
+        ))}
+      </dl>
+      <h4>{copy.delivery}</h4>
+      <p>{copy.artifacts}</p>
+      <h4>{copy.rubric}</h4>
+      <ul>{copy.checks.map((criterion) => <li>{criterion}</li>)}</ul>
+    </section>
+  )}
+</section>

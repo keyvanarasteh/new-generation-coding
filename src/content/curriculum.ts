@@ -12,8 +12,18 @@ function topic(en: string, tr: string, fa: string, children: Topic['children']):
   return { title: { en, tr, fa }, children };
 }
 
-export const curriculum: Topic[] = [
-  topic('Problem Solving', 'Problem Çözme', 'حل مسئله', [
+type Module = Topic & { purpose: Record<Locale, string> };
+
+function module(en: string, tr: string, fa: string, purpose: Record<Locale, string>, children: Topic['children']): Module {
+  return { ...topic(en, tr, fa, children), purpose };
+}
+
+export const curriculum: Module[] = [
+  module('Problem Solving', 'Problem Çözme', 'حل مسئله', {
+    en: 'A precise problem gives you and your teammate the same behavior to check.',
+    tr: 'Kesin bir problem tanımı, sana ve ekip arkadaşına aynı davranışı kontrol etme olanağı verir.',
+    fa: 'تعریف دقیق مسئله به تو و هم‌تیمی‌ات رفتار مشترکی برای بررسی می‌دهد.',
+  }, [
     topic('Defining a problem', 'Problemi tanımlama', 'تعریف مسئله', [
       'describe-the-problem', 'name-inputs-outputs',
     ]),
@@ -21,30 +31,50 @@ export const curriculum: Topic[] = [
       'check-by-hand', 'acceptance-check',
     ]),
   ]),
-  topic('Flowcharts and Logic', 'Akış Şemaları ve Mantık', 'فلوچارت و منطق', [
+  module('Flowcharts and Logic', 'Akış Şemaları ve Mantık', 'فلوچارت و منطق', {
+    en: 'A diagram lets you spot missing steps and decisions before changing code.',
+    tr: 'Akış şeması, kodu değiştirmeden önce eksik adım ve kararları görmeni sağlar.',
+    fa: 'نمودار کمک می‌کند پیش از تغییر کد گام‌ها و تصمیم‌های جاافتاده را پیدا کنی.',
+  }, [
     topic('Sequences', 'İşlem sırası', 'توالی', ['put-steps-in-order']),
     topic('Decisions', 'Kararlar', 'تصمیم‌ها', [
       'first-decision', 'combine-and-or', 'trace-nested-decision',
     ]),
     topic('Loops', 'Döngüler', 'حلقه‌ها', ['repeat-until-done']),
   ]),
-  topic('Programming Foundations', 'Programlamanın Temelleri', 'مبانی برنامه‌نویسی', [
+  module('Programming Foundations', 'Programlamanın Temelleri', 'مبانی برنامه‌نویسی', {
+    en: 'Tracking small pieces of data makes the behavior of a program easier to explain and debug.',
+    tr: 'Küçük veri parçalarını izlemek programı açıklamayı ve hataları bulmayı kolaylaştırır.',
+    fa: 'ردگیری بخش‌های کوچک داده توضیح رفتار برنامه و یافتن خطا را آسان‌تر می‌کند.',
+  }, [
     topic('Values', 'Değerler', 'مقدارها', ['watch-variable-change', 'pick-value-type']),
     topic('Collections', 'Koleksiyonlar', 'مجموعه‌های داده', ['walk-through-list', 'look-up-by-key']),
     topic('Functions', 'Fonksiyonlar', 'تابع‌ها', ['function-input-result']),
   ]),
-  topic('From Plan to Code', 'Plandan Koda', 'از برنامه تا کد', [
+  module('From Plan to Code', 'Plandan Koda', 'از برنامه تا کد', {
+    en: 'Carrying one rule into different languages lets you reuse your reasoning and checks.',
+    tr: 'Bir kuralı farklı dillere taşımak, mantığını ve kontrollerini yeniden kullanmanı sağlar.',
+    fa: 'انتقال یک قاعده به زبان‌های مختلف اجازه می‌دهد استدلال و آزمون‌ها را دوباره به کار ببری.',
+  }, [
     topic('Pseudocode', 'Sözde kod', 'شبه‌کد', ['flowchart-to-pseudocode']),
     topic('Language workshops', 'Dil atölyeleri', 'کارگاه زبان‌ها', [
       'first-function-python', 'first-function-javascript', 'first-function-go', 'same-inputs-two-languages',
     ]),
   ]),
-  topic('DevOps-Style Planned Coding with AI', 'Yapay Zekâyla DevOps Tarzı Planlı Kodlama', 'کدنویسی برنامه‌ریزی‌شده با هوش مصنوعی به شیوهٔ DevOps', [
+  module('DevOps-Style Planned Coding with AI', 'Yapay Zekâyla DevOps Tarzı Planlı Kodlama', 'کدنویسی برنامه‌ریزی‌شده با هوش مصنوعی به شیوهٔ DevOps', {
+    en: 'A checkable plan lets you review the agent’s work against evidence you understand.',
+    tr: 'Kontrol edilebilir bir plan, ajanın işini anladığın kanıtlarla karşılaştırmanı sağlar.',
+    fa: 'برنامهٔ قابل بررسی اجازه می‌دهد کار عامل را با مدرکی که می‌فهمی بسنجی.',
+  }, [
     topic('Planning', 'Planlama', 'برنامه‌ریزی', ['checkable-agent-task', 'review-agent-plan']),
     topic('Working with an agent', 'Ajanla çalışma', 'کار با عامل', ['ask-for-small-change']),
     topic('Review', 'İnceleme', 'بازبینی', ['read-the-diff', 'commit-explainable-change']),
   ]),
-  topic('Testing and Delivery', 'Test ve Teslim', 'آزمون و تحویل', [
+  module('Testing and Delivery', 'Test ve Teslim', 'آزمون و تحویل', {
+    en: 'A repeatable check helps you catch an error and prove the fix worked.',
+    tr: 'Tekrarlanabilir bir kontrol hatayı yakalamayı ve düzeltmeyi kanıtlamayı kolaylaştırır.',
+    fa: 'بررسی تکرارپذیر کمک می‌کند خطا را بگیری و درستی اصلاح را نشان بدهی.',
+  }, [
     topic('Boundary cases', 'Sınır durumları', 'حالت‌های مرزی', [
       'test-boundaries',
       topic('Capacity rules', 'Kapasite kuralları', 'قواعد ظرفیت', ['last-available-seat']),
@@ -54,7 +84,11 @@ export const curriculum: Topic[] = [
     ]),
     topic('Automation', 'Otomasyon', 'خودکارسازی', ['tests-on-every-push']),
   ]),
-  topic('Practice Projects', 'Uygulama Projeleri', 'پروژه‌های تمرینی', [
+  module('Practice Projects', 'Uygulama Projeleri', 'پروژه‌های تمرینی', {
+    en: 'A small working project shows how your reasoning, code, and tests fit together.',
+    tr: 'Çalışan küçük bir proje, mantığının, kodunun ve testlerinin birlikte nasıl işlediğini gösterir.',
+    fa: 'پروژه‌ای کوچک و قابل اجرا نشان می‌دهد استدلال، کد و آزمون‌ها چگونه کنار هم کار می‌کنند.',
+  }, [
     topic('Guided project', 'Rehberli proje', 'پروژهٔ هدایت‌شده', ['build-room-booking-checker']),
     topic('Independent challenges', 'Bağımsız alıştırmalar', 'تمرین‌های مستقل', [
       'build-library-checkout-checker', 'build-quiz-scorer',
@@ -63,26 +97,32 @@ export const curriculum: Topic[] = [
 ];
 
 const listedLessons = new Set<LessonId>();
+const purposeByLesson = new Map<LessonId, Module['purpose']>();
 
-function validateTopic(category: Topic, depth: number) {
+function validateTopic(category: Topic, depth: number, purpose: Module['purpose']) {
   if (depth > 6) throw new Error('Curriculum classifications can be nested up to six levels.');
   for (const child of category.children) {
     if (typeof child !== 'string') {
-      validateTopic(child, depth + 1);
+      validateTopic(child, depth + 1, purpose);
       continue;
     }
     if ((child !== 'first-decision' && !Object.hasOwn(guides, child)) || listedLessons.has(child)) {
       throw new Error(`Unknown or duplicate curriculum lesson: ${child}`);
     }
     listedLessons.add(child);
+    purposeByLesson.set(child, purpose);
   }
 }
 
-for (const category of curriculum) validateTopic(category, 1);
+for (const category of curriculum) validateTopic(category, 1, category.purpose);
 if (listedLessons.size !== Object.keys(guides).length + 1) {
   throw new Error('Every lesson must appear in the curriculum.');
 }
 export const lessonIds = [...listedLessons];
+
+export function lessonPurpose(locale: Locale, lesson: LessonId) {
+  return purposeByLesson.get(lesson)![locale];
+}
 
 export function lessonTitle(locale: Locale, lesson: LessonId) {
   return lesson === 'first-decision' ? locales[locale].copy.lessonTitles[lesson] : guides[lesson].text[locale][0];

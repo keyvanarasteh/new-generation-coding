@@ -3,20 +3,20 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: github-pages
+  group: github-pages-${{ github.event.pull_request.number || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: read
       pages: read
@@ -26,20 +26,38 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.24'
+          cache: false
       - name: Read GitHub Pages settings
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
       - name: Build the static site
         run: npm run build
         env:
-          SITE_BASE: ${{ steps.pages.outputs.base_path }}
+          SITE_BASE: ${{ steps.pages.outcome == 'success' && (steps.pages.outputs.base_path || '/') || '/new-generation-coding/' }}
           SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
+      - name: Verify the shared language examples
+        run: npm run test:examples
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Verify lessons in Chromium
+        run: npm test
+        env:
+          SITE_BASE: ${{ steps.pages.outcome == 'success' && (steps.pages.outputs.base_path || '/') || '/new-generation-coding/' }}
       - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10

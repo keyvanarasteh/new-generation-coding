@@ -2,14 +2,24 @@
 import type { Locale } from '../../content';
 import type { Guide } from '../../content/guides/model';
 import { activityCopy } from '../../content/activity-copy';
+import { visualCopy } from '../../content/visual-copy';
+import { lessonPurpose, type LessonId } from '../../content/curriculum';
+import BookingEvidence from './BookingEvidence.astro';
 
 interface Props {
   guide: Guide;
+  lesson: LessonId;
   locale: Locale;
 }
 
-const { guide, locale } = Astro.props;
+const { guide, locale, lesson } = Astro.props;
 const labels = activityCopy[locale];
+const visual = visualCopy[locale];
+const isLoop = lesson === 'repeat-until-done';
+const isNested = lesson === 'trace-nested-decision';
+const isStateTrace = lesson === 'watch-variable-change' || lesson === 'walk-through-list' || lesson === 'function-input-result';
+const evidence = ['checkable-agent-task', 'read-the-diff', 'first-function-python', 'first-function-javascript', 'first-function-go', 'same-inputs-two-languages'].some((id) => id === lesson);
+const number = new Intl.NumberFormat(locale);
 const [title, concept, scenario, prompt, examples, explanation] = guide.text[locale];
 const ordered = examples.map(([label, outcome], index) => ({ label, outcome, index }));
 const shuffled = [...ordered.slice(1), ordered[0]];
@@ -17,7 +27,8 @@ const shuffled = [...ordered.slice(1), ordered[0]];
 <div class="micro-guide">
   <header class="micro-header">
     <h1 id="lesson-title">{title}</h1>
-    <p class="lead">{concept}</p>
+    <p class="lead">{lessonPurpose(locale, lesson)}</p>
+    <p class="micro-concept">{concept}</p>
   </header>
 
   <div class="micro-grid">
@@ -40,10 +51,18 @@ const shuffled = [...ordered.slice(1), ordered[0]];
       <div class="micro-activity" data-activity={guide.mode} hidden>
         {guide.mode === 'compare' && (
           <div class="micro-choices">
-            {ordered.map(({ label, outcome }) => (
-              <button type="button" data-compare={outcome} aria-pressed="false" dir="auto">{label}</button>
+            {ordered.map(({ label, outcome, index }) => (
+              <button type="button" data-compare={outcome} data-case-index={index} aria-pressed="false" dir="auto">{label}</button>
             ))}
           </div>
+          <table class="micro-results">
+            <thead><tr><th scope="col">{visual.caseLabel}</th><th scope="col">{visual.result}</th></tr></thead>
+            <tbody>
+              {ordered.map(({ label }, index) => (
+                <tr data-case-row={index}><th scope="row" dir="auto">{label}</th><td dir="auto">{visual.hiddenResult}</td></tr>
+              ))}
+            </tbody>
+          </table>
         )}
         {guide.visual === 'room-capacity' && (
           <div class="micro-capacity" data-capacity aria-hidden="true" hidden>
@@ -52,11 +71,46 @@ const shuffled = [...ordered.slice(1), ordered[0]];
         )}
         {guide.mode === 'trace' && (
           <div data-trace-step={labels.step}>
-            <ol class="micro-trace">
-              {ordered.map(({ label, outcome }, index) => (
-                <li data-trace-example={outcome} aria-current={index === 0 ? 'step' : undefined} dir="auto">{label}</li>
-              ))}
-            </ol>
+            {isStateTrace ? (
+              <table class="micro-results" aria-label={visual.stateTrace}>
+                <thead><tr><th scope="col">{visual.caseLabel}</th><th scope="col">{visual.state}</th></tr></thead>
+                <tbody>
+                  {ordered.map(({ label, outcome }, index) => (
+                    <tr data-trace-example={outcome} aria-current={index === 0 ? 'step' : undefined}>
+                      <th scope="row" dir="auto">{label}</th><td data-step-state dir="auto">—</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <ol class="micro-trace">
+                {ordered.map(({ label, outcome }, index) => (
+                  <li data-trace-example={outcome} aria-current={index === 0 ? 'step' : undefined} dir="auto">{label}</li>
+                ))}
+              </ol>
+            )}
+            {isLoop && (
+              <div class="loop-diagram" data-loop>
+                <span aria-hidden="true">↶</span>
+                <p>{visual.loop}</p>
+                <p>{visual.remaining} <strong data-remaining>{number.format(3)}</strong></p>
+              </div>
+            )}
+            {isNested && (
+              <div class="nested-diagram" data-nested>
+                <div class="diagram-node" data-path-node="0" dir="auto">{ordered[0].label}</div>
+                <div class="nested-branches">
+                  <div><span>{visual.no}</span><div class="diagram-node">{visual.decline}</div></div>
+                  <div>
+                    <span>{visual.yes}</span><div class="diagram-node" data-path-node="1" dir="auto">{ordered[1].label}</div>
+                    <div class="nested-branches">
+                      <div><span>{visual.no}</span><div class="diagram-node" data-path-node="2">{visual.decline}</div></div>
+                      <div><span>{visual.yes}</span><div class="diagram-node">{visual.accept}</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
             <p class="micro-step-count" data-trace-count></p>
             <div class="micro-actions">
               <button type="button" data-previous-step>{labels.back}</button>
@@ -65,14 +119,22 @@ const shuffled = [...ordered.slice(1), ordered[0]];
           </div>
         )}
         {guide.mode === 'order' && (
-          <div data-order data-correct={labels.orderCorrect} data-retry={labels.orderRetry} data-ready={labels.orderReady}>
+          <div data-order data-correct={labels.orderCorrect} data-retry={labels.orderRetry} data-ready={labels.orderReady}
+            data-blocked={visual.blocked} data-next={visual.step} data-run={visual.run} data-end={visual.end}>
             <div class="micro-choices">
               {shuffled.map(({ label, index }) => (
-                <button type="button" data-order-choice={index} dir="auto">{label}</button>
+                <button type="button" data-order-choice={index} data-order-result={ordered[index].outcome} dir="auto">{label}</button>
               ))}
             </div>
-            <ol class="micro-selection" data-order-selection></ol>
-            <div class="micro-actions"><button type="button" data-reset-order>{labels.reset}</button></div>
+            <div class="order-diagram">
+              <span class="diagram-terminal">{visual.start}</span>
+              <ol class="micro-selection" data-order-selection></ol>
+              <span class="diagram-terminal">{visual.end}</span>
+            </div>
+            <div class="micro-actions">
+              <button type="button" data-run-order aria-disabled="true">{visual.run}</button>
+              <button type="button" data-reset-order>{labels.reset}</button>
+            </div>
           </div>
         )}
         {guide.mode === 'classify' && (
@@ -90,12 +152,30 @@ const shuffled = [...ordered.slice(1), ordered[0]];
                 <p data-classification-result hidden></p>
               </div>
             ))}
+            <div class="classification-bins" aria-hidden="true">
+              <div><strong>{labels.input}</strong><ul data-bin="input"></ul></div>
+              <div><strong>{labels.output}</strong><ul data-bin="output"></ul></div>
+            </div>
             <p data-classification-hint>{labels.classifyHint}</p>
             <div class="micro-actions"><button type="button" data-check-classification>{labels.check}</button></div>
           </div>
         )}
         <p class="micro-outcome" data-outcome aria-live="polite" aria-atomic="true" dir="auto"></p>
       </div>
+
+      {lesson === 'combine-and-or' && (
+        <details>
+          <summary>{visual.truthTable}</summary>
+          <table class="micro-results">
+            <thead><tr><th scope="col">{visual.ruleA}</th><th scope="col">{visual.ruleB}</th><th scope="col">AND</th><th scope="col">OR</th></tr></thead>
+            <tbody>
+              {[false, true].flatMap((a) => [false, true].map((b) => (
+                <tr>{[a, b, a && b, a || b].map((value) => <td><code dir="ltr">{String(value)}</code></td>)}</tr>
+              )))}
+            </tbody>
+          </table>
+        </details>
+      )}
 
       <details class="micro-explanation">
         <summary>{labels.explain}</summary>
@@ -108,6 +188,7 @@ const shuffled = [...ordered.slice(1), ordered[0]];
       </details>
     </section>
   </div>
+  {evidence && <BookingEvidence locale={locale} compare={lesson === 'read-the-diff'} />}
 </div>
 
 <script>import '../../scripts/micro-activity';</script>
