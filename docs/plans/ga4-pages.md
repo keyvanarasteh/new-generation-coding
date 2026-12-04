@@ -6,12 +6,14 @@ Measure aggregate use of public course content in Google Analytics 4 (GA4) after
 
 ## Implementation tasks
 
-- [ ] Decide the initial report questions and have the property owner approve the measurement ID, retention, access, and production origin. Use a GitHub Actions repository variable for the public GA4 measurement ID. Validate the value and emit the integration only for the intended Pages release with a matching origin. Keep local development, pull request builds, and unconfigured deployments free of tracking.
-- [ ] Implement Google’s basic consent mode. Gate the Google script and all measurement requests behind explicit consent. Give accept and decline equivalent access in a compact, keyboard-accessible prompt. Persist a versioned consent preference in this browser and expose the same choice under Settings in EN, TR, and FA.
-- [ ] Set analytics, advertising storage, advertising user data, and ad personalization to denied before tag initialization. Upon consent grant only analytics storage. Disable Google Signals, advertising personalization, enhanced measurement, and automatic page views. Keep analytics outside the PWA precache and avoid queues that replay actions recorded while offline or before consent.
-- [ ] Send one explicit page view per eligible page in the first release. Include only the canonical public route and allowlisted course locale. Strip query strings and fragments and prevent URL, referrer, and automatic event fields from bypassing the allowlist. Inspect the actual network payload. Exclude support forms, settings, auth/account pages, diagnostics, identity, and learner completion records. Propose other events separately if reports need them.
-- [ ] Implement withdrawal. Persist denial immediately, stop dispatch across same-origin tabs, clear the integration’s first-party analytics cookies where accessible, and provide a clean reload path to unload the tag. Verify withdrawal during script loading and after initialization. Explain the distinction between stopping future measurement and deleting historical data in GA4.
-- [ ] Update the localized privacy and browser-storage notices and maintainer runbook. Describe the analytics purpose, external recipient, what is sent, how to withdraw, and what cookies are actually used. Include preview, production verification, and rollback by removing the Pages variable and redeploying.
+- [x] Gate the Pages integration behind a valid GitHub Actions repository variable and a matching origin. Use a separate test fixture that is excluded from the deployment artifact.
+- [x] Implement basic consent mode and localized controls for EN, TR, and FA. Load the Google script only after opt-in. Keep the versioned choice in browser storage and expose it under Settings.
+- [x] Set advertising and analytics storage to denied before tag initialization. Grant analytics storage only, disable advertising and the automatic page view in the application, and issue one explicit view with the canonical public route and course locale. Skip support, settings, legal, offline, and other non-course routes.
+- [x] Skip URLs with any query string or fragment. Use a neutral analytics referrer and omit the HTTP referrer on the tag request. This avoids reading campaign data from the original navigation URL.
+- [x] Apply withdrawal across tabs, disable the tag even if its script is still loading, and remove the integration’s cookies where accessible. Keep Google resources out of the PWA precache and stop measurement if the browser goes offline.
+- [x] Update the localized privacy and browser-storage notices. Document the Pages configuration, property controls, staging verification, and rollback.
+- [ ] Have the property owner approve the measurement ID, property access and retention, reporting needs, and production origin. Disable enhanced measurement, Google Signals, advertising personalization, and any Ads destinations in the real property.
+- [ ] Verify actual network payloads, cookies, automatic GA4 events, and withdrawal in a separate staging property. Configure the production repository variable and run a live smoke test after release.
 
 ## Acceptance cases
 
@@ -20,7 +22,7 @@ Measure aggregate use of public course content in Google Analytics 4 (GA4) after
 | Measurement ID absent, local build, PR build, or wrong origin | No tag load, analytics cookies, or analytics requests |
 | First visit, decline, or browser storage unavailable | No analytics network traffic, including consent pings |
 | Accept, then open a second localized course or lesson page | One sanitized page view per eligible navigation after opt-in |
-| Visit a private or excluded route, or include a query or fragment | Excluded routes send nothing. Eligible requests contain no raw queries, fragments, or referrers |
+| Visit a private or excluded route, or include a query or fragment | No tag or measurement request. Eligible requests use the canonical route and a neutral referrer |
 | Withdraw or change consent in another tab | New requests stop, reload stays opted out, and course preferences and progress are preserved |
 | Offline, slow script, or blocked analytics host | Reading, navigation, and local progress continue to work |
 

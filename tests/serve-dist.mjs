@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 
-const root = resolve('dist');
+const root = resolve(process.env.TEST_DIST_DIR || 'dist');
 const base = process.env.TEST_BASE_PATH;
 const port = Number(process.env.TEST_PORT);
 const types = {
