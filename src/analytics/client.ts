@@ -66,6 +66,25 @@ export function initializeAnalytics(panel: HTMLElement) {
     return page && !location.search && !location.hash && navigator.onLine;
   }
 
+  // Commands go to the queue the Google tag reads. It expects `arguments` objects.
+  function gtag(..._command: unknown[]) { queuedCommands?.push(arguments); }
+
+  function viewFields() {
+    return {
+      page_location: page,
+      page_referrer: 'about:blank',
+      page_title: 'New Generation Coding',
+      language: locale,
+      ignore_referrer: true,
+    };
+  }
+
+  function sendView() {
+    google[disableKey] = false;
+    gtag('event', 'page_view', { ...viewFields(), send_to: id });
+  }
+
+  // The tag runs once per document, so a repeated call never counts a visit twice.
   function loadTag() {
     if (!eligibleView() || script || initialized || preference() !== 'granted') return;
 
@@ -73,7 +92,6 @@ export function initializeAnalytics(panel: HTMLElement) {
     script = pending;
     google[disableKey] = false;
     queuedCommands = google.dataLayer ??= [];
-    function gtag(..._command: unknown[]) { queuedCommands?.push(arguments); }
     gtag('consent', 'default', denied);
 
     pending.async = true;
@@ -86,15 +104,8 @@ export function initializeAnalytics(panel: HTMLElement) {
         return;
       }
       initialized = true;
-      const fields = {
-        page_location: page,
-        page_referrer: 'about:blank',
-        page_title: 'New Generation Coding',
-        language: locale,
-        ignore_referrer: true,
-      };
       const settings = {
-        ...fields,
+        ...viewFields(),
         send_page_view: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
@@ -108,7 +119,12 @@ export function initializeAnalytics(panel: HTMLElement) {
       gtag('set', settings);
       gtag('js', new Date());
       gtag('config', id, settings);
-      gtag('event', 'page_view', { ...fields, send_to: id });
+      sendView();
+    }, { once: true });
+    // A failed request must not block a later attempt.
+    pending.addEventListener('error', () => {
+      pending.remove();
+      if (pending === script) script = undefined;
     }, { once: true });
     document.head.append(pending);
   }
@@ -144,7 +160,8 @@ export function initializeAnalytics(panel: HTMLElement) {
 
   function synchronize() {
     const current = preference();
-    if (current !== 'granted') stop();
+    if (current === 'granted') loadTag();
+    else stop();
     render(current);
   }
 
@@ -154,9 +171,12 @@ export function initializeAnalytics(panel: HTMLElement) {
     if (event.key === key || event.key === null) synchronize();
   });
   addEventListener('pageshow', (event) => {
-    if (event.persisted) synchronize();
+    if (!event.persisted) return;
+    const counted = initialized;
+    synchronize();
+    // Returning with Back or Forward is a new visit.
+    if (counted && preference() === 'granted' && eligibleView()) sendView();
   });
   addEventListener('offline', () => stop(false));
   synchronize();
-  loadTag();
 }
