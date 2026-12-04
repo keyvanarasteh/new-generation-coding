@@ -23,8 +23,12 @@ const stepIcons = ['target', 'branch', 'check'] as const;
           <h1 id="intro">{copy.intro}</h1>
           <p class="lead">{copy.lead}</p>
           <div class="hero-actions">
-            <a class="primary-link" href={lessonPath(locale, 'first-decision')}>
-              <Icon name="arrow" class="directional-icon" />{copy.startLearning}
+            <a class="primary-link" data-course-start href={lessonPath(locale, 'first-decision')}>
+              <Icon name="arrow" class="directional-icon" /><span>{copy.startLearning}</span>
+            </a>
+            <a class="primary-link" data-course-continue hidden>
+              <Icon name="arrow" class="directional-icon" />
+              <span class="continue-label"><small>{copy.continueLearning}</small><strong data-continue-title></strong></span>
             </a>
             <a class="contents-button" href="#curriculum"><Icon name="book" />{copy.curriculum}</a>
           </div>

@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import { locales, type Locale } from '../content';
+import { supportCopy } from '../support/copy';
+
+interface Props {
+  locale: Locale;
+  home: string;
+  path: string;
+}
+
+const { locale, home, path } = Astro.props;
+const support = supportCopy[locale];
+const { copy } = locales[locale];
+const inLesson = path.startsWith('learn/');
+---
+<nav class="mobile-nav" aria-label={copy.courseNavigation}>
+  <div class="frame mobile-nav-links">
+    <a href={home} aria-current={path === '' ? 'page' : undefined}>
+      <span class="mobile-nav-icon"><Icon name="home" /></span>{support.home}
+    </a>
+    <a href={`${home}#curriculum`} data-mobile-contents-fallback={inLesson ? '' : undefined}>
+      <span class="mobile-nav-icon"><Icon name="book" /></span>{copy.curriculum}
+    </a>
+    {inLesson && (
+      <button type="button" data-mobile-contents-open aria-haspopup="dialog" aria-expanded="false"
+        aria-controls="lesson-contents-dialog" hidden>
+        <span class="mobile-nav-icon"><Icon name="book" /></span>{copy.curriculum}
+      </button>
+    )}
+    <a href={`${home}settings/`} aria-current={path === 'settings/' ? 'page' : undefined}>
+      <span class="mobile-nav-icon"><Icon name="settings" /></span>{support.settings}
+    </a>
+  </div>
+</nav>

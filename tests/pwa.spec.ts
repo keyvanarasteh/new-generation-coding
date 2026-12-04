@@ -80,6 +80,7 @@ test('unvisited lessons open offline with activities and localized fallback', as
   await context.setOffline(true);
 
   await page.goto('fa/learn/test-boundaries/?offline-test=1');
+  await expect(page.locator('.site-header [data-connection-status]')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
   await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(19, 26, 22)');
   const font = await page.evaluate(async () => {
@@ -109,8 +110,12 @@ test('a waiting update applies by choice without clearing progress or another ca
     const registration = await navigator.serviceWorker.getRegistration();
     await registration!.update();
   });
-  const update = page.getByRole('button', { name: 'Reload to update' });
+  const update = page.locator('.site-header').getByRole('button', { name: 'Reload to update' });
   await expect(update).toBeVisible({ timeout: 25_000 });
+  await context.setOffline(true);
+  await expect(update).toBeDisabled();
+  await context.setOffline(false);
+  await expect(update).toBeEnabled();
   await expect(page.getByRole('checkbox')).toBeChecked();
   await Promise.all([page.waitForEvent('load'), update.click()]);
   await expect(page.getByRole('checkbox')).toBeChecked();

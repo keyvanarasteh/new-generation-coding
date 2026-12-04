@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import type { Locale } from '../content';
+import { pwaCopy } from '../pwa/copy';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = pwaCopy[locale];
+---
+<div class="frame app-status">
+  <p class="connection-status" data-connection-status hidden role="status"><Icon name="wifiOff" />{copy.offline}</p>
+  <div class="update-status" data-update-notice hidden>
+    <p role="status">{copy.update}</p>
+    <button class="contents-button" type="button" data-apply-update><Icon name="refresh" />{copy.reload}</button>
+  </div>
+</div>

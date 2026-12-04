@@ -2,6 +2,8 @@
 import { locales, type Locale } from '../content';
 import '../styles.css';
 import CourseSplash from './CourseSplash.astro';
+import MobileNavigation from './MobileNavigation.astro';
+import PwaStatus from './PwaStatus.astro';
 import PwaControls from './PwaControls.astro';
 import PwaHead from './PwaHead.astro';
 import Icon from './Icon.astro';
@@ -65,8 +67,10 @@ const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? local
           </nav>
         </div>
       </div>
+      {import.meta.env.PROD && <PwaStatus locale={locale} />}
     </header>
 
+    <MobileNavigation locale={locale} home={homePath(locale)} path={path} />
     {analyticsPage && <AnalyticsConsent locale={locale} pageUrl={analyticsPage} />}
 
     <slot />
@@ -86,6 +90,19 @@ const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? local
       {import.meta.env.PROD && <PwaControls locale={locale} base={base} />}
     </footer>
     <script>
+      if ('ResizeObserver' in window) {
+        const bars = [
+          [document.querySelector<HTMLElement>('.site-header'), '--header-height'],
+          [document.querySelector<HTMLElement>('.mobile-nav'), '--bottom-bar-height'],
+        ] as const;
+        for (const [bar, property] of bars) {
+          if (!bar) continue;
+          new ResizeObserver(() => {
+            document.documentElement.style.setProperty(property, `${bar.offsetHeight}px`);
+          }).observe(bar);
+        }
+      }
+
       import "../scripts/progress";
       import "../support/diagnostics";
     </script>

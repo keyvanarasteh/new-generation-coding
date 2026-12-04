@@ -1,6 +1,7 @@
 ---
 import { locales, type Locale } from '../content';
 import { curriculum, type LessonId } from '../content/curriculum';
+import Icon from './Icon.astro';
 import TopicList from './TopicList.astro';
 import PilotPath from './PilotPath.astro';
 
@@ -20,7 +21,19 @@ const { copy } = locales[locale];
       <progress aria-labelledby="progress-label"></progress>
     </div>
   </div>
-  {!current && <PilotPath locale={locale} />}
+  {!current && (
+    <>
+      <PilotPath locale={locale} />
+      <div class="curriculum-search" role="search" aria-label={copy.curriculum} data-curriculum-search
+        data-empty={copy.noLessonsFound} data-results={copy.lessonsFound} hidden>
+        <label for="find-lesson"><Icon name="search" />{copy.findLesson}</label>
+        <input id="find-lesson" type="search" autocomplete="off" />
+        <p role="status"></p>
+      </div>
+    </>
+  )}
   <TopicList children={curriculum} locale={locale} current={current} topLevel />
   <p class="storage-warning" data-storage-warning hidden role="status">{copy.storageWarning}</p>
 </section>
+
+<script>import '../scripts/curriculum-search';</script>

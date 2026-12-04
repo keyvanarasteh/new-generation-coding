@@ -12,17 +12,12 @@ const { locale, base } = Astro.props;
 const copy = pwaCopy[locale];
 ---
 <div class="pwa-controls" data-course-pwa data-scope={`${base}/`}>
-  <p data-connection-status hidden role="status">{copy.offline}</p>
   <details data-install-options>
     <summary><Icon name="download" /><span>{copy.options}</span><Icon name="chevron" class="disclosure-arrow" /></summary>
     <button class="contents-button" type="button" data-install-app hidden>{copy.install}</button>
     <p data-install-help>{copy.instructions}</p>
     <p data-offline-ready hidden>{copy.offlineReady}</p>
   </details>
-  <div class="pwa-update" data-update-notice hidden>
-    <p role="status">{copy.update}</p>
-    <button class="contents-button" type="button" data-apply-update><Icon name="refresh" />{copy.reload}</button>
-  </div>
 </div>
 <script>import '../pwa/client';</script>
 
@@ -35,17 +30,4 @@ const copy = pwaCopy[locale];
   .pwa-controls details { border: 0; margin: 0; }
   .pwa-controls summary { inline-size: fit-content; padding-inline: .5rem; }
   .pwa-controls p { max-inline-size: 65ch; padding-block: .25rem; }
-  .pwa-update:not([hidden]) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .35rem .8rem;
-    inline-size: fit-content;
-    margin-block: .5rem;
-    padding-block: .35rem;
-    padding-inline: .85rem .5rem;
-    border: 1px solid var(--line);
-    border-radius: var(--card-radius);
-    background: var(--paper);
-  }
 </style>
