@@ -4,6 +4,7 @@ import '../styles.css';
 import CourseSplash from './CourseSplash.astro';
 import PwaControls from './PwaControls.astro';
 import PwaHead from './PwaHead.astro';
+import Icon from './Icon.astro';
 import SiteNavigation from './SiteNavigation.astro';
 import AnalyticsConsent from './AnalyticsConsent.astro';
 import { supportCopy } from '../support/copy';
@@ -48,8 +49,13 @@ const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? local
           <img src={`${base}/favicon.svg`} alt="" width="32" height="32" />
           {copy.brand}
         </a>
+        <a class="header-curriculum" href={`${homePath(locale)}#curriculum`}>
+          <Icon name="book" />{copy.curriculum}
+        </a>
         <div class="header-tools">
-          <nav aria-label={copy.language}>
+          <SiteNavigation locale={locale} home={homePath(locale)} path={path} />
+          <nav class="language-nav" aria-label={copy.language}>
+            <Icon name="globe" />
             {languages.map((language) => (
               <a href={localePath(language)} lang={language} dir={locales[language].direction}
                 hreflang={language} aria-current={language === locale ? 'page' : undefined}>
@@ -57,7 +63,6 @@ const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? local
               </a>
             ))}
           </nav>
-          <SiteNavigation locale={locale} home={homePath(locale)} path={path} />
         </div>
       </div>
     </header>
@@ -66,11 +71,17 @@ const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? local
 
     <slot />
     <footer class="frame footer">
-      <span>{copy.brand}</span><span>{copy.footer}</span>
+      <div class="footer-brand">
+        <a class="brand" href={homePath(locale)}>
+          <img src={`${base}/favicon.svg`} alt="" width="28" height="28" />
+          {copy.brand}
+        </a>
+        <small>{copy.footer}</small>
+      </div>
       <nav class="support-nav" aria-label={support.navigation}>
-        <a href={`${homePath(locale)}feedback/`}>{support.feedback}</a>
-        <a href={`${homePath(locale)}settings/`}>{support.settings}</a>
-        <a href={`${homePath(locale)}legal/`}>{support.legal}</a>
+        <a href={`${homePath(locale)}feedback/`}><Icon name="message" />{support.feedback}</a>
+        <a href={`${homePath(locale)}settings/`}><Icon name="settings" />{support.settings}</a>
+        <a href={`${homePath(locale)}legal/`}><Icon name="file" />{support.legal}</a>
       </nav>
       {import.meta.env.PROD && <PwaControls locale={locale} base={base} />}
     </footer>

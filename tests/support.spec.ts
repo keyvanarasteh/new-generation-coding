@@ -62,6 +62,7 @@ test('the site menu opens from the reading edge and links to appearance settings
   await expect(drawer.getByRole('button', { name: 'بستن' })).toBeFocused();
   const bounds = (await drawer.boundingBox())!;
   expect(bounds.x + bounds.width).toBe(width);
+  expect(bounds.height).toBe(844);
   await page.mouse.click(5, 300);
   await expect(drawer).toBeHidden();
   await expect(trigger).toBeFocused();
@@ -77,6 +78,12 @@ test('the site menu opens from the reading edge and links to appearance settings
   const turkishDrawer = page.getByRole('dialog', { name: 'Menü' });
   await expect(turkishDrawer.getByRole('link', { name: 'Geri bildirim' })).toHaveAttribute('aria-current', 'page');
   expect((await turkishDrawer.boundingBox())?.x).toBe(0);
+
+  await page.goto('fa/');
+  await trigger.click();
+  await drawer.locator('a[href$="#curriculum"]').click();
+  await expect(page).toHaveURL(/#curriculum$/);
+  await expect(page.locator('#curriculum')).toBeFocused();
 });
 
 test('feedback requires acknowledgment and retains the draft if delivery is limited', async ({ page }) => {

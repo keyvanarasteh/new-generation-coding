@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+import { taskCopy } from '../content/projects';
 import SiteLayout from './SiteLayout.astro';
 import FirstDecision from './lessons/FirstDecision.astro';
 import MicroGuide from './lessons/MicroGuide.astro';
@@ -31,6 +33,10 @@ const next = lessonIds[position + 1];
   <main id="main" class="frame lesson-layout" tabindex="-1">
     <LessonContents locale={locale} lesson={lesson} home={home} />
     <div class="lesson-body">
+      <nav class="lesson-jumps" aria-label={labels.jumpTo}>
+        <a href={guide ? '#practice-title' : '#flowchart'}><Icon name="branch" />{guide ? labels.practice : copy.trace}</a>
+        <a href="#task-title"><Icon name="check" />{taskCopy[locale].heading}</a>
+      </nav>
       <article aria-labelledby="lesson-title">
         {guide ? <MicroGuide guide={guide} lesson={lesson} locale={locale} /> : <FirstDecision locale={locale} />}
         {lesson === 'first-decision' && (
@@ -46,8 +52,8 @@ const next = lessonIds[position + 1];
         </div>
       </article>
       <nav class="lesson-navigation" aria-label={labels.navigate}>
-        {previous && <a href={lessonPath(locale, previous)}><small>{labels.previousLesson}</small>{lessonTitle(locale, previous)}</a>}
-        {next && <a href={lessonPath(locale, next)}><small>{labels.nextLesson}</small>{lessonTitle(locale, next)}</a>}
+        {previous && <a href={lessonPath(locale, previous)}><small><Icon name="arrow" class="previous-icon" />{labels.previousLesson}</small>{lessonTitle(locale, previous)}</a>}
+        {next && <a href={lessonPath(locale, next)}><small>{labels.nextLesson}<Icon name="arrow" class="directional-icon" /></small>{lessonTitle(locale, next)}</a>}
       </nav>
     </div>
   </main>

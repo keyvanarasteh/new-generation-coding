@@ -12,7 +12,7 @@ interface Props {
 const { locale, current } = Astro.props;
 const { copy } = locales[locale];
 ---
-<section class="curriculum" id="curriculum" aria-labelledby="curriculum-title">
+<section class:list={['curriculum', !current && 'home-curriculum']} id="curriculum" tabindex="-1" aria-labelledby="curriculum-title">
   <div class="curriculum-intro">
     <h2 id="curriculum-title">{copy.curriculum}</h2>
     <div data-progress hidden>

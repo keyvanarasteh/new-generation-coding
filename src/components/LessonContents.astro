@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import Curriculum from './Curriculum.astro';
 import { locales, type Locale } from '../content';
 import type { LessonId } from '../content/curriculum';
@@ -14,21 +15,26 @@ const { copy } = locales[locale];
 const close = { en: 'Close', tr: 'Kapat', fa: 'بستن' }[locale];
 ---
 <div class="lesson-contents">
-  <a class="text-link" href={`${home}#curriculum`} data-contents-fallback>{copy.curriculum}</a>
+  <a class="text-link" href={`${home}#curriculum`} data-contents-fallback><Icon name="list" />{copy.curriculum}</a>
   <button class="contents-button" type="button" aria-haspopup="dialog" aria-controls="lesson-contents-dialog" data-contents-open hidden>
-    {copy.curriculum}
+    <Icon name="list" />{copy.curriculum}
   </button>
   <aside class="lesson-sidebar" aria-labelledby="curriculum-title">
     <Curriculum locale={locale} current={lesson} />
   </aside>
-  <dialog id="lesson-contents-dialog" class="side-drawer contents-drawer" aria-labelledby="curriculum-title">
-    <form method="dialog">
-      <button class="contents-button" autofocus>{close}</button>
-    </form>
+  <dialog id="lesson-contents-dialog" class="side-drawer contents-drawer" aria-labelledby="lesson-contents-title">
+    <div class="drawer-header">
+      <strong id="lesson-contents-title">{copy.curriculum}</strong>
+      <form method="dialog">
+        <button class="contents-button icon-button" aria-label={close} autofocus><Icon name="close" /></button>
+      </form>
+    </div>
   </dialog>
 </div>
 
 <script>
+  import { closeOnBackdrop } from "../scripts/drawer";
+
   const trigger = document.querySelector<HTMLButtonElement>('[data-contents-open]');
   const fallback = document.querySelector<HTMLAnchorElement>('[data-contents-fallback]');
   const drawer = document.querySelector<HTMLDialogElement>('.contents-drawer');
@@ -39,6 +45,7 @@ const close = { en: 'Close', tr: 'Kapat', fa: 'بستن' }[locale];
     const wide = matchMedia('(min-width: 74rem)');
     fallback.hidden = true;
     trigger.hidden = false;
+    closeOnBackdrop(drawer);
 
     trigger.addEventListener('click', () => {
       drawer.append(curriculum);

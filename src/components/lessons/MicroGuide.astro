@@ -46,7 +46,7 @@ const shuffled = [...ordered.slice(1), ordered[0]];
     </div>
 
     <section class="micro-practice" aria-labelledby="practice-title">
-      <h2 id="practice-title">{labels.practice}</h2>
+      <h2 id="practice-title" tabindex="-1">{labels.practice}</h2>
       <p>{prompt}</p>
       <div class="micro-activity" data-activity={guide.mode} hidden>
         {guide.mode === 'compare' && (

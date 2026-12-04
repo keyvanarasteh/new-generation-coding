@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import type { Locale } from '../content';
 import { lessonPath, lessonTitle } from '../content/curriculum';
 import { pilotLessons } from '../content/pilot';
@@ -10,12 +11,15 @@ interface Props {
 const { locale } = Astro.props;
 const text = visualCopy[locale];
 ---
-<section class="pilot-path" aria-labelledby="pilot-title">
-  <h2 id="pilot-title">{text.pilot}</h2>
-  <p>{text.pilotLead}</p>
+<details class="pilot-path">
+  <summary>
+    <Icon name="branch" />
+    <span><strong>{text.pilot}</strong><span>{text.pilotLead}</span></span>
+    <Icon name="chevron" class="disclosure-arrow" />
+  </summary>
   <ol>
     {pilotLessons.map((lesson) => (
       <li><a href={lessonPath(locale, lesson)}>{lessonTitle(locale, lesson)}</a></li>
     ))}
   </ol>
-</section>
+</details>

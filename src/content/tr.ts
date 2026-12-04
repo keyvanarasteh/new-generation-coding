@@ -13,6 +13,7 @@ export default {
   aiTitle: 'Bir yapay zekâ ajanıyla çalış',
   aiBody: 'Ajana akış şemanı ve beklenen sonuçları ver. Kodu değiştirmeden önce planını anlatmasını, tek bir küçük değişiklik yapmasını ve testleri çalıştırmasını iste. Değişikliği kaydetmeden önce kod farkını ve gerçek test çıktısını incele.',
   aiPrompt: 'Bu akış şemasını seçtiğim dilde uygula. 59 puan için “Tekrar dene”, 60 ve 61 puan için “Geçti” gösterilmeli. Planını açıkla, üç testi ekle ve sonuçlarını göster.',
+  startLearning: 'Öğrenmeye başla',
   curriculum: 'Ders programı',
   progress: '{total} dersten {done} tanesi tamamlandı',
   done: 'Tamamlandı',

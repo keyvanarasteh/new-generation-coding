@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { locales, type Locale } from '../content';
 import { supportCopy } from '../support/copy';
 
@@ -12,44 +13,48 @@ const { locale, home, path } = Astro.props;
 const support = supportCopy[locale];
 const { copy } = locales[locale];
 ---
-<button class="contents-button" type="button" aria-haspopup="dialog" aria-controls="site-menu" data-site-menu-open hidden>
-  {support.menu}
+<button class="contents-button icon-button" type="button" aria-label={support.menu} aria-haspopup="dialog" aria-controls="site-menu" data-site-menu-open hidden>
+  <Icon name="menu" />
 </button>
 <dialog id="site-menu" class="side-drawer site-drawer" aria-labelledby="site-menu-title">
   <div class="drawer-header">
     <strong id="site-menu-title">{support.menu}</strong>
     <form method="dialog">
-      <button class="contents-button" autofocus>{support.closeMenu}</button>
+      <button class="contents-button icon-button" aria-label={support.closeMenu} autofocus><Icon name="close" /></button>
     </form>
   </div>
   <nav aria-labelledby="site-menu-title">
-    <a href={home} aria-current={path === '' ? 'page' : undefined}>{support.home}</a>
-    <a href={`${home}#curriculum`}>{copy.curriculum}</a>
-    <a href={`${home}settings/`} aria-current={path === 'settings/' ? 'page' : undefined}>{support.settings}</a>
-    <a href={`${home}feedback/`} aria-current={path === 'feedback/' ? 'page' : undefined}>{support.feedback}</a>
-    <a href={`${home}legal/`} aria-current={path === 'legal/' ? 'page' : undefined}>{support.legal}</a>
+    <a href={home} aria-current={path === '' ? 'page' : undefined}><Icon name="home" />{support.home}</a>
+    <a href={`${home}#curriculum`}><Icon name="book" />{copy.curriculum}</a>
+    <a href={`${home}settings/`} aria-current={path === 'settings/' ? 'page' : undefined}><Icon name="settings" />{support.settings}</a>
+    <a href={`${home}feedback/`} aria-current={path === 'feedback/' ? 'page' : undefined}><Icon name="message" />{support.feedback}</a>
+    <a href={`${home}legal/`} aria-current={path === 'legal/' ? 'page' : undefined}><Icon name="file" />{support.legal}</a>
   </nav>
 </dialog>
 
 <script>
+  import { closeOnBackdrop } from "../scripts/drawer";
+
   const trigger = document.querySelector<HTMLButtonElement>('[data-site-menu-open]');
   const drawer = document.querySelector<HTMLDialogElement>('#site-menu');
 
   if (trigger && typeof drawer?.showModal === 'function') {
     trigger.hidden = false;
     trigger.addEventListener('click', () => drawer.showModal());
-    drawer.addEventListener('close', () => trigger.focus({ preventScroll: true }));
+    let anchorTarget: HTMLElement | null = null;
+    drawer.addEventListener('close', () => {
+      (anchorTarget ?? trigger).focus({ preventScroll: true });
+      anchorTarget = null;
+    });
 
-    let pressedBackdrop = false;
-    const outsideDrawer = ({ clientX, clientY }: MouseEvent) => {
-      const bounds = drawer.getBoundingClientRect();
-      return clientX < bounds.left || clientX > bounds.right || clientY < bounds.top || clientY > bounds.bottom;
-    };
-    drawer.addEventListener('pointerdown', (event) => { pressedBackdrop = outsideDrawer(event); });
+    closeOnBackdrop(drawer);
     drawer.addEventListener('click', (event) => {
-      if (event.target instanceof Element && event.target.closest('nav a')) drawer.close();
-      else if (pressedBackdrop && event.target === drawer && outsideDrawer(event)) drawer.close();
-      pressedBackdrop = false;
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('nav a') : null;
+      if (!link) return;
+      if (link.hash === '#curriculum' && link.pathname === location.pathname) {
+        anchorTarget = document.getElementById('curriculum');
+      }
+      drawer.close();
     });
   }
 </script>

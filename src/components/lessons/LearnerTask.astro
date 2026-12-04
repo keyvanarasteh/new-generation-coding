@@ -14,7 +14,7 @@ const [mistake, task, evidence] = practice[lesson][locale];
 const levels = projectBriefs[lesson]?.[locale];
 ---
 <section class="lesson-task" data-learner-task aria-labelledby="task-title">
-  <h2 id="task-title">{copy.heading}</h2>
+  <h2 id="task-title" tabindex="-1">{copy.heading}</h2>
   <p>{task}</p>
   <p class="common-mistake"><strong>{copy.mistake}</strong> {mistake}</p>
   <details>

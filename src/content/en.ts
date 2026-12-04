@@ -11,6 +11,7 @@ export default {
   aiTitle: 'Work with an AI agent',
   aiBody: 'Give the agent your flowchart and expected results. Ask it to explain the plan before changing code, make one small change, and run the tests. Review the diff and the actual test output before you commit.',
   aiPrompt: 'Implement this flowchart in my chosen language. A score of 59 should show “Try again.” Scores of 60 and 61 should show “Pass.” Outline your plan, add the three tests, and show the results.',
+  startLearning: 'Start learning',
   curriculum: 'Curriculum',
   progress: 'Completed {done} of {total} lessons',
   done: 'Done',

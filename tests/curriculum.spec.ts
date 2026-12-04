@@ -173,3 +173,42 @@ test('lesson curriculum adapts from an RTL drawer to a wide sidebar', async ({ p
   await expect(sidebar.locator('a[aria-current="page"]')).toBeFocused();
   await expect(sidebar.locator('progress')).toHaveAttribute('value', '1');
 });
+
+test('home cards and the guided sequence work with the keyboard and without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 760 } });
+  try {
+    const page = await context.newPage();
+    for (const [url, start] of [['./', 'Start learning'], ['tr/', 'Öğrenmeye başla'], ['fa/', 'شروع یادگیری']]) {
+      await page.goto(url);
+      await expect(page.getByRole('link', { name: start })).toHaveAttribute('href', /learn\/first-decision\/$/);
+      const card = page.locator('.topic-list-root > li > details').first();
+      await expect(card).not.toHaveAttribute('open');
+      await card.locator('summary').first().press('Enter');
+      await expect(card.getByRole('link').first()).toBeVisible();
+      const pilot = page.locator('.pilot-path');
+      await expect(pilot).not.toHaveAttribute('open');
+      await pilot.locator('summary').press('Space');
+      await expect(pilot.getByRole('link').first()).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    }
+  } finally {
+    await context.close();
+  }
+});
+
+test('lesson jumps clear the sticky header and previous and next links remain usable', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 760 });
+  await page.goto('fa/learn/build-room-booking-checker/');
+  const header = page.locator('.site-header');
+  const jump = page.getByRole('navigation', { name: 'رفتن به بخش‌های درس' }).locator('a[href="#task-title"]');
+  await jump.press('Enter');
+  await expect(page).toHaveURL(/#task-title$/);
+  const task = page.locator('#task-title');
+  await expect(task).toBeFocused();
+  const taskBounds = (await task.boundingBox())!;
+  const headerBounds = (await header.boundingBox())!;
+  expect(taskBounds.y).toBeGreaterThanOrEqual(headerBounds.y + headerBounds.height);
+  await expect(page.getByRole('button', { name: 'منو' })).toBeInViewport();
+  await page.locator('.lesson-navigation a').last().click();
+  await expect(page).toHaveURL(/learn\/build-library-checkout-checker\/$/);
+});
