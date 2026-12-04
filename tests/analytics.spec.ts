@@ -7,8 +7,12 @@ const googleAnalytics = /https:\/\/[^/]*(?:googletagmanager|google-analytics|dou
 const mockedTag = `
   const queue = window.dataLayer;
   const push = queue.push;
+  // Like the real tag, \`js\` sends a view of its own unless global settings forbid it.
+  let automaticView = true;
   queue.push = function (...entries) {
     for (const entry of entries) {
+      if (entry[0] === 'set' && entry[1].send_page_view === false) automaticView = false;
+      if (entry[0] === 'js' && automaticView) fetch('${collect}?automatic=1', { mode: 'no-cors' });
       if (entry[0] === 'event' && entry[1] === 'page_view' && !window['ga-disable-${id}']) {
         fetch('${collect}?' + new URLSearchParams(entry[2]), { mode: 'no-cors' });
       }
@@ -64,9 +68,14 @@ test.describe('configured GA4 fixture', () => {
     expect(commands[1]).toEqual(['consent', 'update', {
       analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
     }]);
-    expect(commands[3]).toEqual(['config', id, expect.objectContaining({
+    const settings = expect.objectContaining({
+      page_location: new URL(lesson, baseURL).href,
       send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
-    })]);
+      cookie_prefix: 'ngcga',
+    });
+    expect(commands[2]).toEqual(['set', settings]);
+    expect(commands[3][0]).toBe('js');
+    expect(commands[4]).toEqual(['config', id, settings]);
 
     for (const path of ['fa/feedback/', 'tr/legal/privacy/', 'fa/offline/', 'tr/learn/first-decision/?private=secret#fragment']) {
       await page.goto(path);

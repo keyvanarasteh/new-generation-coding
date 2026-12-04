@@ -15,6 +15,10 @@ Measure aggregate use of public course content in Google Analytics 4 (GA4) after
 - [ ] Have the property owner approve the measurement ID, property access and retention, reporting needs, and production origin. Disable enhanced measurement, Google Signals, advertising personalization, and any Ads destinations in the real property.
 - [ ] Verify actual network payloads, cookies, automatic GA4 events, and withdrawal in a separate staging property. Configure the production repository variable and run a live smoke test after release.
 
+## Staging verification (2026-12-05)
+
+The real tag on a test property sent a second page view and wrote root `_ga` cookies until the options moved to `gtag('set', …)` before `js`. After that change an opted-in lesson visit sent one sanitized `page_view`, wrote only `ngcga_*` cookies under the course path, and withdrawal removed them. Enhanced measurement, automatic event detection, user-provided data, Google Signals, and ads personalization are off on both properties. Event retention is two months. The live production check follows the release.
+
 ## Acceptance cases
 
 | Situation | Expected result |

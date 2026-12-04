@@ -93,9 +93,7 @@ export function initializeAnalytics(panel: HTMLElement) {
         language: locale,
         ignore_referrer: true,
       };
-      gtag('consent', 'update', { ...denied, analytics_storage: 'granted' });
-      gtag('js', new Date());
-      gtag('config', id, {
+      const settings = {
         ...fields,
         send_page_view: false,
         allow_google_signals: false,
@@ -103,7 +101,13 @@ export function initializeAnalytics(panel: HTMLElement) {
         cookie_prefix: cookiePrefix,
         cookie_path: base,
         cookie_domain: location.hostname,
-      });
+      };
+      gtag('consent', 'update', { ...denied, analytics_storage: 'granted' });
+      // The tag configures itself on `js` and then ignores a repeated `config`.
+      // Global settings must come first, or it sends its own view and root cookies.
+      gtag('set', settings);
+      gtag('js', new Date());
+      gtag('config', id, settings);
       gtag('event', 'page_view', { ...fields, send_to: id });
     }, { once: true });
     document.head.append(pending);
