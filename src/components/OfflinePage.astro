@@ -1,0 +1,24 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import { locales, type Locale } from '../content';
+import { pwaCopy } from '../pwa/copy';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = pwaCopy[locale];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const home = locale === 'en' ? `${base}/` : `${base}/${locale}/`;
+---
+<SiteLayout locale={locale} path="offline/" title={copy.offlineTitle} description={copy.offlineBody}>
+  <main id="main" class="frame" tabindex="-1">
+    <section class="section">
+      <div>
+        <h1>{copy.offlineTitle}</h1>
+        <p class="lead">{copy.offlineBody}</p>
+        <a class="primary-link" href={`${home}#curriculum`}>{locales[locale].copy.curriculum}</a>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

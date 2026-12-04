@@ -1,0 +1,63 @@
+---
+import { locales, type Locale } from '../content';
+import { pwaCopy } from '../pwa/copy';
+
+interface Props {
+  locale: Locale;
+  base: string;
+}
+
+const { locale, base } = Astro.props;
+const { copy } = locales[locale];
+---
+<div class="course-splash" data-course-splash data-scope={base} hidden aria-hidden="true">
+  <img src={`${base}/favicon.svg`} alt="" width="72" height="72" />
+  <strong>{copy.brand}</strong>
+  <span>{pwaCopy[locale].loading}</span>
+</div>
+<script is:inline>
+  (() => {
+    const splash = document.querySelector('[data-course-splash]');
+    if (!splash || matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
+    try {
+      const key = 'ngc-splash:' + splash.dataset.scope;
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, 'seen');
+    } catch {
+      return;
+    }
+    splash.hidden = false;
+
+    const hide = () => { splash.hidden = true; };
+    // Await paint readiness, never the service worker or an artificial pause.
+    const reveal = () => requestAnimationFrame(() => requestAnimationFrame(hide));
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal, { once: true });
+    else reveal();
+    document.addEventListener('keydown', hide, { once: true });
+    addEventListener('pageshow', (event) => { if (event.persisted) hide(); });
+    setTimeout(hide, 800);
+  })();
+</script>
+
+<style>
+  .course-splash:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: .55rem;
+    padding: 1.25rem;
+    text-align: center;
+    background: var(--canvas);
+    color: var(--ink);
+    pointer-events: none;
+  }
+  .course-splash strong { font-size: clamp(1.25rem, 4vw, 1.65rem); }
+  .course-splash span { color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    .course-splash img { animation: course-appear .22s ease-out both; }
+    @keyframes course-appear { from { opacity: .5; transform: translateY(.2rem); } }
+  }
+</style>

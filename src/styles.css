@@ -425,3 +425,14 @@ button:focus-visible, input:focus-visible {
 }
 .booking-flow { display: grid; justify-items: center; margin-inline: auto; max-inline-size: 32rem; border-radius: .5rem; }
 .booking-flow > span { font-weight: 750; color: var(--accent); }
+
+body {
+  padding-inline-start: env(safe-area-inset-left);
+  padding-inline-end: env(safe-area-inset-right);
+  padding-block-start: env(safe-area-inset-top);
+  padding-block-end: env(safe-area-inset-bottom);
+}
+html[dir="rtl"] body {
+  padding-inline-start: env(safe-area-inset-right);
+  padding-inline-end: env(safe-area-inset-left);
+}

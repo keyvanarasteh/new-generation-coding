@@ -1,0 +1,35 @@
+---
+import { locales, type Locale } from '../content';
+import { faviconSizes, launchImages, theme, touchSizes } from '../pwa/assets.mjs';
+
+interface Props {
+  locale: Locale;
+  base: string;
+}
+
+const { locale, base } = Astro.props;
+const { copy } = locales[locale];
+const manifest = locale === 'en' ? 'manifest.webmanifest' : `manifest-${locale}.webmanifest`;
+---
+<meta name="theme-color" content={theme.light} media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content={theme.dark} media="(prefers-color-scheme: dark)" />
+{import.meta.env.PROD && (
+  <>
+    <link rel="icon" href={`${base}/favicon.ico`} sizes="16x16 32x32 48x48" />
+    {faviconSizes.map((size) => (
+      <link rel="icon" href={`${base}/pwa/favicon-${size}.png`} type="image/png" sizes={`${size}x${size}`} />
+    ))}
+    <link rel="manifest" href={`${base}/${manifest}`} />
+    <link rel="mask-icon" href={`${base}/pwa/safari-pinned-tab.svg`} color={theme.brand} />
+    {touchSizes.map((size) => (
+      <link rel="apple-touch-icon" href={`${base}/pwa/apple-touch-icon-${size}.png`} sizes={`${size}x${size}`} />
+    ))}
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content={copy.brand} />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    {launchImages.map(({ file, media }) => (
+      <link rel="apple-touch-startup-image" href={`${base}/pwa/startup/${file}`} media={media} />
+    ))}
+  </>
+)}
+<link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" sizes="any" />

@@ -1,6 +1,9 @@
 ---
 import { locales, type Locale } from '../content';
 import '../styles.css';
+import CourseSplash from './CourseSplash.astro';
+import PwaControls from './PwaControls.astro';
+import PwaHead from './PwaHead.astro';
 
 interface Props {
   locale: Locale;
@@ -22,16 +25,17 @@ const localizedUrl = (language: Locale) =>
 <html lang={locale} dir={direction}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description ?? copy.description} />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <PwaHead locale={locale} base={base} />
     {Astro.site && <link rel="canonical" href={localizedUrl(locale)} />}
     {languages.map((language) => <link rel="alternate" hreflang={language} href={localizedUrl(language)} />)}
     <link rel="alternate" hreflang="x-default" href={localizedUrl('en')} />
     <title>{title ? `${title} | ${copy.brand}` : copy.brand}</title>
   </head>
   <body>
+    {!path && <CourseSplash locale={locale} base={base} />}
     <a class="skip-link" href="#main">{copy.skip}</a>
     <header class="site-header">
       <div class="frame header-content">
@@ -51,7 +55,10 @@ const localizedUrl = (language: Locale) =>
     </header>
 
     <slot />
-    <footer class="frame footer"><span>{copy.brand}</span><span>{copy.footer}</span></footer>
+    <footer class="frame footer">
+      <span>{copy.brand}</span><span>{copy.footer}</span>
+      {import.meta.env.PROD && <PwaControls locale={locale} base={base} />}
+    </footer>
     <script>import "../scripts/progress";</script>
   </body>
 </html>

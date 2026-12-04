@@ -10,6 +10,9 @@ const types = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
 };
 
 createServer(async (request, response) => {
@@ -18,8 +21,15 @@ createServer(async (request, response) => {
     if (path.startsWith(base)) {
       const file = resolve(root, path.slice(base.length) + (path.endsWith('/') ? 'index.html' : ''));
       if (file.startsWith(root + sep)) {
-        const bytes = await readFile(file);
-        response.writeHead(200, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream' }).end(bytes);
+        let bytes = await readFile(file);
+        const headers = { 'Content-Type': types[extname(file)] ?? 'application/octet-stream' };
+        if (path === base + 'sw.js') {
+          headers['Cache-Control'] = 'no-store';
+          if (request.headers.cookie?.split('; ').includes('pwa-test-revision=2')) {
+            bytes = Buffer.from(bytes.toString().replace(/const REVISION = "([^"]+)";/, 'const REVISION = "$1-test";'));
+          }
+        }
+        response.writeHead(200, headers).end(bytes);
         return;
       }
     }

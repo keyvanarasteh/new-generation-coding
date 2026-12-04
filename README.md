@@ -42,6 +42,12 @@ Use the **Guided booking sequence** from the curriculum. Ask the learner to expl
 
 For each step, record whether the learner completed it unaided, which hint they needed, and where the explanation or visual caused confusion. Collect the diagram, test output, and focused diff with the learner’s agreement. Record observations anonymously and keep individual submissions outside this public repository. Fix repeated points of confusion and repeat the same walkthrough with another beginner.
 
+### Install and read offline
+
+Open **Install and offline access** in the site footer. Use the browser’s install control or Add to Home Screen on Safari. The app opens in the language you installed from. Once the footer reports that lessons are available offline, all three curricula and their lesson activities are available in that browser, including pages you have never opened. Progress remains in browser storage. When a release is ready, the app offers a reload so the learner can finish the current activity first.
+
+The Astro build generates the legacy ICO, regular and maskable PNG icons, Apple touch icons, and light and dark Apple startup images from `public/favicon.svg`. It also writes a service worker for the completed static release. Apple startup variants are fetched separately from the offline course content. Test the PWA using a production build on HTTPS or localhost. [MDN web app manifests](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest) · [Apple web app launch images](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html)
+
 ### Verify a release
 
 The [shared booking contract](examples/booking/cases.json) supplies the same three cases to the Python, JavaScript, and Go examples. The example checks also verify that the intentionally faulty comparison fails only the zero-seat case. Run the examples with Node.js, Python 3, and Go installed.
