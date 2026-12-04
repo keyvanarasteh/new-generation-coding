@@ -189,9 +189,12 @@ test.describe('configured GA4 fixture', () => {
     await page.waitForTimeout(500);
     expect(views).toHaveLength(2);
 
+    const disabled = () => page.evaluate(() => (window as unknown as Record<string, boolean>)['ga-disable-G-NGCTEST42']);
+    expect(await disabled()).toBe(true);
+
     // Allowing again does not recount the visit that was already measured.
     await settings.getByRole('button', { name: 'Allow analytics' }).click();
-    await page.waitForTimeout(500);
+    await expect.poll(disabled).toBe(false);
     expect(views).toHaveLength(2);
     await restoreFromHistory(page);
     await expect.poll(() => views.length).toBe(3);
@@ -201,7 +204,7 @@ test.describe('configured GA4 fixture', () => {
     await retried.goto('learn/first-decision/');
     await expect(retried.locator('script[src*="googletagmanager.com"]')).toHaveCount(0);
     failTag = false;
-    await restoreFromHistory(retried);
+    await retried.evaluate(() => dispatchEvent(new Event('online')));
     await expect.poll(() => views.length).toBe(4);
   });
 

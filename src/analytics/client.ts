@@ -27,6 +27,7 @@ export function initializeAnalytics(panel: HTMLElement) {
   let queuedCommands: IArguments[] | undefined;
   let initialized = false;
   let storageFailed = false;
+  let loadFailed = false;
 
   function preference(): Preference {
     if (storageFailed) return 'unavailable';
@@ -86,7 +87,13 @@ export function initializeAnalytics(panel: HTMLElement) {
 
   // The tag runs once per document, so a repeated call never counts a visit twice.
   function loadTag() {
-    if (!eligibleView() || script || initialized || preference() !== 'granted') return;
+    if (!eligibleView() || script || preference() !== 'granted') return;
+    if (initialized) {
+      // Consent was granted again. This visit has already been counted.
+      google[disableKey] = false;
+      return;
+    }
+    loadFailed = false;
 
     const pending = document.createElement('script');
     script = pending;
@@ -124,7 +131,9 @@ export function initializeAnalytics(panel: HTMLElement) {
     // A failed request must not block a later attempt.
     pending.addEventListener('error', () => {
       pending.remove();
-      if (pending === script) script = undefined;
+      if (pending !== script) return;
+      script = undefined;
+      loadFailed = true;
     }, { once: true });
     document.head.append(pending);
   }
@@ -168,7 +177,10 @@ export function initializeAnalytics(panel: HTMLElement) {
   allow.addEventListener('click', () => choose('granted'));
   deny.addEventListener('click', () => choose('denied'));
   addEventListener('storage', (event) => {
-    if (event.key === key || event.key === null) synchronize();
+    if (event.key !== key && event.key !== null) return;
+    // A choice another tab could save replaces this tab's failed write.
+    storageFailed = false;
+    synchronize();
   });
   addEventListener('pageshow', (event) => {
     if (!event.persisted) return;
@@ -178,5 +190,9 @@ export function initializeAnalytics(panel: HTMLElement) {
     if (counted && preference() === 'granted' && eligibleView()) sendView();
   });
   addEventListener('offline', () => stop(false));
+  // Retry only a request that failed. Pages opened offline are not replayed.
+  addEventListener('online', () => {
+    if (loadFailed) loadTag();
+  });
   synchronize();
 }
