@@ -270,9 +270,9 @@ test('phone navigation is reachable and leaves the footer and lesson anchors uno
   await page.keyboard.press('End');
   await expect(page.locator('.pwa-controls summary')).toBeInViewport();
   await expect.poll(() => bar.evaluate((nav) => {
-    const footer = document.querySelector('footer')!;
-    return footer.getBoundingClientRect().bottom - nav.getBoundingClientRect().top;
-  })).toBeLessThanOrEqual(0);
+    const footer = document.querySelector('footer')?.getBoundingClientRect();
+    return !!footer && footer.height > 0 && footer.bottom <= nav.getBoundingClientRect().top;
+  })).toBe(true);
   await page.setViewportSize({ width: 1024, height: 720 });
   await expect(bar).toBeHidden();
 });
