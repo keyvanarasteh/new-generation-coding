@@ -1,0 +1,8 @@
+# Browser data and support
+
+Completion and appearance are stored in the current browser. Support submissions are deliberate learner actions and have localized privacy and storage notices.
+
+- [Progress](../src/scripts/progress.ts) is keyed by lesson ID and shared between language variants. Retain saved completion when reorganizing lessons. Preserve local reading and marking behavior when offline.
+- [Appearance](../src/components/PwaHead.astro) follows the device until a learner chooses a mode. The override is scoped to the Pages base and shared across locale variants.
+- [Feedback](../src/support/feedback.ts) requires acknowledgment that submissions may be public. [Diagnostics](../src/support/diagnostics.ts) start off, retain one sanitized local draft when enabled, and require review and an explicit send. Mock these writes in tests.
+- Update the [localized legal notices](../src/support/legal.ts) when changing what the browser stores, what data leaves the device, or who receives it. Record decisions and tests for any change that adds external measurement or account data.

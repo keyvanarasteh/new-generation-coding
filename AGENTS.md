@@ -1,6 +1,6 @@
 # New Generation Coding agent instructions
 
-Read this file and [README.md](README.md) before changing the repository. If `plan/README.md` exists, open it and follow its reading map for the area you are changing. The local plan is Git-ignored and contains the maintainer’s handbooks and reference paths. A fresh clone can work from these instructions, the README, and the current implementation. Keep local planning files, external private source, and learner data out of commits and the published site.
+Read this file, [README.md](README.md), and the relevant [LAT knowledge graph](lat.md/lat.md) nodes before changing the repository. If `plan/README.md` exists, open it and follow its reading map for the area you are changing. The local plan is Git-ignored and contains the maintainer’s handbooks and reference paths. A fresh clone can work from these instructions, the README, and the current implementation. Keep local planning files, external private source, and learner data out of commits and the published site.
 
 ## Teaching and curriculum
 
@@ -16,3 +16,8 @@ Read this file and [README.md](README.md) before changing the repository. If `pl
 - Preserve local progress and the installable offline course. Prefer the existing PWA components and generated assets. Let learners apply an available update when they are ready to reload.
 - Keep feedback and diagnostic submissions deliberate and consistent with the legal pages. Diagnostic capture starts disabled, stores one sanitized local draft, and requires explicit review and submission. Mock support writes in tests.
 - Verify the relevant behavior before delivery. For release verification, run the shared language examples, build using the Pages base path, and run the browser suite. See the README for commands and the deployment workflow.
+
+## Pull requests
+
+- Use the [PR template](.github/PULL_REQUEST_TEMPLATE.md) and apply one activity and one priority from the [PR label standards](docs/plans/pr-labels.md). Include planned tasks and acceptance cases in plan-only drafts.
+- Update the relevant LAT node when behavior or repository standards change. Run `lat check` after editing the graph.

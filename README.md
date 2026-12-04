@@ -99,6 +99,10 @@ scripts/deploy-page.sh
 
 Follow deployments in the [GitHub Actions workflow](https://github.com/keyvanarasteh/new-generation-coding/actions/workflows/deploy-pages.yml).
 
+## Contributing
+
+Start with the [LAT knowledge graph](lat.md/lat.md), [repository instructions](AGENTS.md), and [PR label standards](docs/plans/pr-labels.md).
+
 ## License
 
 [Apache License 2.0](LICENSE)
