@@ -1,8 +1,11 @@
 ---
 import SiteLayout from './SiteLayout.astro';
 import FirstDecision from './lessons/FirstDecision.astro';
+import MicroGuide from './lessons/MicroGuide.astro';
 import { locales, type Locale } from '../content';
-import type { LessonId } from '../content/curriculum';
+import { lessonIds, lessonPath, lessonTitle, type LessonId } from '../content/curriculum';
+import { activityCopy } from '../content/activity-copy';
+import { guides } from '../content/guides';
 
 interface Props {
   locale: Locale;
@@ -11,20 +14,22 @@ interface Props {
 
 const { locale, lesson } = Astro.props;
 const { copy } = locales[locale];
-const title = copy.lessonTitles[lesson];
-const lessons = {
-  'first-decision': { Content: FirstDecision, description: copy.lessonIntro },
-} satisfies Record<LessonId, { Content: typeof FirstDecision; description: string }>;
-const { Content, description } = lessons[lesson];
+const labels = activityCopy[locale];
+const title = lessonTitle(locale, lesson);
+const guide = lesson === 'first-decision' ? undefined : guides[lesson];
+const description = guide?.text[locale][1] ?? copy.lessonIntro;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const home = locale === 'en' ? `${base}/` : `${base}/${locale}/`;
+const position = lessonIds.indexOf(lesson);
+const previous = position > 0 ? lessonIds[position - 1] : undefined;
+const next = lessonIds[position + 1];
 ---
 <SiteLayout locale={locale} path={`learn/${lesson}/`} title={title} description={description}>
   <main id="main" class="frame" tabindex="-1">
     <a class="text-link lesson-back" href={`${home}#curriculum`}>{copy.curriculum}</a>
     <article aria-labelledby="lesson-title">
-      <Content locale={locale} />
-      <div class="completion" data-completion hidden>
+      {guide ? <MicroGuide guide={guide} locale={locale} /> : <FirstDecision locale={locale} />}
+      <div class="completion lesson-completion" data-completion hidden>
         <label>
           <input type="checkbox" data-lesson={lesson} autocomplete="off" />
           {copy.markDone}
@@ -32,5 +37,9 @@ const home = locale === 'en' ? `${base}/` : `${base}/${locale}/`;
         <p data-storage-warning hidden role="status">{copy.storageWarning}</p>
       </div>
     </article>
+    <nav class="lesson-navigation" aria-label={labels.navigate}>
+      {previous && <a href={lessonPath(locale, previous)}><small>{labels.previousLesson}</small>{lessonTitle(locale, previous)}</a>}
+      {next && <a href={lessonPath(locale, next)}><small>{labels.nextLesson}</small>{lessonTitle(locale, next)}</a>}
+    </nav>
   </main>
 </SiteLayout>

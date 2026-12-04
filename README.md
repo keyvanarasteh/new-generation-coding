@@ -14,7 +14,7 @@ Vibe coding can leave requirements implicit and bugs unchecked. This guide makes
 4. **Implement in small changes.** Give the agent the plan and expected results. Ask it to check the language’s documentation and explain its approach before editing.
 5. **Verify and commit.** Run the tests, inspect the actual output and code changes, and commit once the result matches the plan.
 
-The starter lesson follows a simple rule. A score of 60 or higher passes. Learners trace 59, 60, and 61, then give an agent those same inputs and expected results as tests. The full curriculum will follow the topics supplied by the course author.
+The course follows a study-room booking rule from problem statement and flowchart through implementation, tests, and a reviewed Git commit. The same checks run in Python, JavaScript, and Go. Separate practice projects cover library checkout and classroom quiz scoring.
 
 ## The site
 
@@ -24,11 +24,11 @@ The static Astro site serves English at `/`, Turkish at `/tr/`, and Persian at `
 
 ### Curriculum and progress
 
-Browse the collapsible classifications to open a micro-lesson. Each lesson has its own address. The starter lesson lets learners step through the flowchart with three scores around the passing threshold. The animation honors the browser’s reduced-motion preference.
+The course has 33 micro-guides across problem solving, flowcharts and logic, programming foundations, language workshops, DevOps-style planned coding with AI, testing and delivery, and practice projects. Each guide has its own address. Learners can compare outcomes, classify cards, order steps, or trace a process before revealing the explanation. Motion honors the browser’s reduced-motion preference.
 
 Marking a lesson as done updates the curriculum progress meter. Progress is stored in the current browser and restored on later visits, including when switching between English, Turkish, and Persian. Clearing site data resets progress.
 
-The classification tree lives in `src/content/curriculum.ts` and supports up to six category levels. To add a lesson, give it a stable ID, include it in the tree, add its titles and text in all three languages, and register its component in `src/components/Lesson.astro`. Lesson links and completion records use the ID, so you can move a lesson to a different category without breaking either.
+The classification tree lives in `src/content/curriculum.ts` and supports up to six category levels. To add a micro-guide, choose a stable ID, write the three localized versions in the matching file under `src/content/guides/`, and place the ID in the tree. The build validates that each guide appears exactly once and that its activity has corresponding examples in all three languages. Lesson links and completion records use the ID, so you can move a guide to another category without breaking links or progress.
 
 ### Run locally
 

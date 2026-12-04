@@ -1,0 +1,140 @@
+for (const activity of document.querySelectorAll<HTMLElement>('[data-activity]')) {
+  const outcome = activity.querySelector<HTMLElement>('[data-outcome]')!;
+  switch (activity.dataset.activity) {
+    case 'compare':
+      setupComparison(activity, outcome);
+      break;
+    case 'trace':
+      setupTrace(activity, outcome);
+      break;
+    case 'order':
+      setupOrdering(activity, outcome);
+      break;
+    case 'classify':
+      setupClassification(activity, outcome);
+      break;
+  }
+  activity.hidden = false;
+}
+
+function setupComparison(activity: HTMLElement, outcome: HTMLElement) {
+  const choices = [...activity.querySelectorAll<HTMLButtonElement>('[data-compare]')];
+  const capacity = activity.querySelector<HTMLElement>('[data-capacity]');
+
+  for (const [index, choice] of choices.entries()) {
+    choice.addEventListener('click', () => {
+      for (const item of choices) item.setAttribute('aria-pressed', String(item === choice));
+      outcome.textContent = choice.dataset.compare!;
+      if (capacity) {
+        const seats = capacity.querySelectorAll<HTMLElement>('[data-seat]');
+        seats.forEach((seat, slot) => seat.toggleAttribute('data-free', slot < index));
+        capacity.hidden = false;
+      }
+    });
+  }
+}
+
+function setupTrace(activity: HTMLElement, outcome: HTMLElement) {
+  const examples = [...activity.querySelectorAll<HTMLElement>('[data-trace-example]')];
+  const counter = activity.querySelector<HTMLElement>('[data-trace-count]')!;
+  const labels = activity.querySelector<HTMLElement>('[data-trace-step]')!;
+  const previous = activity.querySelector<HTMLButtonElement>('[data-previous-step]')!;
+  const next = activity.querySelector<HTMLButtonElement>('[data-next-step]')!;
+  const number = new Intl.NumberFormat(document.documentElement.lang);
+  let step = 0;
+
+  function render() {
+    for (const [index, example] of examples.entries()) {
+      if (index === step) example.setAttribute('aria-current', 'step');
+      else example.removeAttribute('aria-current');
+    }
+    counter.textContent = labels.dataset.traceStep!
+      .replace('{step}', number.format(step + 1))
+      .replace('{total}', number.format(examples.length));
+    outcome.textContent = examples[step].dataset.traceExample!;
+    previous.setAttribute('aria-disabled', String(step === 0));
+    next.setAttribute('aria-disabled', String(step === examples.length - 1));
+  }
+
+  previous.addEventListener('click', () => {
+    if (step > 0) {
+      step -= 1;
+      render();
+    }
+  });
+  next.addEventListener('click', () => {
+    if (step < examples.length - 1) {
+      step += 1;
+      render();
+    }
+  });
+  render();
+}
+
+function setupOrdering(activity: HTMLElement, outcome: HTMLElement) {
+  const order = activity.querySelector<HTMLElement>('[data-order]')!;
+  const choices = [...activity.querySelectorAll<HTMLButtonElement>('[data-order-choice]')];
+  const selection = activity.querySelector<HTMLOListElement>('[data-order-selection]')!;
+  const reset = activity.querySelector<HTMLButtonElement>('[data-reset-order]')!;
+  const selected: number[] = [];
+  outcome.textContent = order.dataset.ready!;
+
+  for (const choice of choices) {
+    choice.addEventListener('click', () => {
+      if (choice.getAttribute('aria-pressed') === 'true') return;
+      const item = document.createElement('li');
+      item.dir = 'auto';
+      item.textContent = choice.textContent;
+      selection.append(item);
+      selected.push(Number(choice.dataset.orderChoice));
+      choice.setAttribute('aria-pressed', 'true');
+      if (selected.length === choices.length) {
+        const correct = selected.every((index, position) => index === position);
+        outcome.textContent = correct ? order.dataset.correct! : order.dataset.retry!;
+      }
+    });
+    choice.setAttribute('aria-pressed', 'false');
+  }
+  reset.addEventListener('click', () => {
+    for (const choice of choices) choice.setAttribute('aria-pressed', 'false');
+    selection.replaceChildren();
+    selected.length = 0;
+    outcome.textContent = order.dataset.ready!;
+    choices[0].focus();
+  });
+}
+
+function setupClassification(activity: HTMLElement, outcome: HTMLElement) {
+  const board = activity.querySelector<HTMLElement>('[data-classify]')!;
+  const selects = [...board.querySelectorAll<HTMLSelectElement>('[data-answer]')];
+  const check = board.querySelector<HTMLButtonElement>('[data-check-classification]')!;
+  const hint = board.querySelector<HTMLElement>('[data-classification-hint]')!;
+
+  function sync() {
+    const ready = selects.every((select) => select.value);
+    check.setAttribute('aria-disabled', String(!ready));
+    hint.hidden = ready;
+    outcome.textContent = '';
+  }
+  for (const select of selects) {
+    select.addEventListener('change', () => {
+      const result = select.closest('.micro-classification')!.querySelector<HTMLElement>('[data-classification-result]')!;
+      result.hidden = true;
+      sync();
+    });
+  }
+  check.addEventListener('click', () => {
+    if (check.getAttribute('aria-disabled') === 'true') return;
+    let correct = true;
+    for (const select of selects) {
+      const result = select.closest('.micro-classification')!.querySelector<HTMLElement>('[data-classification-result]')!;
+      const matched = select.value === select.dataset.answer;
+      correct &&= matched;
+      const label = matched ? board.dataset.correct! : board.dataset.retry!;
+      result.textContent = `${label} · ${select.dataset.explanation}`;
+      result.hidden = false;
+    }
+    outcome.textContent = correct ? board.dataset.correct! : board.dataset.retry!;
+  });
+  sync();
+}

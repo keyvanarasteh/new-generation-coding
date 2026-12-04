@@ -18,6 +18,6 @@ const { copy } = locales[locale];
       <progress aria-labelledby="progress-label"></progress>
     </div>
   </div>
-  <TopicList children={curriculum} locale={locale} />
+  <TopicList children={curriculum} locale={locale} topLevel />
   <p class="storage-warning" data-storage-warning hidden role="status">{copy.storageWarning}</p>
 </section>

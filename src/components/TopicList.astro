@@ -1,25 +1,26 @@
 ---
 import { locales, type Locale } from '../content';
-import { lessonPath, type Topic } from '../content/curriculum';
+import { lessonPath, lessonTitle, type Topic } from '../content/curriculum';
 
 interface Props {
   children: Topic['children'];
   locale: Locale;
+  topLevel?: boolean;
 }
 
-const { children, locale } = Astro.props;
+const { children, locale, topLevel = false } = Astro.props;
 const { copy } = locales[locale];
 ---
 <ul class="topic-list">
-  {children.map((child) => (
+  {children.map((child, index) => (
     <li>
       {typeof child === 'string' ? (
         <div class="lesson-row">
-          <a href={lessonPath(locale, child)}>{copy.lessonTitles[child]}</a>
+          <a href={lessonPath(locale, child)}>{lessonTitle(locale, child)}</a>
           <span data-completed={child} hidden>{copy.done}</span>
         </div>
       ) : (
-        <details open>
+        <details open={!topLevel || index === 0}>
           <summary>{child.title[locale]}</summary>
           <Astro.self children={child.children} locale={locale} />
         </details>

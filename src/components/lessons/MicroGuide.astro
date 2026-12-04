@@ -1,0 +1,113 @@
+---
+import type { Locale } from '../../content';
+import type { Guide } from '../../content/guides/model';
+import { activityCopy } from '../../content/activity-copy';
+
+interface Props {
+  guide: Guide;
+  locale: Locale;
+}
+
+const { guide, locale } = Astro.props;
+const labels = activityCopy[locale];
+const [title, concept, scenario, prompt, examples, explanation] = guide.text[locale];
+const ordered = examples.map(([label, outcome], index) => ({ label, outcome, index }));
+const shuffled = [...ordered.slice(1), ordered[0]];
+---
+<div class="micro-guide">
+  <header class="micro-header">
+    <h1 id="lesson-title">{title}</h1>
+    <p class="lead">{concept}</p>
+  </header>
+
+  <div class="micro-grid">
+    <div class="micro-context">
+      <section aria-labelledby="scenario-title">
+        <h2 id="scenario-title">{labels.scenario}</h2>
+        <p>{scenario}</p>
+      </section>
+      {guide.snippets?.map(({ label, source }) => (
+        <figure class="micro-code">
+          <figcaption>{label}</figcaption>
+          <pre dir="ltr" tabindex="0"><code>{source}</code></pre>
+        </figure>
+      ))}
+    </div>
+
+    <section class="micro-practice" aria-labelledby="practice-title">
+      <h2 id="practice-title">{labels.practice}</h2>
+      <p>{prompt}</p>
+      <div class="micro-activity" data-activity={guide.mode} hidden>
+        {guide.mode === 'compare' && (
+          <div class="micro-choices">
+            {ordered.map(({ label, outcome }) => (
+              <button type="button" data-compare={outcome} aria-pressed="false" dir="auto">{label}</button>
+            ))}
+          </div>
+        )}
+        {guide.visual === 'room-capacity' && (
+          <div class="micro-capacity" data-capacity aria-hidden="true" hidden>
+            <span data-seat></span><span data-seat></span>
+          </div>
+        )}
+        {guide.mode === 'trace' && (
+          <div data-trace-step={labels.step}>
+            <ol class="micro-trace">
+              {ordered.map(({ label, outcome }, index) => (
+                <li data-trace-example={outcome} aria-current={index === 0 ? 'step' : undefined} dir="auto">{label}</li>
+              ))}
+            </ol>
+            <p class="micro-step-count" data-trace-count></p>
+            <div class="micro-actions">
+              <button type="button" data-previous-step>{labels.back}</button>
+              <button type="button" data-next-step>{labels.next}</button>
+            </div>
+          </div>
+        )}
+        {guide.mode === 'order' && (
+          <div data-order data-correct={labels.orderCorrect} data-retry={labels.orderRetry} data-ready={labels.orderReady}>
+            <div class="micro-choices">
+              {shuffled.map(({ label, index }) => (
+                <button type="button" data-order-choice={index} dir="auto">{label}</button>
+              ))}
+            </div>
+            <ol class="micro-selection" data-order-selection></ol>
+            <div class="micro-actions"><button type="button" data-reset-order>{labels.reset}</button></div>
+          </div>
+        )}
+        {guide.mode === 'classify' && (
+          <div data-classify data-correct={labels.correct} data-retry={labels.retry}>
+            {ordered.map(({ label, outcome, index }) => (
+              <div class="micro-classification">
+                <label>
+                  <span dir="auto">{label}</span>
+                  <select data-answer={guide.answers[index]} data-explanation={outcome}>
+                    <option value="">{labels.choose}</option>
+                    <option value="input">{labels.input}</option>
+                    <option value="output">{labels.output}</option>
+                  </select>
+                </label>
+                <p data-classification-result hidden></p>
+              </div>
+            ))}
+            <p data-classification-hint>{labels.classifyHint}</p>
+            <div class="micro-actions"><button type="button" data-check-classification>{labels.check}</button></div>
+          </div>
+        )}
+        <p class="micro-outcome" data-outcome aria-live="polite" aria-atomic="true" dir="auto"></p>
+      </div>
+
+      <details class="micro-explanation">
+        <summary>{labels.explain}</summary>
+        <ol>
+          {ordered.map(({ label, outcome }) => (
+            <li><strong dir="auto">{label}</strong><p dir="auto">{outcome}</p></li>
+          ))}
+        </ol>
+        <p>{explanation}</p>
+      </details>
+    </section>
+  </div>
+</div>
+
+<script>import '../../scripts/micro-activity';</script>
