@@ -1,0 +1,53 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import type { Locale } from '../content';
+import { supportCopy } from '../support/copy';
+import { courseHome, courseRepository, maintainerEmail } from '../support/links';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = supportCopy[locale];
+const home = courseHome(locale);
+---
+<SiteLayout locale={locale} path="feedback/" title={copy.feedback} description={copy.feedbackIntro}>
+  <main id="main" class="frame support-page" tabindex="-1">
+    <header>
+      <h1>{copy.feedback}</h1>
+      <p class="lead">{copy.feedbackIntro}</p>
+    </header>
+    <form class="support-card support-form" data-feedback-form hidden>
+      <label>
+        {copy.category}
+        <select name="category" required>
+          {Object.entries(copy.categories).map(([value, label]) => <option value={value}>{label}</option>)}
+        </select>
+      </label>
+      <label>
+        {copy.subject}
+        <input type="text" name="subject" maxlength="160" dir="auto" required />
+      </label>
+      <label>
+        {copy.message}
+        <textarea name="message" rows="6" maxlength="3000" dir="auto" required></textarea>
+      </label>
+      <p>{copy.notice}</p>
+      <label class="support-check">
+        <input type="checkbox" name="acknowledge" value="yes" required />
+        {copy.acknowledge}
+      </label>
+      <div class="support-actions">
+        <button type="submit">{copy.send}</button>
+        <p role="status" data-support-status data-success={copy.status.success} data-failed={copy.status.failed}
+          data-offline={copy.status.offline} data-limited={copy.status.limited} data-invalid={copy.status.invalid}></p>
+      </div>
+    </form>
+    <ul class="support-links">
+      <li><a href={`${courseRepository}/issues/new`}>{copy.issues}</a></li>
+      <li><a href={`mailto:${maintainerEmail}`}>{copy.security}</a></li>
+      <li><a href={`${home}legal/privacy/`}>{copy.privacy}</a></li>
+    </ul>
+  </main>
+</SiteLayout>
+<script>import '../support/feedback';</script>

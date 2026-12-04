@@ -1,0 +1,9 @@
+---
+import LegalPage from '../../../components/LegalPage.astro';
+
+export const getStaticPaths = () => (['tr', 'fa'] as const).map((locale) => ({
+  params: { locale },
+  props: { locale },
+}));
+---
+<LegalPage locale={Astro.props.locale} />

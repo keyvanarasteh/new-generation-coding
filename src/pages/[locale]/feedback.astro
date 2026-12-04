@@ -1,0 +1,11 @@
+---
+import FeedbackPage from '../../components/FeedbackPage.astro';
+
+export const getStaticPaths = () => (['tr', 'fa'] as const).map((locale) => ({
+  params: { locale },
+  props: { locale },
+}));
+
+const { locale } = Astro.props;
+---
+<FeedbackPage locale={locale} />

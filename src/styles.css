@@ -436,3 +436,56 @@ html[dir="rtl"] body {
   padding-inline-start: env(safe-area-inset-right);
   padding-inline-end: env(safe-area-inset-left);
 }
+
+.support-page { padding-block: clamp(1.5rem, 5vw, 4rem); max-inline-size: 49rem; }
+.support-page h1 { font-size: clamp(2.25rem, 5vw, 4rem); }
+.support-page .lead { max-inline-size: 65ch; }
+.support-card {
+  padding: clamp(1rem, 4vw, 1.7rem);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+}
+.support-form:not([hidden]) { display: grid; gap: 1rem; }
+.support-form label { display: grid; gap: .3rem; color: var(--ink); font-weight: 650; }
+.support-form :is(input:not([type="checkbox"]), select, textarea), .support-setting pre {
+  min-inline-size: 0;
+  padding: .55rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--canvas);
+  color: var(--ink);
+  font: inherit;
+}
+.support-form textarea { resize: vertical; }
+.support-form :is(textarea, select):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.support-page .support-check { display: flex; gap: .55rem; align-items: start; min-block-size: 2.75rem; }
+.support-check input { margin-block-start: .35rem; accent-color: var(--accent); }
+.support-note, .support-setting { margin-block-start: .85rem; }
+.support-setting pre { overflow: auto; font-family: monospace; }
+.support-actions { display: flex; gap: .5rem 1rem; flex-wrap: wrap; align-items: center; }
+.support-actions button {
+  min-block-size: 2.75rem;
+  padding: .45rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: var(--button);
+  color: var(--button-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.support-actions button:disabled { opacity: .7; cursor: default; }
+.support-actions .secondary-button { background: var(--soft); color: var(--ink); }
+.support-links { padding-inline-start: 1.25rem; }
+.support-links a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+.support-nav a { text-decoration: underline; text-underline-offset: .23em; }
+[data-support-status]:not(:empty) { margin-block-start: .35rem; }
+
+.legal-content, .legal-index { margin-block-start: 1.5rem; }
+.legal-content section + section { margin-block-start: 1.5rem; }
+.legal-content h2 { font-size: clamp(1.3rem, 3vw, 1.75rem); }
+.legal-content time { display: inline-block; margin-block-end: 1.3rem; }
+.legal-index { list-style: none; padding: 0; display: grid; gap: .7rem; }
+.legal-index a { display: block; text-decoration: none; }
+.legal-index a strong { text-decoration: underline; text-underline-offset: .22rem; }
