@@ -27,6 +27,7 @@ export function initializeAnalytics(panel: HTMLElement) {
   let queuedCommands: IArguments[] | undefined;
   let initialized = false;
   let storageFailed = false;
+  let loadFailed = false;
 
   function preference(): Preference {
     if (storageFailed) return 'unavailable';
@@ -66,14 +67,38 @@ export function initializeAnalytics(panel: HTMLElement) {
     return page && !location.search && !location.hash && navigator.onLine;
   }
 
+  // Commands go to the queue the Google tag reads. It expects `arguments` objects.
+  function gtag(..._command: unknown[]) { queuedCommands?.push(arguments); }
+
+  function viewFields() {
+    return {
+      page_location: page,
+      page_referrer: 'about:blank',
+      page_title: 'New Generation Coding',
+      language: locale,
+      ignore_referrer: true,
+    };
+  }
+
+  function sendView() {
+    google[disableKey] = false;
+    gtag('event', 'page_view', { ...viewFields(), send_to: id });
+  }
+
+  // The tag runs once per document, so a repeated call never counts a visit twice.
   function loadTag() {
-    if (!eligibleView() || script || initialized || preference() !== 'granted') return;
+    if (!eligibleView() || script || preference() !== 'granted') return;
+    if (initialized) {
+      // Consent was granted again. This visit has already been counted.
+      google[disableKey] = false;
+      return;
+    }
+    loadFailed = false;
 
     const pending = document.createElement('script');
     script = pending;
     google[disableKey] = false;
     queuedCommands = google.dataLayer ??= [];
-    function gtag(..._command: unknown[]) { queuedCommands?.push(arguments); }
     gtag('consent', 'default', denied);
 
     pending.async = true;
@@ -86,15 +111,8 @@ export function initializeAnalytics(panel: HTMLElement) {
         return;
       }
       initialized = true;
-      const fields = {
-        page_location: page,
-        page_referrer: 'about:blank',
-        page_title: 'New Generation Coding',
-        language: locale,
-        ignore_referrer: true,
-      };
       const settings = {
-        ...fields,
+        ...viewFields(),
         send_page_view: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
@@ -108,7 +126,14 @@ export function initializeAnalytics(panel: HTMLElement) {
       gtag('set', settings);
       gtag('js', new Date());
       gtag('config', id, settings);
-      gtag('event', 'page_view', { ...fields, send_to: id });
+      sendView();
+    }, { once: true });
+    // A failed request must not block a later attempt.
+    pending.addEventListener('error', () => {
+      pending.remove();
+      if (pending !== script) return;
+      script = undefined;
+      loadFailed = true;
     }, { once: true });
     document.head.append(pending);
   }
@@ -144,19 +169,30 @@ export function initializeAnalytics(panel: HTMLElement) {
 
   function synchronize() {
     const current = preference();
-    if (current !== 'granted') stop();
+    if (current === 'granted') loadTag();
+    else stop();
     render(current);
   }
 
   allow.addEventListener('click', () => choose('granted'));
   deny.addEventListener('click', () => choose('denied'));
   addEventListener('storage', (event) => {
-    if (event.key === key || event.key === null) synchronize();
+    if (event.key !== key && event.key !== null) return;
+    // A choice another tab could save replaces this tab's failed write.
+    storageFailed = false;
+    synchronize();
   });
   addEventListener('pageshow', (event) => {
-    if (event.persisted) synchronize();
+    if (!event.persisted) return;
+    const counted = initialized;
+    synchronize();
+    // Returning with Back or Forward is a new visit.
+    if (counted && preference() === 'granted' && eligibleView()) sendView();
   });
   addEventListener('offline', () => stop(false));
+  // Retry only a request that failed. Pages opened offline are not replayed.
+  addEventListener('online', () => {
+    if (loadFailed) loadTag();
+  });
   synchronize();
-  loadTag();
 }

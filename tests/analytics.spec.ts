@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const id = 'G-NGCTEST42';
 const tag = /https:\/\/www\.googletagmanager\.com\/gtag\/js/;
@@ -20,6 +20,14 @@ const mockedTag = `
     return push.apply(this, entries);
   };
 `;
+
+// Stands in for a loaded tag emitting an event on its own.
+const tagSendsAgain = (page: Page) => page.evaluate(() => {
+  (window as unknown as { dataLayer: unknown[] }).dataLayer.push(['event', 'page_view', {}]);
+});
+const restoreFromHistory = (page: Page) => page.evaluate(() => {
+  dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+});
 
 test.describe('configured GA4 fixture', () => {
   test.skip(!process.env.TEST_DIST_DIR, 'Run with the configured analytics fixture build.');
@@ -103,6 +111,16 @@ test.describe('configured GA4 fixture', () => {
       }
     });
 
+    // A loopback address cannot hold a domain cookie, so record the expiry writes instead.
+    await context.addInitScript(() => {
+      const native = Object.getOwnPropertyDescriptor(Document.prototype, 'cookie')!;
+      const writes: string[] = [];
+      Object.assign(window, { cookieWrites: writes });
+      Object.defineProperty(document, 'cookie', {
+        get: () => native.get!.call(document),
+        set: (value: string) => { writes.push(value); native.set!.call(document, value); },
+      });
+    });
     await page.goto('./');
     await page.getByRole('button', { name: 'Allow analytics' }).click();
     await expect.poll(() => pageViews).toBe(1);
@@ -123,11 +141,71 @@ test.describe('configured GA4 fixture', () => {
     for (const tab of [page, pending]) await expect(tab.locator('script[src*="googletagmanager.com"]')).toHaveCount(0);
     releaseTag();
     await pending.waitForLoadState();
+    // Whichever tab reacts first expires the cookie, so combine the writes of every open tab.
+    const writes = (await Promise.all([page, pending, settings].map(tab =>
+      tab.evaluate(() => (window as Window & { cookieWrites?: string[] }).cookieWrites ?? [])))).flat();
+    for (const name of ['ngcga_ga', 'ngcga_ga_NGCTEST42']) {
+      const expiry = `${name}=; Max-Age=0; Path=${path}; SameSite=Lax`;
+      expect(writes).toContain(expiry);
+      expect(writes).toContain(`${expiry}; Domain=${new URL(baseURL!).hostname}`);
+    }
+    // The tag already ran in this tab. It must stay disabled even though its script is gone.
+    await tagSendsAgain(page);
+    await page.waitForTimeout(500);
     const cookies = await context.cookies(baseURL);
     expect(cookies.map(cookie => cookie.name)).toEqual(['another_site']);
     await settings.reload();
     await expect(settings.getByText('Analytics are off in this browser.', { exact: true })).toBeVisible();
     expect(pageViews).toBe(1);
+  });
+
+  test('open tabs follow a grant and a return through history counts again', async ({ context, page }) => {
+    const views: string[] = [];
+    let failTag = false;
+    await context.route(googleAnalytics, async route => {
+      const url = new URL(route.request().url());
+      if (tag.test(url.href)) {
+        if (failTag) await route.abort();
+        else await route.fulfill({ contentType: 'application/javascript', body: mockedTag });
+      } else {
+        views.push(new URL(url.searchParams.get('page_location')!).pathname);
+        await route.fulfill({ status: 204 });
+      }
+    });
+    const lesson = '/new-generation-coding/learn/first-decision/';
+    await page.goto('learn/first-decision/');
+    const settings = await context.newPage();
+    await settings.goto('settings/');
+    await settings.getByRole('button', { name: 'Allow analytics' }).click();
+    await expect.poll(() => views).toEqual([lesson]);
+    await expect(page.getByRole('heading', { name: 'Optional analytics' })).toBeHidden();
+
+    await restoreFromHistory(page);
+    await expect.poll(() => views).toEqual([lesson, lesson]);
+
+    await settings.getByRole('button', { name: 'Turn off analytics' }).click();
+    await expect(page.locator('script[src*="googletagmanager.com"]')).toHaveCount(0);
+    await restoreFromHistory(page);
+    await page.waitForTimeout(500);
+    expect(views).toHaveLength(2);
+
+    const disabled = () => page.evaluate(() => (window as unknown as Record<string, boolean>)['ga-disable-G-NGCTEST42']);
+    expect(await disabled()).toBe(true);
+
+    // Allowing again does not recount the visit that was already measured.
+    await settings.getByRole('button', { name: 'Allow analytics' }).click();
+    await expect.poll(disabled).toBe(false);
+    expect(views).toHaveLength(2);
+    await restoreFromHistory(page);
+    await expect.poll(() => views.length).toBe(3);
+
+    failTag = true;
+    const retried = await context.newPage();
+    await retried.goto('learn/first-decision/');
+    await expect(retried.locator('script[src*="googletagmanager.com"]')).toHaveCount(0);
+    failTag = false;
+    await retried.evaluate(() => dispatchEvent(new Event('online')));
+    await expect.poll(() => views.length).toBe(4);
   });
 
   test('unavailable browser storage and a mismatched origin fail closed', async ({ page, baseURL }) => {
