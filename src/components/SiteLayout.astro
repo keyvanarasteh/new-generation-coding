@@ -1,0 +1,57 @@
+---
+import { locales, type Locale } from '../content';
+import '../styles.css';
+
+interface Props {
+  locale: Locale;
+  path?: string;
+  title?: string;
+  description?: string;
+}
+
+const { locale, path = '', title, description } = Astro.props;
+const { copy, direction } = locales[locale];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const homePath = (language: Locale) => language === 'en' ? `${base}/` : `${base}/${language}/`;
+const localePath = (language: Locale) => `${homePath(language)}${path}`;
+const languages = Object.keys(locales) as Locale[];
+const localizedUrl = (language: Locale) =>
+  Astro.site ? new URL(localePath(language), Astro.site).href : localePath(language);
+---
+<!doctype html>
+<html lang={locale} dir={direction}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description ?? copy.description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    {Astro.site && <link rel="canonical" href={localizedUrl(locale)} />}
+    {languages.map((language) => <link rel="alternate" hreflang={language} href={localizedUrl(language)} />)}
+    <link rel="alternate" hreflang="x-default" href={localizedUrl('en')} />
+    <title>{title ? `${title} | ${copy.brand}` : copy.brand}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{copy.skip}</a>
+    <header class="site-header">
+      <div class="frame header-content">
+        <a class="brand" href={homePath(locale)}>
+          <img src={`${base}/favicon.svg`} alt="" width="32" height="32" />
+          {copy.brand}
+        </a>
+        <nav aria-label={copy.language}>
+          {languages.map((language) => (
+            <a href={localePath(language)} lang={language} dir={locales[language].direction}
+              hreflang={language} aria-current={language === locale ? 'page' : undefined}>
+              {locales[language].label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <slot />
+    <footer class="frame footer"><span>{copy.brand}</span><span>{copy.footer}</span></footer>
+    <script>import "../scripts/progress";</script>
+  </body>
+</html>

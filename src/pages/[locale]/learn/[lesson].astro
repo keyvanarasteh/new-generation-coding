@@ -1,0 +1,19 @@
+---
+import Lesson from '../../../components/Lesson.astro';
+import { locales, type Locale } from '../../../content';
+import { lessonIds, type LessonId } from '../../../content/curriculum';
+
+export function getStaticPaths() {
+  return Object.keys(locales).filter((locale) => locale !== 'en').flatMap((locale) =>
+    lessonIds.map((lesson) => ({ params: { locale, lesson }, props: { locale, lesson } }))
+  );
+}
+
+interface Props {
+  locale: Exclude<Locale, 'en'>;
+  lesson: LessonId;
+}
+
+const { locale, lesson } = Astro.props;
+---
+<Lesson locale={locale} lesson={lesson} />

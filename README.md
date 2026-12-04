@@ -22,6 +22,14 @@ The starter lesson follows a simple rule. A score of 60 or higher passes. Learne
 
 The static Astro site serves English at `/`, Turkish at `/tr/`, and Persian at `/fa/`. The interface and lesson are translated in each language. Persian uses a right-to-left layout. The site uses semantic HTML, native controls, keyboard focus indicators, and a text equivalent for the diagram. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 
+### Curriculum and progress
+
+Browse the collapsible classifications to open a micro-lesson. Each lesson has its own address. The starter lesson lets learners step through the flowchart with three scores around the passing threshold. The animation honors the browser’s reduced-motion preference.
+
+Marking a lesson as done updates the curriculum progress meter. Progress is stored in the current browser and restored on later visits, including when switching between English, Turkish, and Persian. Clearing site data resets progress.
+
+The classification tree lives in `src/content/curriculum.ts` and supports up to six category levels. To add a lesson, give it a stable ID, include it in the tree, add its titles and text in all three languages, and register its component in `src/components/Lesson.astro`. Lesson links and completion records use the ID, so you can move a lesson to a different category without breaking either.
+
 ### Run locally
 
 Requires Node.js 22.23.4 or later and npm 9.6.5 or later.

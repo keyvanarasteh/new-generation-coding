@@ -1,0 +1,36 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import FirstDecision from './lessons/FirstDecision.astro';
+import { locales, type Locale } from '../content';
+import type { LessonId } from '../content/curriculum';
+
+interface Props {
+  locale: Locale;
+  lesson: LessonId;
+}
+
+const { locale, lesson } = Astro.props;
+const { copy } = locales[locale];
+const title = copy.lessonTitles[lesson];
+const lessons = {
+  'first-decision': { Content: FirstDecision, description: copy.lessonIntro },
+} satisfies Record<LessonId, { Content: typeof FirstDecision; description: string }>;
+const { Content, description } = lessons[lesson];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const home = locale === 'en' ? `${base}/` : `${base}/${locale}/`;
+---
+<SiteLayout locale={locale} path={`learn/${lesson}/`} title={title} description={description}>
+  <main id="main" class="frame" tabindex="-1">
+    <a class="text-link lesson-back" href={`${home}#curriculum`}>{copy.curriculum}</a>
+    <article aria-labelledby="lesson-title">
+      <Content locale={locale} />
+      <div class="completion" data-completion hidden>
+        <label>
+          <input type="checkbox" data-lesson={lesson} autocomplete="off" />
+          {copy.markDone}
+        </label>
+        <p data-storage-warning hidden role="status">{copy.storageWarning}</p>
+      </div>
+    </article>
+  </main>
+</SiteLayout>

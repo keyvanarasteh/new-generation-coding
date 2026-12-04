@@ -155,3 +155,55 @@ blockquote { border-inline-start: .25rem solid var(--accent); }
   text-underline-offset: .25em;
   font-weight: 650;
 }
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.curriculum {
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+  border-block-start: 1px solid var(--line);
+}
+
+.curriculum-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .8rem 2rem;
+  margin-block-end: 1.25rem;
+}
+
+[data-progress] progress {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 9rem;
+  accent-color: var(--accent);
+}
+
+.topic-list { list-style: none; padding: 0; margin: 0; }
+.topic-list .topic-list { border-inline-start: 1px solid var(--line); margin-inline-start: .4rem; padding-inline-start: clamp(.45rem, 2vw, 1rem); }
+.topic-list details { margin: 0; border: 0; }
+.lesson-row { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .75rem; }
+.lesson-row a { display: inline-flex; align-items: center; min-block-size: 2.75rem; overflow-wrap: anywhere; }
+.lesson-row span { color: var(--accent); font-size: .9rem; font-weight: 700; }
+
+.lesson-back { margin-block-start: .75rem; }
+.lesson-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 6vw, 5rem);
+  padding-block: 1.5rem clamp(2rem, 5vw, 4rem);
+}
+
+.lesson-grid h1 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
+.lesson-grid h2 { font-size: clamp(1.2rem, 3vw, 1.65rem); }
+.completion { margin-block-start: 1rem; }
+.completion label { display: inline-flex; align-items: center; gap: .55rem; min-block-size: 2.75rem; font-weight: 700; cursor: pointer; }
+.completion input { inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--accent); }
+.storage-warning { margin-block-start: .6rem; }
+
+@media (max-width: 48rem) {
+  .lesson-grid { grid-template-columns: 1fr; }
+}

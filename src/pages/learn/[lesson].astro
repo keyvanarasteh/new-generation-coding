@@ -1,0 +1,13 @@
+---
+import Lesson from '../../components/Lesson.astro';
+import { lessonIds, type LessonId } from '../../content/curriculum';
+
+export function getStaticPaths() {
+  return lessonIds.map((lesson) => ({ params: { lesson }, props: { lesson } }));
+}
+
+interface Props {
+  lesson: LessonId;
+}
+---
+<Lesson locale="en" lesson={Astro.props.lesson} />
