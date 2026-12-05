@@ -76,7 +76,7 @@ test('unvisited lessons open offline with activities and localized fallback', as
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('settings/');
   await waitForWorker(page);
-  await page.getByLabel('Color mode').selectOption('dark');
+  await page.getByRole('radiogroup', { name: 'Color mode' }).getByRole('radio', { name: 'Dark' }).check();
   await context.setOffline(true);
 
   await page.goto('fa/learn/test-boundaries/?offline-test=1');

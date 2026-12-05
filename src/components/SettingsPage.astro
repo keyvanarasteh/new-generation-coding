@@ -54,14 +54,23 @@ const languageKey = `ngc-language:${courseHome('en')}`;
       <div class="settings-card">
         <div class="settings-row">
           <div class="settings-row-copy">
-            <label class="settings-row-label" for="color-mode">{copy.colorMode}</label>
+            <span class="settings-row-label" id="color-mode-label">{copy.colorMode}</span>
           </div>
           <div class="settings-row-control">
-            <select id="color-mode" class="settings-select">
-              <option value="system">{copy.modes.system}</option>
-              <option value="light">{copy.modes.light}</option>
-              <option value="dark">{copy.modes.dark}</option>
-            </select>
+            <div class="settings-segmented" role="radiogroup" aria-labelledby="color-mode-label">
+              <label>
+                <input type="radio" name="color-mode" value="system" checked />
+                <span>{copy.modes.system}</span>
+              </label>
+              <label>
+                <input type="radio" name="color-mode" value="light" />
+                <span>{copy.modes.light}</span>
+              </label>
+              <label>
+                <input type="radio" name="color-mode" value="dark" />
+                <span>{copy.modes.dark}</span>
+              </label>
+            </div>
           </div>
         </div>
         <p class="settings-status" role="status" hidden>{copy.appearanceStorageUnavailable}</p>

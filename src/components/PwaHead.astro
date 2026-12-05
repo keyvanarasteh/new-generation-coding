@@ -41,23 +41,29 @@ const themeKey = `ngc-color-mode:${base}/`;
   load();
   document.addEventListener('DOMContentLoaded', () => {
     const setting = document.querySelector('[data-appearance-choice]');
-    const select = setting?.querySelector('select');
+    const radios = setting ? [...setting.querySelectorAll('input[name="color-mode"]')] : [];
     const warning = setting?.querySelector('[role="status"]');
-    const sync = () => { if (select) select.value = root.dataset.colorMode ?? 'system'; };
+    const sync = () => {
+      const active = root.dataset.colorMode ?? 'system';
+      for (const radio of radios) radio.checked = radio.value === active;
+    };
 
-    if (select && setting && warning) {
+    if (radios.length && setting && warning) {
       sync();
-      select.addEventListener('change', () => {
-        const mode = select.value;
-        apply(mode);
-        try {
-          if (mode === 'system') localStorage.removeItem(themeKey);
-          else localStorage.setItem(themeKey, mode);
-          warning.hidden = true;
-        } catch {
-          warning.hidden = false;
-        }
-      });
+      for (const radio of radios) {
+        radio.addEventListener('change', () => {
+          if (!radio.checked) return;
+          const mode = radio.value;
+          apply(mode);
+          try {
+            if (mode === 'system') localStorage.removeItem(themeKey);
+            else localStorage.setItem(themeKey, mode);
+            warning.hidden = true;
+          } catch {
+            warning.hidden = false;
+          }
+        });
+      }
       setting.hidden = false;
     }
 

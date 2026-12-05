@@ -1,5 +1,6 @@
 ---
 import SiteLayout from './SiteLayout.astro';
+import Icon from './Icon.astro';
 import type { Locale } from '../content';
 import { supportCopy } from '../support/copy';
 import { courseHome, courseRepository, maintainerEmail } from '../support/links';
@@ -16,7 +17,7 @@ const home = courseHome(locale);
     <header class="page-header">
       <h1>{copy.feedback}</h1>
     </header>
-    <form class="support-card support-form" data-feedback-form hidden>
+    <form class="settings-card support-form" data-feedback-form hidden>
       <label>
         {copy.category}
         <select name="category" required>
@@ -31,7 +32,7 @@ const home = courseHome(locale);
         {copy.message}
         <textarea name="message" rows="6" maxlength="3000" dir="auto" required></textarea>
       </label>
-      <p>{copy.notice}</p>
+      <p class="settings-row-detail">{copy.notice}</p>
       <label class="support-check">
         <input type="checkbox" name="acknowledge" value="yes" required />
         {copy.acknowledge}
@@ -42,11 +43,22 @@ const home = courseHome(locale);
           data-offline={copy.status.offline} data-limited={copy.status.limited} data-invalid={copy.status.invalid}></p>
       </div>
     </form>
-    <ul class="support-links">
-      <li><a href={`${courseRepository}/issues/new`}>{copy.issues}</a></li>
-      <li><a href={`mailto:${maintainerEmail}`}>{copy.security}</a></li>
-      <li><a href={`${home}legal/privacy/`}>{copy.privacy}</a></li>
-    </ul>
+    <section class="settings-group">
+      <div class="settings-card settings-links-card">
+        <a class="settings-link-row" href={`${courseRepository}/issues/new`}>
+          <span>{copy.issues}</span>
+          <Icon name="chevron" class="disclosure-arrow" />
+        </a>
+        <a class="settings-link-row" href={`mailto:${maintainerEmail}`}>
+          <span>{copy.security}</span>
+          <Icon name="chevron" class="disclosure-arrow" />
+        </a>
+        <a class="settings-link-row" href={`${home}legal/privacy/`}>
+          <span>{copy.privacy}</span>
+          <Icon name="chevron" class="disclosure-arrow" />
+        </a>
+      </div>
+    </section>
   </main>
 </SiteLayout>
 <script>import '../support/feedback';</script>
