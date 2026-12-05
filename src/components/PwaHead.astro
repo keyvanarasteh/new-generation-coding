@@ -1,6 +1,6 @@
 ---
 import { locales, type Locale } from '../content';
-import { faviconSizes, launchImages, theme, touchSizes } from '../pwa/assets.mjs';
+import { faviconSizes, iconInk, launchImages, theme, touchSizes } from '../pwa/assets.mjs';
 
 interface Props {
   locale: Locale;
@@ -80,7 +80,7 @@ const themeKey = `ngc-color-mode:${base}/`;
       <link rel="icon" href={`${base}/pwa/favicon-${size}.png`} type="image/png" sizes={`${size}x${size}`} />
     ))}
     <link rel="manifest" href={`${base}/${manifest}`} />
-    <link rel="mask-icon" href={`${base}/pwa/safari-pinned-tab.svg`} color={theme.brand} />
+    <link rel="mask-icon" href={`${base}/pwa/safari-pinned-tab.svg`} color={iconInk} />
     {touchSizes.map((size) => (
       <link rel="apple-touch-icon" href={`${base}/pwa/apple-touch-icon-${size}.png`} sizes={`${size}x${size}`} />
     ))}

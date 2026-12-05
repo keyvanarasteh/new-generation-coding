@@ -11,3 +11,9 @@ Keep the course readable on small and large screens. Let the learner reach their
 - Native builds embed the whole course, store progress in the app webview, and use the localized [app update settings](../src/components/NativeSettings.astro). The desktop updater requests explicit installation. Mobile update delivery follows the install channel.
 
 - Native offline content refresh validates the signed index and every asset before staging a version for the next app launch. Android can download a pending update through WorkManager and validates it before activation. Both native app update channels preserve learner confirmation.
+
+## Course identity
+
+The [Qrofessor course mark](../docs/brand.md) combines a Q with a flowchart decision diamond. The wordmark uses the localized course name.
+
+The [SVG artwork](../public/favicon.svg) supplies the header, splash, favicon, generated PWA and Apple touch icons, and native launchers. Android uses separate adaptive foreground and monochrome artwork. iOS uses a full-bleed square with dark and tinted variants. See the [native build guide](../docs/native-apps.md).

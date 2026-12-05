@@ -50,5 +50,5 @@ export default {
     { title: 'Mantığı çiz', text: 'Her soruyu bir karar adımına dönüştür. Yolları etiketle ve her birini sonucuna kadar izle.' },
     { title: 'Sınır değerlerini dene', text: 'Eşiğin hemen altını, eşik değerini ve hemen üstünü dene. Şemayı koda dönüştürmeden önce sonuçları kontrol et.' },
   ],
-  footer: 'Apache 2.0 · Açık eğitim projesi',
+  footer: 'Qrofessor’un açık eğitim projesi · Apache 2.0',
 } satisfies typeof en;

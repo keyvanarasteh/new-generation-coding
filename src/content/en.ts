@@ -48,5 +48,5 @@ export default {
     { title: 'Draw the logic', text: 'Turn each question into a decision. Label the branches and follow each one to its result.' },
     { title: 'Test the boundaries', text: 'Try values just below, at, and just above a cutoff. Check the results before turning the diagram into code.' },
   ],
-  footer: 'Apache 2.0 · Open educational project',
+  footer: 'An open educational project by Qrofessor · Apache 2.0',
 };

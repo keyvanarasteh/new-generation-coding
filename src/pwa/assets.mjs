@@ -1,9 +1,9 @@
 export const theme = {
   light: '#f6f8f5',
   dark: '#101714',
-  brand: '#18392e',
-  mark: '#e2f0e5',
 };
+
+export const iconInk = '#171c24';
 
 export const touchSizes = [120, 152, 167, 180];
 export const faviconSizes = [16, 32, 48];

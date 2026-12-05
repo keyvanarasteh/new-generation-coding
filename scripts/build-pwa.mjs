@@ -4,13 +4,13 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { faviconSizes, launchImages, manifestIcons, theme, touchSizes } from '../src/pwa/assets.mjs';
+import { loadIconArtwork } from './icon-artwork.mjs';
 
-const markSource = new URL('../public/favicon.svg', import.meta.url);
 const workerSource = new URL('../src/pwa/worker.js', import.meta.url);
 
 async function image(width, height, mark, fraction, background) {
   const size = Math.round(Math.min(width, height) * fraction);
-  const overlay = await sharp(Buffer.from(mark), { density: 600 })
+  const overlay = await sharp(Buffer.from(mark))
     .resize(size, size).png().toBuffer();
   return sharp({ create: { width, height, channels: 4, background } })
     .composite([{ input: overlay, gravity: 'centre' }])
@@ -41,26 +41,28 @@ async function generateIcons(root) {
   const folder = join(root, 'pwa');
   const launchFolder = join(folder, 'startup');
   await mkdir(launchFolder, { recursive: true });
-  const mark = await readFile(markSource, 'utf8');
-  const glyph = mark.replace(/<rect\b[^>]*\/>/, '');
+  const { favicon, glyph, background, logo, monochrome, apple } = await loadIconArtwork();
   const opaque = [...manifestIcons, ...touchSizes.map((size) => ({ file: `apple-touch-icon-${size}.png`, size }))];
 
   for (const { file, size, purpose } of opaque) {
-    const fraction = purpose === 'maskable' ? 0.66 : 0.93;
-    await writeFile(join(folder, file), await image(size, size, glyph, fraction, theme.brand));
+    const icon = purpose === 'maskable'
+      ? await image(size, size, glyph, 0.9, background)
+      : await sharp(Buffer.from(apple.default)).resize(size, size).removeAlpha().png().toBuffer();
+    await writeFile(join(folder, file), icon);
   }
   const favicons = [];
   for (const size of faviconSizes) {
-    const png = await sharp(Buffer.from(mark), { density: 600 }).resize(size, size).png().toBuffer();
+    const png = await sharp(Buffer.from(favicon)).resize(size, size).png().toBuffer();
     favicons.push({ size, png });
     await writeFile(join(folder, `favicon-${size}.png`), png);
   }
   await writeFile(join(root, 'favicon.ico'), ico(favicons));
   await writeFile(join(root, 'apple-touch-icon.png'), await readFile(join(folder, 'apple-touch-icon-180.png')));
-  await writeFile(join(folder, 'safari-pinned-tab.svg'), glyph.replaceAll(theme.mark, '#000000'));
+  await writeFile(join(folder, 'safari-pinned-tab.svg'), monochrome);
+  await writeFile(join(folder, 'brand-mark.svg'), logo);
 
   for (const { width, height, file, mode } of launchImages) {
-    await writeFile(join(launchFolder, file), await image(width, height, mark, 0.21, theme[mode]));
+    await writeFile(join(launchFolder, file), await image(width, height, favicon, 0.21, theme[mode]));
   }
 }
 
