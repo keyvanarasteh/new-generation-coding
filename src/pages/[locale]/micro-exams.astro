@@ -1,0 +1,14 @@
+---
+import MicroExams from '../../components/MicroExams.astro';
+import type { Locale } from '../../content';
+
+export function getStaticPaths() {
+  return (['tr', 'fa'] as const).map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+interface Props {
+  locale: Exclude<Locale, 'en'>;
+}
+const { locale } = Astro.props;
+---
+<MicroExams locale={locale} />

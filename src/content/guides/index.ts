@@ -5,6 +5,7 @@ import { workshops } from './workshops';
 import { plannedCoding } from './planned-coding';
 import { verification } from './verification';
 import { projects } from './projects';
+import { expandedGuides } from '../expansion/guides';
 
 export const guides = {
   ...problem,
@@ -14,4 +15,5 @@ export const guides = {
   ...plannedCoding,
   ...verification,
   ...projects,
+  ...expandedGuides,
 };

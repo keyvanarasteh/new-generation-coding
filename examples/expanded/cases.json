@@ -1,0 +1,692 @@
+[
+  {
+    "fixtureId": "fixture-booking-capacity",
+    "contractName": "canBook(freeSeats)",
+    "lessonIds": [
+      "pair-positive-negative-examples",
+      "last-available-seat",
+      "first-function-python",
+      "first-function-javascript",
+      "first-function-go",
+      "handle-missing-or-invalid-input"
+    ],
+    "invalidInputPolicy": "freeSeats must be a non-negative integer (>= 0). Negative numbers or non-integers raise/return INVALID_FREE_SEATS.",
+    "cases": [
+      {
+        "caseId": "bk-zero-boundary",
+        "kind": "boundary",
+        "input": {
+          "freeSeats": 0
+        },
+        "expected": false,
+        "reason": "Full room at exact lower boundary must decline booking.",
+        "catchesBug": "Catches >= 0 off-by-one comparison bug."
+      },
+      {
+        "caseId": "bk-one-boundary",
+        "kind": "boundary",
+        "input": {
+          "freeSeats": 1
+        },
+        "expected": true,
+        "reason": "Last available seat must be accepted.",
+        "catchesBug": "Catches > 1 overly strict comparison bug."
+      },
+      {
+        "caseId": "bk-typical-two",
+        "kind": "typical",
+        "input": {
+          "freeSeats": 2
+        },
+        "expected": true,
+        "reason": "Typical available room accepts booking and leaves one seat."
+      },
+      {
+        "caseId": "bk-invalid-negative",
+        "kind": "invalid",
+        "input": {
+          "freeSeats": -1
+        },
+        "expectedError": "INVALID_FREE_SEATS",
+        "reason": "Negative seat counts violate domain constraints and return explicit error.",
+        "catchesBug": "Catches implementations that silently coerce negative values to false."
+      },
+      {
+        "caseId": "bk-invalid-text",
+        "kind": "invalid",
+        "input": {
+          "freeSeats": "2"
+        },
+        "expectedError": "INVALID_FREE_SEATS",
+        "reason": "Text is invalid even when it looks like an integer."
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-quiz-threshold",
+    "contractName": "didPassQuiz(score)",
+    "lessonIds": [
+      "define-valid-input-range",
+      "first-decision",
+      "test-boundaries"
+    ],
+    "invalidInputPolicy": "score must be an integer in [0, 100]. Values below 0, above 100, or non-integers return INVALID_SCORE.",
+    "cases": [
+      {
+        "caseId": "qt-below",
+        "kind": "boundary",
+        "input": {
+          "score": 59
+        },
+        "expected": false,
+        "reason": "One point below the passing cutoff fails."
+      },
+      {
+        "caseId": "qt-exact",
+        "kind": "boundary",
+        "input": {
+          "score": 60
+        },
+        "expected": true,
+        "reason": "Exact cutoff of 60 passes (inclusive >= 60).",
+        "catchesBug": "Catches strict > 60 threshold bug."
+      },
+      {
+        "caseId": "qt-above",
+        "kind": "boundary",
+        "input": {
+          "score": 61
+        },
+        "expected": true,
+        "reason": "One point above passing cutoff passes."
+      },
+      {
+        "caseId": "qt-min-valid",
+        "kind": "boundary",
+        "input": {
+          "score": 0
+        },
+        "expected": false,
+        "reason": "Lower domain endpoint 0 is valid and fails."
+      },
+      {
+        "caseId": "qt-max-valid",
+        "kind": "boundary",
+        "input": {
+          "score": 100
+        },
+        "expected": true,
+        "reason": "Upper domain endpoint 100 is valid and passes."
+      },
+      {
+        "caseId": "qt-invalid-neg",
+        "kind": "invalid",
+        "input": {
+          "score": -1
+        },
+        "expectedError": "INVALID_SCORE",
+        "reason": "Negative scores are outside [0, 100].",
+        "catchesBug": "Catches missing lower domain guard."
+      },
+      {
+        "caseId": "qt-invalid-high",
+        "kind": "invalid",
+        "input": {
+          "score": 101
+        },
+        "expectedError": "INVALID_SCORE",
+        "reason": "Scores above 100 are outside [0, 100].",
+        "catchesBug": "Catches missing upper domain guard."
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-library-checkout",
+    "contractName": "canCheckoutBook(isAvailable, borrowedCount)",
+    "lessonIds": [
+      "write-boundary-example-by-hand",
+      "build-library-checkout-checker"
+    ],
+    "invalidInputPolicy": "isAvailable must be boolean and borrowedCount must be integer >= 0; invalid values return INVALID_CHECKOUT_INPUT.",
+    "cases": [
+      {
+        "caseId": "lib-typical-ok",
+        "kind": "typical",
+        "input": {
+          "isAvailable": true,
+          "borrowedCount": 2
+        },
+        "expected": true,
+        "reason": "Book is on shelf and reader is below the 3-book limit."
+      },
+      {
+        "caseId": "lib-limit-boundary",
+        "kind": "boundary",
+        "input": {
+          "isAvailable": true,
+          "borrowedCount": 3
+        },
+        "expected": false,
+        "reason": "Reader already holds 3 books; strict < 3 limit declines checkout.",
+        "catchesBug": "Catches <= 3 off-by-one bug."
+      },
+      {
+        "caseId": "lib-unavailable",
+        "kind": "typical",
+        "input": {
+          "isAvailable": false,
+          "borrowedCount": 0
+        },
+        "expected": false,
+        "reason": "Unavailable book cannot be checked out even with 0 borrowed.",
+        "catchesBug": "Catches missing availability check."
+      },
+      {
+        "caseId": "lib-both-fail",
+        "kind": "typical",
+        "input": {
+          "isAvailable": false,
+          "borrowedCount": 3
+        },
+        "expected": false,
+        "reason": "Both conditions fail together."
+      },
+      {
+        "caseId": "lib-invalid-neg",
+        "kind": "invalid",
+        "input": {
+          "isAvailable": true,
+          "borrowedCount": -1
+        },
+        "expectedError": "INVALID_CHECKOUT_INPUT",
+        "reason": "Negative borrowed count is impossible.",
+        "catchesBug": "Catches missing negative-count validation."
+      }
+    ]
+  },
+  {
+    "fixtureId": "sequence-guard-contract",
+    "contractName": "evaluateLoanSequence",
+    "lessonIds": [
+      "find-missing-step-in-sequence",
+      "guard-against-blocked-step"
+    ],
+    "invalidInputPolicy": "Reject negative stock, non-integer stock, or non-boolean safetyBadge with INVALID_INPUT before running any precondition check or updating stock.",
+    "cases": [
+      {
+        "caseId": "seq-typical-valid",
+        "kind": "typical",
+        "input": {
+          "safetyBadge": true,
+          "availableStock": 2,
+          "nextRequest": false
+        },
+        "expected": {
+          "approved": true,
+          "remainingStock": 1,
+          "slipPrinted": true
+        },
+        "reason": "Typical valid microscope loan with all read, precondition, and stock-update steps in safe order.",
+        "catchesBug": "Detects missing stock decrement or inverted safetyBadge check."
+      },
+      {
+        "caseId": "seq-boundary-last-item",
+        "kind": "boundary",
+        "input": {
+          "safetyBadge": true,
+          "availableStock": 1,
+          "nextRequest": true
+        },
+        "expected": {
+          "approved": true,
+          "remainingStock": 0,
+          "slipPrinted": true,
+          "secondApproved": false
+        },
+        "reason": "Boundary at 1 item remaining followed by a second request: first succeeds leaving 0, second must be blocked.",
+        "catchesBug": "Catches missing write/update step that would allow double-loaning the last microscope."
+      },
+      {
+        "caseId": "seq-boundary-zero-stock",
+        "kind": "boundary",
+        "input": {
+          "safetyBadge": true,
+          "availableStock": 0,
+          "nextRequest": false
+        },
+        "expected": {
+          "approved": false,
+          "remainingStock": 0,
+          "slipPrinted": false
+        },
+        "reason": "Boundary at 0 stock: precondition check must stop before subtracting.",
+        "catchesBug": "Catches unsafe order that decrements stock to -1 before checking availableStock > 0."
+      },
+      {
+        "caseId": "seq-invalid-negative-stock",
+        "kind": "invalid",
+        "input": {
+          "safetyBadge": true,
+          "availableStock": -2,
+          "nextRequest": false
+        },
+        "expectedError": "INVALID_INPUT",
+        "reason": "Negative stock violates valid inventory domain and must fail validation before sequence steps.",
+        "catchesBug": "Prevents silently treating negative stock as valid or allowing updates on corrupted state."
+      }
+    ]
+  },
+  {
+    "fixtureId": "threshold-and-not-contract",
+    "contractName": "evaluateQuizAndGate",
+    "lessonIds": [
+      "choose-inclusive-or-strict-threshold",
+      "invert-rule-with-not"
+    ],
+    "invalidInputPolicy": "Reject score outside 0..100, non-numeric score, or non-boolean isFull with INVALID_INPUT.",
+    "cases": [
+      {
+        "caseId": "dec-typical-pass-open",
+        "kind": "typical",
+        "input": {
+          "score": 75,
+          "isFull": false
+        },
+        "expected": {
+          "passed": true,
+          "honors": false,
+          "canEnter": true
+        },
+        "reason": "Typical passing score (75) with open room (NOT isFull -> true).",
+        "catchesBug": "Catches inverted >= or inverted NOT evaluation."
+      },
+      {
+        "caseId": "dec-boundary-exact-70-full",
+        "kind": "boundary",
+        "input": {
+          "score": 70,
+          "isFull": true
+        },
+        "expected": {
+          "passed": true,
+          "honors": false,
+          "canEnter": false
+        },
+        "reason": "Exact pass cutoff (70) under inclusive >= 70 with room full (NOT true -> false).",
+        "catchesBug": "Catches using strict > 70 instead of >= 70, or forgetting NOT on isFull."
+      },
+      {
+        "caseId": "dec-boundary-exact-90-open",
+        "kind": "boundary",
+        "input": {
+          "score": 90,
+          "isFull": false
+        },
+        "expected": {
+          "passed": true,
+          "honors": false,
+          "canEnter": true
+        },
+        "reason": "Exact honors cutoff (90) under strict > 90 ('more than 90') with open room.",
+        "catchesBug": "Catches using inclusive >= 90 when the plain-language rule says 'more than 90'."
+      },
+      {
+        "caseId": "dec-invalid-nonboolean-flag",
+        "kind": "invalid",
+        "input": {
+          "score": 85,
+          "isFull": "yes"
+        },
+        "expectedError": "INVALID_INPUT",
+        "reason": "Non-boolean isFull string 'yes' must be rejected under strict input validation.",
+        "catchesBug": "Catches truthy-string bugs where NOT 'yes' silently evaluates instead of rejecting invalid type."
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-quiz-badge-tiers",
+    "contractName": "assignQuizBadge",
+    "lessonIds": [
+      "order-multi-branch-decisions"
+    ],
+    "invalidInputPolicy": "Throw or return INVALID_SCORE error when score is not a finite integer or lies outside the inclusive range 0..100.",
+    "cases": [
+      {
+        "caseId": "quiz-typical-gold",
+        "kind": "typical",
+        "input": {
+          "score": 92
+        },
+        "expected": "Gold",
+        "reason": "High score verifying >= 90 is evaluated before >= 75 and >= 60.",
+        "catchesBug": "Catches ascending threshold ordering where >= 60 shadows 92 into Bronze."
+      },
+      {
+        "caseId": "quiz-boundary-silver",
+        "kind": "boundary",
+        "input": {
+          "score": 75
+        },
+        "expected": "Silver",
+        "reason": "Exact inclusive boundary for Silver tier.",
+        "catchesBug": "Catches strict > 75 mistake that drops 75 into Bronze."
+      },
+      {
+        "caseId": "quiz-boundary-bronze",
+        "kind": "boundary",
+        "input": {
+          "score": 60
+        },
+        "expected": "Bronze",
+        "reason": "Exact inclusive boundary for Bronze tier.",
+        "catchesBug": "Catches strict > 60 mistake that sends 60 to Retake."
+      },
+      {
+        "caseId": "quiz-typical-retake",
+        "kind": "typical",
+        "input": {
+          "score": 45
+        },
+        "expected": "Retake",
+        "reason": "Below minimum passing threshold falls into Retake.",
+        "catchesBug": "Catches missing default else branch."
+      },
+      {
+        "caseId": "quiz-invalid-negative",
+        "kind": "invalid",
+        "input": {
+          "score": -5
+        },
+        "expectedError": "INVALID_SCORE",
+        "reason": "Negative percentage violates invalidInputPolicy.",
+        "catchesBug": "Catches silently returning Retake for impossible negative scores."
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-lab-loan-eligibility",
+    "contractName": "checkLabLoanEligibility",
+    "lessonIds": [
+      "compare-nested-vs-combined-rules",
+      "verify-every-branch-reaches-end"
+    ],
+    "invalidInputPolicy": "Throw or return INVALID_LOAN_INPUT error when hasStudentId is not a boolean or overdueCount is not a non-negative integer.",
+    "cases": [
+      {
+        "caseId": "loan-typical-approved",
+        "kind": "typical",
+        "input": {
+          "hasStudentId": true,
+          "overdueCount": 0
+        },
+        "expected": "Approved",
+        "reason": "Both nested checks pass and reach Approved.",
+        "catchesBug": "Catches inverted condition on either diamond."
+      },
+      {
+        "caseId": "loan-typical-missing-id",
+        "kind": "typical",
+        "input": {
+          "hasStudentId": false,
+          "overdueCount": 0
+        },
+        "expected": "Declined: Missing student ID",
+        "reason": "Outer check fails and returns ID-specific decline message.",
+        "catchesBug": "Catches flat AND condition that hides the missing ID reason."
+      },
+      {
+        "caseId": "loan-boundary-one-overdue",
+        "kind": "boundary",
+        "input": {
+          "hasStudentId": true,
+          "overdueCount": 1
+        },
+        "expected": "Declined: Return overdue items first",
+        "reason": "Boundary overdueCount = 1 fails overdueCount == 0 check.",
+        "catchesBug": "Catches dangling No branch or overdueCount > 1 off-by-one mistake."
+      },
+      {
+        "caseId": "loan-invalid-negative-overdue",
+        "kind": "invalid",
+        "input": {
+          "hasStudentId": true,
+          "overdueCount": -1
+        },
+        "expectedError": "INVALID_LOAN_INPUT",
+        "reason": "Negative overdueCount violates invalidInputPolicy.",
+        "catchesBug": "Catches treating negative overdueCount as failing == 0 without validating input."
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-loop-pass-counter",
+    "contractName": "countLoopPasses",
+    "lessonIds": [
+      "check-zero-iteration-loop",
+      "spot-infinite-loop-risk",
+      "count-passes-with-loop-table"
+    ],
+    "invalidInputPolicy": "Reject negative remaining values (remaining < 0) with ERR_NEGATIVE_REMAINING and reject non-positive step values (step <= 0) when remaining > 0 with ERR_INFINITE_LOOP_RISK before executing any pass.",
+    "cases": [
+      {
+        "caseId": "zero-iterations-empty-start",
+        "kind": "boundary",
+        "input": {
+          "remaining": 0,
+          "step": 1
+        },
+        "expected": 0,
+        "reason": "Verifies a pretest loop runs 0 passes when remaining starts at 0.",
+        "catchesBug": "Off-by-one post-test bug that always runs 1 pass even on empty input"
+      },
+      {
+        "caseId": "typical-exact-batch-passes",
+        "kind": "typical",
+        "input": {
+          "remaining": 4,
+          "step": 2
+        },
+        "expected": 2,
+        "reason": "Verifies exact pass count when remaining divides evenly by step.",
+        "catchesBug": "Counting 1 extra pass after remaining reaches 0"
+      },
+      {
+        "caseId": "boundary-partial-final-pass",
+        "kind": "boundary",
+        "input": {
+          "remaining": 5,
+          "step": 2
+        },
+        "expected": 3,
+        "reason": "Verifies the final partial pass is counted when remaining = 1 before stopping.",
+        "catchesBug": "Integer floor division 5 / 2 = 2 that drops the final pass"
+      },
+      {
+        "caseId": "invalid-zero-step-infinite-risk",
+        "kind": "invalid",
+        "input": {
+          "remaining": 3,
+          "step": 0
+        },
+        "expectedError": "ERR_INFINITE_LOOP_RISK",
+        "reason": "Zero step fails to reduce remaining > 0 and would cause an infinite loop.",
+        "catchesBug": "Allowing a loop with no state progress to run forever"
+      },
+      {
+        "caseId": "invalid-negative-step-wrong-direction",
+        "kind": "invalid",
+        "input": {
+          "remaining": 3,
+          "step": -1
+        },
+        "expectedError": "ERR_INFINITE_LOOP_RISK",
+        "reason": "Negative decrement step increases remaining instead of reducing it toward 0.",
+        "catchesBug": "Wrong-direction update moving away from the stop condition"
+      },
+      {
+        "caseId": "invalid-negative-remaining",
+        "kind": "invalid",
+        "input": {
+          "remaining": -1,
+          "step": 1
+        },
+        "expectedError": "ERR_NEGATIVE_REMAINING",
+        "reason": "Negative starting item count is invalid under the precondition guard.",
+        "catchesBug": "Silently treating negative count as 0 without flagging bad input"
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-early-exit-search",
+    "contractName": "findFirstMatchPassCount",
+    "lessonIds": [
+      "stop-loop-early-on-match"
+    ],
+    "invalidInputPolicy": "Reject non-array items or empty string target with ERR_INVALID_SEARCH_INPUT; an empty items array [] is valid and returns found=false, matchIndex=-1, passesUsed=0.",
+    "cases": [
+      {
+        "caseId": "typical-early-stop-with-duplicate",
+        "kind": "typical",
+        "input": {
+          "items": [
+            "S10",
+            "S24",
+            "S31",
+            "S24"
+          ],
+          "target": "S24"
+        },
+        "expected": {
+          "found": true,
+          "matchIndex": 1,
+          "passesUsed": 2
+        },
+        "reason": "Stops at first match index 1 after 2 passes instead of scanning all 4 items.",
+        "catchesBug": "Missing early exit that scans all 4 items and overwrites matchIndex with 3"
+      },
+      {
+        "caseId": "boundary-first-element-match",
+        "kind": "boundary",
+        "input": {
+          "items": [
+            "S24",
+            "S10",
+            "S31"
+          ],
+          "target": "S24"
+        },
+        "expected": {
+          "found": true,
+          "matchIndex": 0,
+          "passesUsed": 1
+        },
+        "reason": "Best-case boundary where index 0 matches immediately in 1 pass.",
+        "catchesBug": "Off-by-one 1-based index returning matchIndex=1 instead of 0"
+      },
+      {
+        "caseId": "boundary-empty-list-zero-passes",
+        "kind": "boundary",
+        "input": {
+          "items": [],
+          "target": "S24"
+        },
+        "expected": {
+          "found": false,
+          "matchIndex": -1,
+          "passesUsed": 0
+        },
+        "reason": "Empty roster executes 0 passes and reports not found.",
+        "catchesBug": "Accessing items[0] before checking list length"
+      },
+      {
+        "caseId": "contrast-not-found-full-scan",
+        "kind": "typical",
+        "input": {
+          "items": [
+            "S10",
+            "S31"
+          ],
+          "target": "S99"
+        },
+        "expected": {
+          "found": false,
+          "matchIndex": -1,
+          "passesUsed": 2
+        },
+        "reason": "Verifies full scan count when target is absent.",
+        "catchesBug": "Returning matchIndex=0 as default when not found"
+      },
+      {
+        "caseId": "invalid-empty-target",
+        "kind": "invalid",
+        "input": {
+          "items": [
+            "S10",
+            "S24"
+          ],
+          "target": ""
+        },
+        "expectedError": "ERR_INVALID_SEARCH_INPUT",
+        "reason": "Empty target ID is rejected by input validation.",
+        "catchesBug": "Searching for an empty string instead of rejecting invalid query"
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-quiz-scorer",
+    "contractName": "scoreQuiz(key, answers)",
+    "lessonIds": [
+      "handle-missing-or-invalid-input",
+      "turn-edge-case-into-check",
+      "build-quiz-scorer"
+    ],
+    "invalidInputPolicy": "Both inputs must be arrays of equal length. Unequal lengths fail with INVALID_LENGTH before any answers are counted.",
+    "cases": [
+      {
+        "caseId": "scorer-partial",
+        "kind": "typical",
+        "input": {
+          "key": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answers": [
+            "A",
+            "X",
+            "C"
+          ]
+        },
+        "expected": 2,
+        "reason": "Only the first and third positions match."
+      },
+      {
+        "caseId": "scorer-empty",
+        "kind": "boundary",
+        "input": {
+          "key": [],
+          "answers": []
+        },
+        "expected": 0,
+        "reason": "A valid empty list has no matches."
+      },
+      {
+        "caseId": "scorer-unequal",
+        "kind": "invalid",
+        "input": {
+          "key": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answers": [
+            "A",
+            "B"
+          ]
+        },
+        "expectedError": "INVALID_LENGTH",
+        "reason": "Validate the lengths before counting."
+      }
+    ]
+  }
+]

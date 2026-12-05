@@ -1,0 +1,115 @@
+[
+  {
+    "examId": "exam-m1-mid",
+    "moduleId": "problem-solving",
+    "placement": "midpoint",
+    "answers": [
+      {
+        "questionId": "m1-mid-q1",
+        "acceptedOptionId": "opt-b",
+        "points": 2,
+        "remediationGuideId": "spot-missing-rule",
+        "reasoning": {
+          "en": "Option B names the actor, action, and two exact measurable conditions (freeBikes > 0 and valid photo ID); A and C omit the approval rule.",
+          "tr": "B seçeneği kişiyi, eylemi ve iki ölçülebilir koşulu belirtir; A ve C onay kuralını vermez.",
+          "fa": "گزینهٔ B شخص، عمل و دو شرط دقیق و سنجش‌پذیر را بیان می‌کند؛ گزینه‌های A و C قاعدهٔ تصمیم ندارند."
+        }
+      },
+      {
+        "questionId": "m1-mid-q2",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "distinguish-data-and-state",
+        "reasoning": {
+          "en": "Page count arrives with the request, remaining quota is stored prior state, and Approved/Declined is the returned decision output.",
+          "tr": "Sayfa sayısı istekle gelir, kalan kota kayıtlı durumdur ve Onaylandı/Reddedildi dönen çıktıdır.",
+          "fa": "تعداد صفحه ورودی درخواست است، سهمیهٔ باقی‌مانده وضعیت ذخیره‌شده و تأیید/رد خروجی تصمیم است."
+        }
+      },
+      {
+        "questionId": "m1-mid-q3",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "handle-missing-or-invalid-input",
+        "reasoning": {
+          "en": "0 is inside the inclusive domain [0, 120] and maps to TOO_SHORT, whereas -5 lies outside the domain and triggers INVALID_MINUTES.",
+          "tr": "0 değeri [0, 120] aralığındadır ve TOO_SHORT verir; -5 ise aralık dışıdır ve INVALID_MINUTES üretir.",
+          "fa": "عدد ۰ درون بازهٔ معتبر [0, 120] قرار دارد و TOO_SHORT می‌دهد، اما ۵- خارج از بازه است و INVALID_MINUTES می‌دهد."
+        }
+      },
+      {
+        "questionId": "m1-mid-q4",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "separate-rule-from-ui",
+        "reasoning": {
+          "en": "Font weight and color styling are presentation details that do not alter whether a device handover is approved.",
+          "tr": "Yazı kalınlığı ve renk yalnızca sunum ayrıntısıdır; teslimat kararını değiştirmez.",
+          "fa": "رنگ و ضخامت نوشته جزئیات نمایشی هستند و بر پذیرش یا رد تحویل دستگاه اثری ندارند."
+        }
+      }
+    ]
+  },
+  {
+    "examId": "exam-m1-final",
+    "moduleId": "problem-solving",
+    "placement": "final",
+    "answers": [
+      {
+        "questionId": "m1-fin-q1",
+        "acceptedOptionId": "opt-b",
+        "points": 2,
+        "remediationGuideId": "pair-positive-negative-examples",
+        "reasoning": {
+          "en": "Holding inspected=true constant while toggling trained from true to false isolates the safety-training condition cleanly.",
+          "tr": "inspected=true sabit tutulup yalnızca trained değiştirildiğinde güvenlik eğitimi koşulu yalıtılır.",
+          "fa": "ثابت نگه داشتن inspected=true و تغییر تنها trained شرط آموزش ایمنی را به‌طور خالص جدا می‌کند."
+        }
+      },
+      {
+        "questionId": "m1-fin-q2",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "trace-state-before-and-after",
+        "reasoning": {
+          "en": "Request A reduces freeLockers from 1 to 0; Request B is declined so freeLockers stays 0; returning the key restores it to 1.",
+          "tr": "A isteği sayıyı 1’den 0’a düşürür; B reddedildiği için 0 kalır; anahtar iadesi 1 yapar.",
+          "fa": "درخواست الف مقدار را از ۱ به ۰ می‌رساند؛ درخواست ب رد می‌شود و ۰ می‌ماند؛ بازگشت کلید آن را به ۱ برمی‌گرداند."
+        }
+      },
+      {
+        "questionId": "m1-fin-q3",
+        "acceptedOptionId": "opt-b",
+        "points": 2,
+        "remediationGuideId": "write-boundary-example-by-hand",
+        "reasoning": {
+          "en": "Both age < 12 and age <= 12 agree on 11 and 13; only the exact cutoff age = 12 exposes the missing equality sign.",
+          "tr": "11 ve 13 için iki koşul aynı sonucu verir; yalnızca tam sınır olan 12 eksik eşittir işaretini yakalar.",
+          "fa": "برای ۱۱ و ۱۳ هر دو شرط نتیجهٔ یکسان می‌دهند؛ فقط خود مقدار مرزی ۱۲ نبود علامت مساوی را آشکار می‌کند."
+        }
+      },
+      {
+        "questionId": "m1-fin-q4",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "turn-edge-case-into-check",
+        "reasoning": {
+          "en": "You must name the concrete input and agree on the invalid-input policy before locking the expected pass/fail check.",
+          "tr": "Beklenen kontrolü kilitlemeden önce somut girdiyi ve geçersiz girdi politikasını belirlemek gerekir.",
+          "fa": "پیش از ثبت معیار قبول/رد باید ورودی دقیق و سیاست ورودی نامعتبر مشخص شود."
+        }
+      },
+      {
+        "questionId": "m1-fin-q5",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "check-conflicting-rules",
+        "reasoning": {
+          "en": "Explicit rule precedence plus a concrete overlap case (22:15 → Decline) resolves the contradiction deterministically.",
+          "tr": "Açık kural önceliği ve somut kesişim testi (22.15 → Ret) çelişkiyi kesin biçimde çözer.",
+          "fa": "اعلام اولویت صریح و افزودن آزمون هم‌پوشانی (۲۲:۱۵ ← رد) تعارض را به‌طور قطعی برطرف می‌کند."
+        }
+      }
+    ]
+  }
+]

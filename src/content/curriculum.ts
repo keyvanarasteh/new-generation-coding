@@ -24,11 +24,29 @@ export const curriculum: Module[] = [
     tr: 'Kesin bir problem tanımı, sana ve ekip arkadaşına aynı davranışı kontrol etme olanağı verir.',
     fa: 'تعریف دقیق مسئله به تو و هم‌تیمی‌ات رفتار مشترکی برای بررسی می‌دهد.',
   }, [
-    topic('Defining a problem', 'Problemi tanımlama', 'تعریف مسئله', [
-      'describe-the-problem', 'name-inputs-outputs',
+    topic("Defining a problem", "Problemi tanımlama", "تعریف مسئله", [
+      'describe-the-problem',
+      'spot-missing-rule',
+      'separate-rule-from-ui',
+      'name-inputs-outputs',
     ]),
-    topic('Writing examples', 'Örnek yazma', 'نوشتن نمونه', [
-      'check-by-hand', 'acceptance-check',
+    topic("Modeling inputs and limits", "Girdileri ve sınırları modelleme", "مدل‌سازی ورودی‌ها و محدودیت‌ها", [
+      'state-assumptions-constraints',
+      'define-valid-input-range',
+      'handle-missing-or-invalid-input',
+      'distinguish-data-and-state',
+    ]),
+    topic("Writing examples", "Örnek yazma", "نوشتن نمونه", [
+      'check-by-hand',
+      'pair-positive-negative-examples',
+      'trace-state-before-and-after',
+      'write-boundary-example-by-hand',
+      'acceptance-check',
+    ]),
+    topic("Reviewing specifications", "Şartnameleri inceleme", "بازبینی مشخصات", [
+      'check-conflicting-rules',
+      'turn-edge-case-into-check',
+      'review-spec-for-ambiguity',
     ]),
   ]),
   module('Flowcharts and Logic', 'Akış Şemaları ve Mantık', 'فلوچارت و منطق', {
@@ -36,11 +54,29 @@ export const curriculum: Module[] = [
     tr: 'Akış şeması, kodu değiştirmeden önce eksik adım ve kararları görmeni sağlar.',
     fa: 'نمودار کمک می‌کند پیش از تغییر کد گام‌ها و تصمیم‌های جاافتاده را پیدا کنی.',
   }, [
-    topic('Sequences', 'İşlem sırası', 'توالی', ['put-steps-in-order']),
-    topic('Decisions', 'Kararlar', 'تصمیم‌ها', [
-      'first-decision', 'combine-and-or', 'trace-nested-decision',
+    topic("Sequences", "İşlem sırası", "توالی", [
+      'put-steps-in-order',
+      'find-missing-step-in-sequence',
+      'guard-against-blocked-step',
     ]),
-    topic('Loops', 'Döngüler', 'حلقه‌ها', ['repeat-until-done']),
+    topic("Decisions", "Kararlar", "تصمیم‌ها", [
+      'first-decision',
+      'choose-inclusive-or-strict-threshold',
+      'invert-rule-with-not',
+      'combine-and-or',
+      'order-multi-branch-decisions',
+      'trace-nested-decision',
+      'compare-nested-vs-combined-rules',
+      'simplify-redundant-branch',
+      'verify-every-branch-reaches-end',
+    ]),
+    topic("Loops", "Döngüler", "حلقه‌ها", [
+      'repeat-until-done',
+      'check-zero-iteration-loop',
+      'spot-infinite-loop-risk',
+      'count-passes-with-loop-table',
+      'stop-loop-early-on-match',
+    ]),
   ]),
   module('Programming Foundations', 'Programlamanın Temelleri', 'مبانی برنامه‌نویسی', {
     en: 'Tracking small pieces of data makes the behavior of a program easier to explain and debug.',
