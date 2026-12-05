@@ -79,7 +79,9 @@ switch (command) {
   }
   case 'stage-desktop': {
     const release = process.env.GITHUB_REF_TYPE === 'tag';
-    const candidates = files(folder);
+    const candidates = files(folder).filter((file) =>
+      basename(file).startsWith(`${config.productName}_`) ||
+      (target.startsWith('darwin-') && basename(file) === `${config.productName}.app.tar.gz`));
     for (const [suffix, name] of desktop[target]) {
       if (!release && suffix === '.app.tar.gz') continue;
       copyOne(candidates, suffix, name, release && updaterFiles[target] === name);

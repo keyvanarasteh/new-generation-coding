@@ -191,6 +191,16 @@ jobs:
           sdkmanager 'ndk;28.2.13676358'
       - run: npm ci
       - run: npm run tauri -- android init --ci
+      - name: Resolve Android build tooling from Maven Central
+        run: |
+          cat > src-tauri/gen/android/buildSrc/settings.gradle.kts <<'EOF'
+          pluginManagement {
+              repositories {
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          EOF
       - name: Install the platform required by the pinned Tauri template
         run: |
           sdk=$(sed -nE 's/^[[:space:]]*compileSdk = ([0-9]+).*$/\1/p' src-tauri/gen/android/app/build.gradle.kts)
