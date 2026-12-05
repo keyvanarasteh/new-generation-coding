@@ -5,6 +5,7 @@ import { activityCopy } from '../../content/activity-copy';
 import { visualCopy } from '../../content/visual-copy';
 import type { LessonId } from '../../content/curriculum';
 import BookingEvidence from './BookingEvidence.astro';
+import MicroVisual from './MicroVisual.astro';
 
 interface Props {
   guide: Guide;
@@ -37,6 +38,7 @@ const shuffled = [...ordered.slice(1), ordered[0]];
         <h2 id="scenario-title" tabindex="-1">{labels.scenario}</h2>
         <p>{scenario}</p>
       </section>
+      <MicroVisual guide={guide} locale={locale} ordered={ordered} />
       {guide.snippets?.map(({ label, source }) => (
         <figure class="micro-code">
           <figcaption>{typeof label === 'string' ? label : label[locale]}</figcaption>

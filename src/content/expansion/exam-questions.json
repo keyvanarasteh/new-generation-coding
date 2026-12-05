@@ -29,13 +29,13 @@
         "points": 2,
         "scenario": {
           "en": "A community center wants a bicycle loan checker for weekend visitors.",
-          "tr": "Bir toplum merkezi hafta sonu ziyaretçileri için bisiklet ödünç denetleyicisi istiyor.",
-          "fa": "یک مرکز محلی برای بازدیدکنندگان آخر هفته بررسی‌کنندهٔ امانت دوچرخه می‌خواهد."
+          "tr": "Bir toplum merkezi hafta sonu ziyaretçileri için bisiklet ödünç kontrol programı istiyor.",
+          "fa": "یک مرکز محلی برای بازدیدکنندگان آخر هفته برنامهٔ امانت دوچرخه می‌خواهد."
         },
         "prompt": {
           "en": "Which statement gives two teammates the same checkable rule to implement?",
           "tr": "Hangi cümle iki ekip arkadaşına aynı kontrol edilebilir kuralı verir?",
-          "fa": "کدام جمله قاعده‌ای یکسان و قابل بررسی به دو هم‌تیمی می‌دهد؟"
+          "fa": "کدام جمله قانونی یکسان و قابل بررسی به دو هم‌تیمی می‌دهد؟"
         },
         "options": [
           {
@@ -170,7 +170,7 @@
         "prompt": {
           "en": "Which item belongs to Screen Design rather than the Core Rule / Contract?",
           "tr": "Hangi öğe Temel Kural yerine Ekran Tasarımına aittir?",
-          "fa": "کدام مورد به طراحی صفحه تعلق دارد نه قاعدهٔ اصلی قرارداد؟"
+          "fa": "کدام مورد به طراحی صفحه تعلق دارد نه قانون اصلی قانون مشترک؟"
         },
         "options": [
           {
@@ -236,7 +236,7 @@
         "prompt": {
           "en": "Which pair cleanly isolates the safety-training rule without confounding variables?",
           "tr": "Hangi çift başka değişkenleri karıştırmadan yalnızca güvenlik eğitimi kuralını yalıtır?",
-          "fa": "کدام جفت بدون تغییر متغیرهای دیگر، فقط قاعدهٔ آموزش ایمنی را جدا می‌کند؟"
+          "fa": "کدام جفت بدون تغییر متغیرهای دیگر، فقط قانون آموزش ایمنی را جدا می‌کند؟"
         },
         "options": [
           {
@@ -377,8 +377,8 @@
             "optionId": "opt-a",
             "label": {
               "en": "1. Name exact input (\"\") → 2. Declare invalid-input policy → 3. Record pass/fail check in contract",
-              "tr": "1. Somut girdiyi (\"\") yaz → 2. Geçersiz girdi politikasını belirle → 3. Sözleşmeye geçti/kaldı kontrolü ekle",
-              "fa": "۱. ورودی دقیق (\"\") را نام ببر ← ۲. سیاست ورودی نامعتبر را اعلام کن ← ۳. معیار قبول/رد را در قرارداد ثبت کن"
+              "tr": "1. Somut girdiyi (\"\") yaz → 2. Geçersiz girdi politikasını belirle → 3. Ortak kurallara geçti/kaldı kontrolü ekle",
+              "fa": "۱. ورودی دقیق (\"\") را نام ببر ← ۲. سیاست ورودی نامعتبر را اعلام کن ← ۳. معیار قبول/رد را در قانون مشترک ثبت کن"
             }
           },
           {
@@ -409,7 +409,7 @@
         "points": 2,
         "scenario": {
           "en": "A dorm laundry spec states: \"Residents may book a washer whenever one is free\" and \"Washers are closed after 22:00.\"",
-          "tr": "Yurt çamaşırhane şartnamesi şöyle diyor: \"Sakinler boş makine varsa rezervasyon yapabilir\" ve \"Makineler 22.00’den sonra kapalıdır.\"",
+          "tr": "Yurt çamaşırhane gereksinimsi şöyle diyor: \"Sakinler boş makine varsa rezervasyon yapabilir\" ve \"Makineler 22.00’den sonra kapalıdır.\"",
           "fa": "مشخصات رخت‌شوی‌خانهٔ خوابگاه می‌گوید: «ساکنان هر وقت ماشین خالی بود می‌توانند رزرو کنند» و «ماشین‌ها پس از ساعت ۲۲ بسته‌اند.»"
         },
         "prompt": {
@@ -438,8 +438,8 @@
             "optionId": "opt-c",
             "label": {
               "en": "Removing the closing-time rule from tests without changing the spec",
-              "tr": "Şartnameyi değiştirmeden kapanış saati kuralını testlerden çıkarmak",
-              "fa": "حذف قاعدهٔ ساعت بسته شدن از آزمون‌ها بدون اصلاح مشخصات"
+              "tr": "Gereksinimi değiştirmeden kapanış saati kuralını testlerden çıkarmak",
+              "fa": "حذف قانون ساعت بسته شدن از آزمون‌ها بدون اصلاح مشخصات"
             }
           }
         ]
@@ -685,7 +685,7 @@
         "prompt": {
           "en": "Which single combined rule is equivalent when both rejections produce the exact same action?",
           "tr": "İki ret yolu da aynı sonucu verdiğinde hangi tek birleşik kural buna denktir?",
-          "fa": "وقتی هر دو مسیر رد دقیقاً یک کار انجام می‌دهند، کدام قاعدهٔ ترکیبی هم‌ارز آن است؟"
+          "fa": "وقتی هر دو مسیر رد دقیقاً یک کار انجام می‌دهند، کدام قانون ترکیبی هم‌ارز آن است؟"
         },
         "options": [
           {
@@ -932,8 +932,8 @@
         },
         "prompt": {
           "en": "What value does `\"12\" + 1` produce, and how should the checker prevent it?",
-          "tr": "`\"12\" + 1` ne üretir ve denetleyici bunu nasıl önlemelidir?",
-          "fa": "نتیجهٔ `\"12\" + 1` چیست و بررسی‌کننده چگونه باید از آن جلوگیری کند؟"
+          "tr": "`\"12\" + 1` ne üretir ve kontrol programı bunu nasıl önlemelidir?",
+          "fa": "نتیجهٔ `\"12\" + 1` چیست و برنامهٔ بررسی چگونه باید از آن جلوگیری کند؟"
         },
         "options": [
           {
@@ -1132,7 +1132,7 @@
         "scenario": {
           "en": "A campus directory maps 400 room codes (`\"B-204\"`) to seat counts. Unknown room codes should return `0` seats instead of throwing a lookup error.",
           "tr": "Kampüs rehberi 400 oda kodunu (`\"B-204\"`) koltuk sayılarına eşler. Bilinmeyen oda kodları hata fırlatmak yerine `0` koltuk döndürmelidir.",
-          "fa": "فهرست دانشگاه ۴۰۰ کد اتاق (`\"B-204\"`) را به تعداد صندلی نگاشت می‌کند. کدهای ناشناخته باید به‌جای خطا عدد `0` برگردانند."
+          "fa": "فهرست دانشگاه ۴۰۰ کد اتاق (`\"B-204\"`) را به تعداد صندلی جدول کلید-مقدار می‌کند. کدهای ناشناخته باید به‌جای خطا عدد `0` برگردانند."
         },
         "prompt": {
           "en": "Which data structure and lookup pattern fits best?",
@@ -1145,7 +1145,7 @@
             "label": {
               "en": "Key-value map with safe default lookup (e.g., `rooms.get(code, 0)` / `rooms[code] ?? 0`)",
               "tr": "Varsayılan değerli anahtar-değer haritası (örn. `rooms.get(code, 0)` / `rooms[code] ?? 0`)",
-              "fa": "نگاشت کلید-مقدار با جست‌وجوی پیش‌فرض امن (مانند `rooms.get(code, 0)` یا `rooms[code] ?? 0`)"
+              "fa": "جدول کلید-مقدار کلید-مقدار با جست‌وجوی پیش‌فرض امن (مانند `rooms.get(code, 0)` یا `rooms[code] ?? 0`)"
             }
           },
           {
@@ -1222,7 +1222,7 @@
         "scenario": {
           "en": "Function `promote(waitlist, seats)` calls `waitlist.shift()` inside the function, erasing items from the caller’s original array.",
           "tr": "`promote(waitlist, seats)` fonksiyonu içeride `waitlist.shift()` çağırıp çağıranın özgün dizisinden öğe siliyor.",
-          "fa": "تابع `promote(waitlist, seats)` درون خود `waitlist.shift()` صدا می‌زند و آرایهٔ اصلی فراخواننده را پاک می‌کند."
+          "fa": "تابع `promote(waitlist, seats)` درون خود `waitlist.shift()` صدا می‌زند و آرایهٔ اصلی کد فراخوانی‌کننده را پاک می‌کند."
         },
         "prompt": {
           "en": "How do you make `promote` pure and predictable?",
@@ -1436,8 +1436,8 @@
             "optionId": "opt-a",
             "label": {
               "en": "Contract drift: JavaScript likely used `freeSeats >= 0` instead of `freeSeats > 0`",
-              "tr": "Sözleşme kayması: JavaScript muhtemelen `freeSeats > 0` yerine `freeSeats >= 0` kullanmış",
-              "fa": "ناهماهنگی قرارداد: جاوااسکریپت احتمالاً به‌جای `freeSeats > 0` از `freeSeats >= 0` استفاده کرده است"
+              "tr": "Ortak kural kayması: JavaScript muhtemelen `freeSeats > 0` yerine `freeSeats >= 0` kullanmış",
+              "fa": "ناهماهنگی قانون مشترک: جاوااسکریپت احتمالاً به‌جای `freeSeats > 0` از `freeSeats >= 0` استفاده کرده است"
             }
           },
           {
@@ -1453,7 +1453,7 @@
             "label": {
               "en": "Both implementations are valid because different languages have different rules",
               "tr": "Farklı dillerin farklı kuralları olduğu için iki uygulama da geçerlidir",
-              "fa": "هر دو درستند چون هر زبان قاعدهٔ خودش را دارد"
+              "fa": "هر دو درستند چون هر زبان قانون خودش را دارد"
             }
           }
         ]
@@ -1581,7 +1581,7 @@
         "scenario": {
           "en": "A map `seats = {\"A\": 0}` is queried for key `\"A\"` in JavaScript using `seats[\"A\"] || -1` versus `seats[\"A\"] ?? -1`.",
           "tr": "`seats = {\"A\": 0}` haritasında `\"A\"` anahtarı JavaScript’te `seats[\"A\"] || -1` ve `seats[\"A\"] ?? -1` ile sorgulanıyor.",
-          "fa": "نگاشت `seats = {\"A\": 0}` در جاوااسکریپت یک بار با `seats[\"A\"] || -1` و یک بار با `seats[\"A\"] ?? -1` خوانده می‌شود."
+          "fa": "جدول کلید-مقدار `seats = {\"A\": 0}` در جاوااسکریپت یک بار با `seats[\"A\"] || -1` و یک بار با `seats[\"A\"] ?? -1` خوانده می‌شود."
         },
         "prompt": {
           "en": "Why does `??` work correctly here while `||` introduces a bug?",
@@ -1797,7 +1797,7 @@
             "label": {
               "en": "1. Provide exact rule, target file, and boundary cases → 2. Read the agent’s plan & out-of-scope list → 3. Approve edit",
               "tr": "1. Tam kuralı, hedef dosyayı ve sınır durumlarını ver → 2. Ajan planını ve kapsam dışını incele → 3. Düzenlemeyi onayla",
-              "fa": "۱. ارائهٔ قاعدهٔ دقیق، فایل هدف و موارد مرزی ← ۲. بررسی برنامه و محدودهٔ عامل ← ۳. تأیید ویرایش"
+              "fa": "۱. ارائهٔ قانون دقیق، فایل هدف و موارد مرزی ← ۲. بررسی برنامه و محدودهٔ عامل ← ۳. تأیید ویرایش"
             }
           },
           {
@@ -1827,8 +1827,8 @@
         "points": 3,
         "scenario": {
           "en": "The agent’s plan says: \"If `openSeats` is negative, I will clamp it to `0` and return `[]`.\" Your contract requires returning `INVALID_WAITLIST_INPUT`.",
-          "tr": "Ajan planı şöyle diyor: \"`openSeats` negatifse `0`’a sabitleyip `[]` döndüreceğim.\" Sözleşmen ise `INVALID_WAITLIST_INPUT` istiyor.",
-          "fa": "برنامهٔ عامل می‌گوید: «اگر `openSeats` منفی باشد آن را `0` فرض می‌کنم و `[]` برمی‌گردانم.» اما قرارداد خطای `INVALID_WAITLIST_INPUT` می‌خواهد."
+          "tr": "Ajan planı şöyle diyor: \"`openSeats` negatifse `0`’a sabitleyip `[]` döndüreceğim.\" Ortak kuraln ise `INVALID_WAITLIST_INPUT` istiyor.",
+          "fa": "برنامهٔ عامل می‌گوید: «اگر `openSeats` منفی باشد آن را `0` فرض می‌کنم و `[]` برمی‌گردانم.» اما قانون مشترک خطای `INVALID_WAITLIST_INPUT` می‌خواهد."
         },
         "prompt": {
           "en": "What should you do right now before authorizing edits?",
@@ -1856,8 +1856,8 @@
             "optionId": "opt-c",
             "label": {
               "en": "Delete the invalid-input test case from the contract",
-              "tr": "Geçersiz girdi testini sözleşmeden sil",
-              "fa": "مورد آزمون ورودی نامعتبر را از قرارداد پاک کن"
+              "tr": "Geçersiz girdi testini ortak kurallardan sil",
+              "fa": "مورد آزمون ورودی نامعتبر را از قانون مشترک پاک کن"
             }
           }
         ]
@@ -1938,19 +1938,19 @@
         "scenario": {
           "en": "An agent reports \"All tests pass!\" You read the diff:\n`- assert.throws(() => canBook(-1), /INVALID_FREE_SEATS/);\n+ assert.equal(canBook(-1), false);`",
           "tr": "Ajan \"Tüm testler geçti!\" diyor. Diff şöyle:\n`- assert.throws(() => canBook(-1), /INVALID_FREE_SEATS/);\n+ assert.equal(canBook(-1), false);`",
-          "fa": "عامل می‌گوید «همهٔ آزمون‌ها قبول شدند!» تفاوت کد این است:\n`- assert.throws(() => canBook(-1), /INVALID_FREE_SEATS/);\n+ assert.equal(canBook(-1), false);`"
+          "fa": "عامل می‌گوید «همهٔ آزمون‌ها قبول شدند!» تغییرات کد (diff) این است:\n`- assert.throws(() => canBook(-1), /INVALID_FREE_SEATS/);\n+ assert.equal(canBook(-1), false);`"
         },
         "prompt": {
           "en": "What did your diff review just catch?",
           "tr": "Diff incelemen az önce neyi yakaladı?",
-          "fa": "بازبینی تفاوت کد دقیقاً چه چیزی را کشف کرد؟"
+          "fa": "بازبینی تغییرات کد (diff) دقیقاً چه چیزی را کشف کرد؟"
         },
         "options": [
           {
             "optionId": "opt-a",
             "label": {
               "en": "Silent test weakening: the agent changed the contract assertion instead of fixing the missing negative-input guard",
-              "tr": "Sessiz test zayıflatma: ajan eksik negatif korumasını düzeltmek yerine sözleşme doğrulamasını değiştirmiş",
+              "tr": "Sessiz test zayıflatma: ajan eksik negatif korumasını düzeltmek yerine ortak kural doğrulamasını değiştirmiş",
               "fa": "تضعیف پنهان آزمون: عامل به‌جای افزودن نگهبان ورودی منفی، شرط آزمون را عوض کرده است"
             }
           },
@@ -1966,8 +1966,8 @@
             "optionId": "opt-c",
             "label": {
               "en": "An approved refactor that strengthens the contract",
-              "tr": "Sözleşmeyi güçlendiren onaylı bir düzenleme",
-              "fa": "یک بازآرایی تأییدشده که قرارداد را محکم‌تر می‌کند"
+              "tr": "Ortak kuralları güçlendiren onaylı bir düzenleme",
+              "fa": "یک بازآرایی تأییدشده که قانون مشترک را محکم‌تر می‌کند"
             }
           }
         ]
@@ -1983,7 +1983,7 @@
         "scenario": {
           "en": "You asked to update the passing cutoff from `60` to `65` in Python and JavaScript. The diff updates `quiz.py` to `65`, leaves `quiz.js` at `60`, and reformats `README.md`.",
           "tr": "Geçme eşiğini Python ve JavaScript’te `60`’tan `65`’e çıkarmanı istedin. Diff `quiz.py`’yi `65` yapmış, `quiz.js`’i `60` bırakmış ve `README.md`’yi biçimlendirmiş.",
-          "fa": "خواستی مرز قبولی در پایتون و جاوااسکریپت از `60` به `65` تغییر کند. تفاوت کد فقط `quiz.py` را `65` کرده، `quiz.js` را `60` گذاشته و `README.md` را تغییر داده است."
+          "fa": "خواستی مرز قبولی در پایتون و جاوااسکریپت از `60` به `65` تغییر کند. تغییرات کد (diff) فقط `quiz.py` را `65` کرده، `quiz.js` را `60` گذاشته و `README.md` را تغییر داده است."
         },
         "prompt": {
           "en": "What two defects must you ask the agent to fix before accepting?",
@@ -1995,8 +1995,8 @@
             "optionId": "opt-a",
             "label": {
               "en": "Cross-file contract drift (`quiz.js` still uses 60) and out-of-scope edit (`README.md` formatting)",
-              "tr": "Dosyalar arası sözleşme kayması (`quiz.js` hâlâ 60) ve kapsam dışı düzenleme (`README.md` biçimlendirmesi)",
-              "fa": "ناهماهنگی قرارداد میان فایل‌ها (`quiz.js` هنوز ۶۰ است) و ویرایش خارج از محدوده (`README.md`)"
+              "tr": "Dosyalar arası ortak kural kayması (`quiz.js` hâlâ 60) ve kapsam dışı düzenleme (`README.md` biçimlendirmesi)",
+              "fa": "ناهماهنگی قانون مشترک میان فایل‌ها (`quiz.js` هنوز ۶۰ است) و ویرایش خارج از محدوده (`README.md`)"
             }
           },
           {
@@ -2027,7 +2027,7 @@
         "points": 3,
         "scenario": {
           "en": "Compare Commit X (\"Fix zero-seat boundary in canBookRoom and add regression test\" — 2 files) vs Commit Y (\"misc updates\" — 19 files mixing bug fix, UI color tweak, and dependency bump).",
-          "tr": "Commit X (\"canBookRoom sıfır koltuk sınırını düzelt ve gerileme testi ekle\" — 2 dosya) ile Commit Y (\"çeşitli güncellemeler\" — hata düzeltme, renk ve paket yükseltmesini karıştıran 19 dosya) karşılaştır.",
+          "tr": "Commit X (\"canBookRoom sıfır koltuk sınırını düzelt ve regresyon testi ekle\" — 2 dosya) ile Commit Y (\"çeşitli güncellemeler\" — hata düzeltme, renk ve paket yükseltmesini karıştıran 19 dosya) karşılaştır.",
           "fa": "کامیت X («رفع مرز صفر صندلی در canBookRoom و افزودن آزمون بازگشت» — ۲ فایل) را با کامیت Y («تغییرات متفرقه» — ۱۹ فایل درهم) مقایسه کن."
         },
         "prompt": {
@@ -2346,7 +2346,7 @@
         },
         "prompt": {
           "en": "Should you accept this output as proof that the regression test passed?",
-          "tr": "Bu çıktıyı gerileme testinin geçtiğine kanıt olarak kabul etmeli misin?",
+          "tr": "Bu çıktıyı regresyon testinin geçtiğine kanıt olarak kabul etmeli misin?",
           "fa": "آیا این خروجی را می‌توان مدرک قبولی آزمون بازگشت دانست؟"
         },
         "options": [
@@ -2354,7 +2354,7 @@
             "optionId": "opt-a",
             "label": {
               "en": "No — 0 tests executed! Fix test discovery/naming until the exact regression test runs and shows a non-zero pass count",
-              "tr": "Hayır — 0 test çalıştı! Gerileme testi gerçekten çalışıp sıfırdan büyük geçiş sayısı gösterene kadar test keşfini düzelt",
+              "tr": "Hayır — 0 test çalıştı! Regresyon testi gerçekten çalışıp sıfırdan büyük geçiş sayısı gösterene kadar test keşfini düzelt",
               "fa": "خیر — ۰ آزمون اجرا شده است! تا وقتی آزمون بازگشت واقعاً اجرا نشود و تعداد قبولی غیرصفر نشان ندهد قابل پذیرش نیست"
             }
           },
@@ -2445,7 +2445,7 @@
             "label": {
               "en": "1. Local tests & build pass → 2. Push & verify green CI → 3. Review diff for scope & assertion integrity → 4. Merge",
               "tr": "1. Yerel test ve derleme geçer → 2. Push ve yeşil CI doğrulaması → 3. Kapsam ve doğrulama bütünlüğü için diff incelemesi → 4. Birleştir",
-              "fa": "۱. قبولی آزمون و ساخت محلی ← ۲. ارسال و تأیید CI سبز ← ۳. بازبینی تفاوت کد ← ۴. ادغام"
+              "fa": "۱. قبولی آزمون و ساخت محلی ← ۲. ارسال و تأیید CI سبز ← ۳. بازبینی تغییرات کد (diff) ← ۴. ادغام"
             }
           },
           {
@@ -2494,8 +2494,8 @@
         "points": 3,
         "scenario": {
           "en": "Contract `canBookGroup(freeSeats, requestedSeats, hasPermission)`: valid if `freeSeats >= 0`, `requestedSeats >= 1`, `hasPermission` boolean; returns `hasPermission && requestedSeats <= freeSeats`.",
-          "tr": "Sözleşme `canBookGroup(freeSeats, requestedSeats, hasPermission)`: `freeSeats >= 0`, `requestedSeats >= 1`, `hasPermission` boolean ise geçerlidir; `hasPermission && requestedSeats <= freeSeats` döner.",
-          "fa": "قرارداد `canBookGroup(freeSeats, requestedSeats, hasPermission)`: برای `freeSeats >= 0`، `requestedSeats >= 1` و `hasPermission` بولی معتبر است و `hasPermission && requestedSeats <= freeSeats` برمی‌گرداند."
+          "tr": "Ortak kural `canBookGroup(freeSeats, requestedSeats, hasPermission)`: `freeSeats >= 0`, `requestedSeats >= 1`, `hasPermission` boolean ise geçerlidir; `hasPermission && requestedSeats <= freeSeats` döner.",
+          "fa": "قانون مشترک `canBookGroup(freeSeats, requestedSeats, hasPermission)`: برای `freeSeats >= 0`، `requestedSeats >= 1` و `hasPermission` بولی معتبر است و `hasPermission && requestedSeats <= freeSeats` برمی‌گرداند."
         },
         "prompt": {
           "en": "What are the exact outcomes for `(3, 3, true)`, `(3, 4, true)`, and `(3, 0, true)`?",
@@ -2582,8 +2582,8 @@
         "points": 3,
         "scenario": {
           "en": "Contract `canLoanEquipment(stockMap, itemCode, hasSafetyClearance)`: empty `itemCode` returns `INVALID_LOAN_INPUT`; missing key defaults safely to `0` stock.",
-          "tr": "Sözleşme `canLoanEquipment(stockMap, itemCode, hasSafetyClearance)`: boş `itemCode` için `INVALID_LOAN_INPUT`; eksik anahtar güvenli biçimde `0` stok verir.",
-          "fa": "قرارداد `canLoanEquipment(stockMap, itemCode, hasSafetyClearance)`: برای `itemCode` خالی خطای `INVALID_LOAN_INPUT` و برای کلید ناموجود موجودی پیش‌فرض `0`."
+          "tr": "Ortak kural `canLoanEquipment(stockMap, itemCode, hasSafetyClearance)`: boş `itemCode` için `INVALID_LOAN_INPUT`; eksik anahtar güvenli biçimde `0` stok verir.",
+          "fa": "قانون مشترک `canLoanEquipment(stockMap, itemCode, hasSafetyClearance)`: برای `itemCode` خالی خطای `INVALID_LOAN_INPUT` و برای کلید ناموجود موجودی پیش‌فرض `0`."
         },
         "prompt": {
           "en": "What do `canLoanEquipment({\"OSC-1\": 2}, \"UNKNOWN\", true)` and `canLoanEquipment({\"OSC-1\": 2}, \"\", true)` return?",
@@ -2640,8 +2640,8 @@
             "optionId": "opt-a",
             "label": {
               "en": "Plain-language contract, clean pure function, fixture tests (typical, boundary, missing-key, invalid), actual test output, and small explainable diff",
-              "tr": "Açık sözleşme, saf fonksiyon, fixture testleri (tipik, sınır, eksik anahtar, geçersiz), gerçek test çıktısı ve açıklanabilir küçük diff",
-              "fa": "قرارداد روشن، تابع خالص، آزمون‌های عادی/مرزی/کلید ناموجود/نامعتبر، خروجی واقعی آزمون و تفاوت کوچک قابل توضیح"
+              "tr": "Açık ortak kural, saf fonksiyon, fixture testleri (tipik, sınır, eksik anahtar, geçersiz), gerçek test çıktısı ve açıklanabilir küçük diff",
+              "fa": "قانون مشترک روشن، تابع خالص، آزمون‌های عادی/مرزی/کلید ناموجود/نامعتبر، خروجی واقعی آزمون و تفاوت کوچک قابل توضیح"
             }
           },
           {
@@ -2777,8 +2777,8 @@
         "points": 3,
         "scenario": {
           "en": "Contract `checkAttendance(attended, totalSessions)`: `>= 80%` → `\"ELIGIBLE\"`, `>= 60%` → `\"WARNING\"`, `< 60%` → `\"INELIGIBLE\"`; `totalSessions <= 0` or `attended > totalSessions` → `INVALID_ATTENDANCE`.",
-          "tr": "Sözleşme `checkAttendance(attended, totalSessions)`: `>= %80` → `\"ELIGIBLE\"`, `>= %60` → `\"WARNING\"`, `< %60` → `\"INELIGIBLE\"`; `totalSessions <= 0` veya `attended > totalSessions` → `INVALID_ATTENDANCE`.",
-          "fa": "قرارداد `checkAttendance(attended, totalSessions)`: `>= 80%` ← `\"ELIGIBLE\"`، `>= 60%` ← `\"WARNING\"`، `< 60%` ← `\"INELIGIBLE\"`؛ و برای `totalSessions <= 0` یا `attended > totalSessions` ← `INVALID_ATTENDANCE`."
+          "tr": "Ortak kural `checkAttendance(attended, totalSessions)`: `>= %80` → `\"ELIGIBLE\"`, `>= %60` → `\"WARNING\"`, `< %60` → `\"INELIGIBLE\"`; `totalSessions <= 0` veya `attended > totalSessions` → `INVALID_ATTENDANCE`.",
+          "fa": "قانون مشترک `checkAttendance(attended, totalSessions)`: `>= 80%` ← `\"ELIGIBLE\"`، `>= 60%` ← `\"WARNING\"`، `< 60%` ← `\"INELIGIBLE\"`؛ و برای `totalSessions <= 0` یا `attended > totalSessions` ← `INVALID_ATTENDANCE`."
         },
         "prompt": {
           "en": "What are the exact outputs for `(3, 5)`, `(0, 0)`, and `(6, 5)`?",
@@ -2821,12 +2821,12 @@
         "points": 2,
         "scenario": {
           "en": "You are porting your finished JavaScript Attendance Eligibility Checker to Python.",
-          "tr": "Tamamlanmış JavaScript Devam Uygunluk Denetleyicini Python’a taşıyorsun.",
-          "fa": "بررسی‌کنندهٔ حضور جاوااسکریپت خود را به پایتون منتقل می‌کنی."
+          "tr": "Tamamlanmış JavaScript Devam Uygunluk Kontrol programıni Python’a taşıyorsun.",
+          "fa": "برنامهٔ بررسی حضور جاوااسکریپت خود را به پایتون منتقل می‌کنی."
         },
         "prompt": {
           "en": "Which porting sequence guarantees behavioral parity with zero silent contract drift?",
-          "tr": "Hangi taşıma sırası sessiz sözleşme kayması olmadan davranış eşitliğini garanti eder?",
+          "tr": "Hangi taşıma sırası sessiz ortak kural kayması olmadan davranış eşitliğini garanti eder?",
           "fa": "کدام ترتیب انتقال، همسانی رفتاری بدون هیچ ناهماهنگی پنهانی را تضمین می‌کند؟"
         },
         "options": [
@@ -2843,7 +2843,7 @@
             "label": {
               "en": "1. Rewrite rules from memory in Python → 2. Skip invalid-input tests → 3. Assume parity with JS",
               "tr": "1. Kuralları ezberden Python’a yaz → 2. Geçersiz girdi testlerini atla → 3. JS ile aynı varsay",
-              "fa": "۱. بازنویسی قواعد از حافظه ← ۲. حذف آزمون ورودی نامعتبر ← ۳. فرض برابری با جاوااسکریپت"
+              "fa": "۱. بازنویسی قوانین از حافظه ← ۲. حذف آزمون ورودی نامعتبر ← ۳. فرض برابری با جاوااسکریپت"
             }
           },
           {

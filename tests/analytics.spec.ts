@@ -239,6 +239,9 @@ test.describe('configured GA4 fixture', () => {
 
     await context.setOffline(true);
     await page.goto('tr/learn/first-decision/');
+    await page.locator('[data-trace-next]').click();
+    await page.locator('[data-wizard-next]').click();
+    await page.locator('[data-wizard-next]').click();
     await page.getByRole('checkbox').check();
     await context.setOffline(false);
     await expect(page.getByRole('checkbox')).toBeChecked();

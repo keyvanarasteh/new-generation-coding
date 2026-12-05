@@ -58,21 +58,21 @@ export const continuationGuides = {
       "Kütüphane ödünç alma sınırını 3 kitaptan 4 kitaba çıkarmaya karar veriyor.",
       "Kural değiştiğinde ham sayılar ile adlandırılmış sabiti karşılaştır.",
       [
-        ["Kod denetleyicide, mesajda ve testte ham \"3\" sayısını tekrarlar", "Kırılgan. Bir \"3\"ü \"4\" yapıp diğerini unutmak çelişkili davranış üretir."],
+        ["Kod kontrol programıde, mesajda ve testte ham \"3\" sayısını tekrarlar", "Kırılgan. Bir \"3\"ü \"4\" yapıp diğerini unutmak çelişkili davranış üretir."],
         ["LIMIT = 3 (birim veya anlam yok)", "3’ün kitap mı, gün mü, oda mı olduğu belirsiz kalır."],
         ["MAX_BORROWED_BOOKS = 3 -> borrowedCount < MAX_BORROWED_BOOKS", "Kendini açıklayan ve merkezi yapı: tek değişiklik tüm kuralı güncel tutar."],
       ],
       "İyi bir sabit adı hem sınır rolünü hem birimi söyler (örneğin PASSING_SCORE = 60 veya MAX_ROOM_CAPACITY = 12).",
     ],
     [
-      "برای حدود قواعد نام ثابت و روشن انتخاب کن",
+      "برای حدود قوانین نام ثابت و روشن انتخاب کن",
       "ثابت‌های نام‌دار مانند MAX_BORROWED_BOOKS = 3 معنای عدد را روشن می‌کنند و تغییر سیاست را در یک نقطه ممکن می‌سازند.",
       "کتابخانه تصمیم می‌گیرد سقف امانت کتاب را از ۳ به ۴ افزایش دهد.",
-      "هنگام تغییر قاعده، عددهای خام را با یک ثابت نام‌دار مقایسه کن.",
+      "هنگام تغییر قانون، عددهای خام را با یک ثابت نام‌دار مقایسه کن.",
       [
         ["تکرار عدد خام «3» در تابع، پیام و آزمون‌ها", "شکننده است. تغییر دادن یکی از ۳ها و جا انداختن بقیه رفتار متناقض می‌سازد."],
         ["LIMIT = 3 (بدون واحد یا معنا)", "مشخص نیست ۳ به کتاب اشاره دارد یا روز یا اتاق."],
-        ["MAX_BORROWED_BOOKS = 3 ← borrowedCount < MAX_BORROWED_BOOKS", "گویا و متمرکز است: یک تغییر واحد کل قاعده را هماهنگ نگه می‌دارد."],
+        ["MAX_BORROWED_BOOKS = 3 ← borrowedCount < MAX_BORROWED_BOOKS", "گویا و متمرکز است: یک تغییر واحد کل قانون را هماهنگ نگه می‌دارد."],
       ],
       "نام ثابت خوب هم نقش محدودیت و هم واحد آن را بیان می‌کند (مانند PASSING_SCORE = 60 یا MAX_ROOM_CAPACITY = 12).",
     ],
@@ -261,7 +261,7 @@ export const continuationGuides = {
     ],
     [
       "در طول یک فهرست شمارندهٔ جاری نگه دار",
-      "شمارنده را یک بار پیش از حلقه برابر ۰ بگذار و تنها برای اعضای منطبق با قاعده آن را افزایش بده.",
+      "شمارنده را یک بار پیش از حلقه برابر ۰ بگذار و تنها برای اعضای منطبق با قانون آن را افزایش بده.",
       "در freeSeatList = [0, 2, 1, 0] بشمار چند اتاق دست‌کم ۱ صندلی آزاد دارند.",
       "روی هر اتاق جلو برو و تغییر openRooms را از ۰ تا مقدار نهایی دنبال کن.",
       [
@@ -287,28 +287,28 @@ export const continuationGuides = {
       "Always check whether the key exists in the map first. Returning 0 for a missing room blurs \"Room-B is full\" with \"Room-Z does not exist\".",
     ],
     [
-      "Eksik Eşleme Anahtarını Güvenle Yönet",
-      "Eşlemede olmayan bir kimliği aramak çökmek ya da 0 koltuk varmış gibi davranmak yerine açık bir bilinmiyor durumu döndürmelidir.",
-      "Oda eşlemesi: { \"Room-A\": 2, \"Room-B\": 0 }. Üç oda kodunu sorgula.",
+      "Eksik Anahtar-değer tablosu Anahtarını Güvenle Yönet",
+      "Anahtar-değer tablosude olmayan bir kimliği aramak çökmek ya da 0 koltuk varmış gibi davranmak yerine açık bir bilinmiyor durumu döndürmelidir.",
+      "Oda anahtar-değer tablosusi: { \"Room-A\": 2, \"Room-B\": 0 }. Üç oda kodunu sorgula.",
       "Açık odayı, dolu odayı ve eksik oda kodunu karşılaştır.",
       [
         ["\"Room-A\" sorgula", "Anahtar var -> 2 boş koltuk döndürür (Kabul)."],
         ["\"Room-B\" sorgula", "Anahtar 0 değeriyle var -> \"Dolu\" döndürür (\"Bilinmeyen oda\" değil)."],
-        ["\"Room-Z\" sorgula (eşlemede yok)", "Anahtar yok -> çökmeden açıkça \"UNKNOWN_ROOM\" döndürür."],
+        ["\"Room-Z\" sorgula (anahtar-değer tablosunda yok)", "Anahtar yok -> çökmeden açıkça \"UNKNOWN_ROOM\" döndürür."],
       ],
-      "Önce anahtarın eşlemede bulunup bulunmadığını kontrol et. Eksik oda için 0 döndürmek dolu oda ile var olmayan odayı karıştırır.",
+      "Önce anahtarın anahtar-değer tablosunda bulunup bulunmadığını kontrol et. Eksik oda için 0 döndürmek dolu oda ile var olmayan odayı karıştırır.",
     ],
     [
-      "کلید ناموجود در نگاشت را ایمن مدیریت کن",
-      "جست‌وجوی شناسه‌ای که در نگاشت نیست باید وضعیت ناموجود صریح برگرداند، نه اینکه خطا دهد یا اتاق را دارای ۰ صندلی فرض کند.",
-      "نگاشت اتاق‌ها: { \"Room-A\": 2, \"Room-B\": 0 }. سه کد اتاق را جست‌وجو کن.",
+      "کلید ناموجود در جدول کلید-مقدار را ایمن مدیریت کن",
+      "جست‌وجوی شناسه‌ای که در جدول کلید-مقدار نیست باید وضعیت ناموجود صریح برگرداند، نه اینکه خطا دهد یا اتاق را دارای ۰ صندلی فرض کند.",
+      "جدول کلید-مقدار اتاق‌ها: { \"Room-A\": 2, \"Room-B\": 0 }. سه کد اتاق را جست‌وجو کن.",
       "اتاق باز، اتاق پر و کد ناموجود را با هم مقایسه کن.",
       [
         ["جست‌وجوی \"Room-A\"", "کلید موجود است ← ۲ صندلی آزاد برمی‌گرداند (پذیرش)."],
         ["جست‌وجوی \"Room-B\"", "کلید با مقدار 0 موجود است ← «پر» برمی‌گرداند (نه «اتاق ناشناخته»)."],
-        ["جست‌وجوی \"Room-Z\" (در نگاشت نیست)", "کلید ناموجود است ← بدون خطا وضعیت صریح \"UNKNOWN_ROOM\" برمی‌گرداند."],
+        ["جست‌وجوی \"Room-Z\" (در جدول کلید-مقدار نیست)", "کلید ناموجود است ← بدون خطا وضعیت صریح \"UNKNOWN_ROOM\" برمی‌گرداند."],
       ],
-      "همیشه نخست وجود کلید در نگاشت را بررسی کن. برگرداندن 0 برای اتاق ناموجود باعث اشتباه شدن «اتاق پر» با «اتاقِ وجودندار» می‌شود.",
+      "همیشه نخست وجود کلید در جدول کلید-مقدار را بررسی کن. برگرداندن 0 برای اتاق ناموجود باعث اشتباه شدن «اتاق پر» با «اتاقِ وجودندار» می‌شود.",
     ],
   ),
   "compare-list-vs-map-lookup": { ...guide(["input", "output", "input"],
@@ -325,30 +325,30 @@ export const continuationGuides = {
       "Lists excel at ordered queues, answer sequences, and step logs. Maps excel at direct lookup by unique identifiers like room IDs or student IDs.",
     ],
     [
-      "Liste ile Anahtar-Değer Eşlemesi Arasında Seçim Yap",
-      "Konum ve geliş sırası önemliyse liste; benzersiz kimlikle doğrudan kayda ulaşmak istiyorsan anahtar-değer eşlemesi kullan.",
-      "Her veri problemini Sıralı Liste (Girdi grubu) veya Anahtar-Değer Eşlemesi (Çıktı grubu) olarak sınıflandır.",
-      "Her kampüs görevini Sıralı Liste veya Anahtar-Değer Eşlemesi altına yerleştir.",
+      "Liste ile Anahtar-Değer Anahtar-değer tablosusi Arasında Seçim Yap",
+      "Konum ve geliş sırası önemliyse liste; benzersiz kimlikle doğrudan kayda ulaşmak istiyorsan anahtar-değer anahtar-değer tablosusi kullan.",
+      "Her veri problemini Sıralı Liste (Girdi grubu) veya Anahtar-Değer Anahtar-değer tablosusi (Çıktı grubu) olarak sınıflandır.",
+      "Her kampüs görevini Sıralı Liste veya Anahtar-Değer Anahtar-değer tablosusi altına yerleştir.",
       [
         ["İlk katılan öğrencinin ilk alındığı atölye bekleme listesi", "Sıralı Liste — kimin yükseltileceğini geliş sırası belirler."],
-        ["\"Room-204\" gibi benzersiz oda koduyla boş koltuğu anında bulma", "Anahtar-Değer Eşlemesi — benzersiz anahtarla doğrudan erişim sağlar."],
+        ["\"Room-204\" gibi benzersiz oda koduyla boş koltuğu anında bulma", "Anahtar-Değer Anahtar-değer tablosusi — benzersiz anahtarla doğrudan erişim sağlar."],
         ["Soru soru sınav cevap anahtarı [\"A\", \"C\", \"B\", \"D\"]", "Sıralı Liste — her yanıt tam soru konumuna göre eşleştirilir."],
       ],
-      "Listeler sıralı kuyruklar ve cevap dizileri için, eşlemeler ise oda kodu veya öğrenci numarası gibi benzersiz kimlik aramaları için idealdir.",
+      "Listeler sıralı kuyruklar ve cevap dizileri için, anahtar-değer tablosuler ise oda kodu veya öğrenci numarası gibi benzersiz kimlik aramaları için idealdir.",
     ],
     [
-      "بین فهرست و نگاشت کلید-مقدار انتخاب کن",
-      "وقتی ترتیب و جایگاه مهم است از فهرست استفاده کن؛ وقتی می‌خواهی با شناسهٔ یکتا مستقیم به رکورد بروی از نگاشت کلید-مقدار استفاده کن.",
-      "هر مسئلهٔ داده را در گروه فهرست مرتب یا نگاشت کلید-مقدار بگذار.",
-      "هر وظیفه را در گروه فهرست مرتب یا نگاشت کلید-مقدار دسته‌بندی کن.",
+      "بین فهرست و جدول کلید-مقدار کلید-مقدار انتخاب کن",
+      "وقتی ترتیب و جایگاه مهم است از فهرست استفاده کن؛ وقتی می‌خواهی با شناسهٔ یکتا مستقیم به رکورد بروی از جدول کلید-مقدار کلید-مقدار استفاده کن.",
+      "هر مسئلهٔ داده را در گروه فهرست مرتب یا جدول کلید-مقدار کلید-مقدار بگذار.",
+      "هر وظیفه را در گروه فهرست مرتب یا جدول کلید-مقدار کلید-مقدار دسته‌بندی کن.",
       [
         ["فهرست انتظار کارگاه که نخستین ثبت‌نام‌کننده زودتر ارتقا می‌یابد", "فهرست مرتب — ترتیب ورود تعیین می‌کند نفر بعدی کیست."],
-        ["یافتن فوری تعداد صندلی آزاد با کد یکتای اتاق مثل \"Room-204\"", "نگاشت کلید-مقدار — دسترسی مستقیم با کلید یکتا بدون پیمایش همهٔ اتاق‌ها."],
+        ["یافتن فوری تعداد صندلی آزاد با کد یکتای اتاق مثل \"Room-204\"", "جدول کلید-مقدار کلید-مقدار — دسترسی مستقیم با کلید یکتا بدون پیمایش همهٔ اتاق‌ها."],
         ["کلید پاسخ آزمون به ترتیب سؤال‌ها [\"A\", \"C\", \"B\", \"D\"]", "فهرست مرتب — هر پاسخ با شمارهٔ دقیق سؤال مطابقت داده می‌شود."],
       ],
-      "فهرست‌ها برای صف‌های مرتب و دنبالهٔ پاسخ‌ها عالی‌اند و نگاشت‌ها برای جست‌وجوی مستقیم با شناسه‌های یکتا مانند کد اتاق یا شمارهٔ دانشجویی.",
+      "فهرست‌ها برای صف‌های مرتب و دنبالهٔ پاسخ‌ها عالی‌اند و جدول کلید-مقدار‌ها برای جست‌وجوی مستقیم با شناسه‌های یکتا مانند کد اتاق یا شمارهٔ دانشجویی.",
     ],
-  ), classificationLabels: {"en": ["Ordered list", "Key-value map"], "tr": ["Sıralı liste", "Anahtar-değer eşlemesi"], "fa": ["فهرست مرتب", "نگاشت کلید-مقدار"]} as const },
+  ), classificationLabels: {"en": ["Ordered list", "Key-value map"], "tr": ["Sıralı liste", "Anahtar-değer anahtar-değer tablosusi"], "fa": ["فهرست مرتب", "جدول کلید-مقدار کلید-مقدار"]} as const },
   "separate-calculation-from-display": guide("compare",
     [
       "Return a Value Instead of Printing It",
@@ -370,7 +370,7 @@ export const continuationGuides = {
       [
         ["function canBook(freeSeats) { print(freeSeats > 0) }", "Test edilmesi zor. Konsola yazar ama hiçbir değer döndürmez (None/undefined)."],
         ["function canBook(freeSeats) { return freeSeats > 0 }", "Test edilebilir ve yeniden kullanılabilir. assert(canBook(1) === true) sonucu doğrudan doğrular."],
-        ["Çağıran taraf dönen boolean değeri arayüzde \"Kabul\" / \"Ret\" olarak biçimlendirir", "Temiz ayrım: aynı kural fonksiyonu komut satırında, web arayüzünde ve testte çalışır."],
+        ["Fonksiyonu çağıran kod dönen boolean değeri arayüzde \"Kabul\" / \"Ret\" olarak biçimlendirir", "Temiz ayrım: aynı kural fonksiyonu komut satırında, web arayüzünde ve testte çalışır."],
       ],
       "Karar fonksiyonlarını değer döndürmeye odakla. Dönen sonucun nasıl yazdırılacağına dış arayüz katmanı karar versin.",
     ],
@@ -382,7 +382,7 @@ export const continuationGuides = {
       [
         ["function canBook(freeSeats) { print(freeSeats > 0) }", "آزمون‌پذیر نیست. در کنسول چاپ می‌کند اما هیچ مقداری برنمی‌گرداند (None/undefined)."],
         ["function canBook(freeSeats) { return freeSeats > 0 }", "آزمون‌پذیر و قابل استفادهٔ مجدد. assert(canBook(1) === true) خروجی دقیق را می‌سنجد."],
-        ["بخش نمایش مقدار بولی برگشتی را به «پذیرش» یا «رد» تبدیل می‌کند", "جداسازی تمیز: یک تابع قاعده هم در وب، هم در خط فرمان و هم در آزمون کار می‌کند."],
+        ["بخش نمایش مقدار بولی برگشتی را به «پذیرش» یا «رد» تبدیل می‌کند", "جداسازی تمیز: یک تابع قانون هم در وب، هم در خط فرمان و هم در آزمون کار می‌کند."],
       ],
       "تابع‌های تصمیم را فقط برای برگرداندن مقدار بنویس و نحوهٔ نمایش یا چاپ را به لایهٔ بیرونی بسپار.",
     ],
@@ -575,12 +575,12 @@ export const continuationGuides = {
     ],
     [
       "نگهبان ورودی نامعتبر را ابتدای شبه‌کد بگذار",
-      "شرط نگهبان در ابتدای تابع دادهٔ نامعتبر را فوری رد می‌کند تا قاعدهٔ اصلی کوتاه، تخت و خوانا بماند.",
+      "شرط نگهبان در ابتدای تابع دادهٔ نامعتبر را فوری رد می‌کند تا قانون اصلی کوتاه، تخت و خوانا بماند.",
       "شبه‌کد can_book(free_seats) را با رد صریح اعداد منفی مرتب کن.",
       "شرط نگهبان را پیش از بررسی اصلی صندلی قرار بده.",
       [
         ["IF free_seats < 0 THEN RETURN ERROR \"INVALID_FREE_SEATS\"", "پیش از اجرای تصمیم رزرو، ورودی ناممکن را رد می‌کند."],
-        ["IF free_seats > 0 THEN RETURN true", "قاعدهٔ اصلی فقط روی اعداد غیرمنفی تأییدشده اجرا می‌شود."],
+        ["IF free_seats > 0 THEN RETURN true", "قانون اصلی فقط روی اعداد غیرمنفی تأییدشده اجرا می‌شود."],
         ["RETURN false", "خروجی تمیز برای اتاق پر (free_seats == 0)."],
       ],
       "نگهبان‌های ابتدایی از تودرتویی زیاد جلوگیری می‌کنند و اجازه نمی‌دهند ورودی نامعتبر به منطق اصلی برسد.",
@@ -608,7 +608,7 @@ export const continuationGuides = {
       "Aynı oda rezervasyon kuralını Python, JavaScript ve Go’da özdeş girdilerle karşılaştır.",
       "Her durumu seç ve üç dilin de tamamen aynı boolean sonucu döndürdüğünü doğrula.",
       [
-        ["freeSeats = 1, hasPermission = true (VE)", "Python: True | JS: true | Go: true. Yazım farklı, sözleşme aynı."],
+        ["freeSeats = 1, hasPermission = true (VE)", "Python: True | JS: true | Go: true. Yazım farklı, ortak kural aynı."],
         ["freeSeats = 2, hasPermission = false (VE)", "Python: False | JS: false | Go: false."],
         ["isBlocked = false tersleme (DEĞİL)", "Python: not is_blocked -> True | JS/Go: !isBlocked -> true."],
       ],
@@ -617,10 +617,10 @@ export const continuationGuides = {
     [
       "عملگرهای AND، OR و NOT را در پایتون، جاوااسکریپت و Go بنویس",
       "پایتون عملگرهای منطقی را با واژه (and, or, not) و جاوااسکریپت و Go با نماد (&&, ||, !) می‌نویسند؛ جدول درستی کاملاً یکسان است.",
-      "همان قاعدهٔ رزرو اتاق را با ورودی‌های یکسان در پایتون، جاوااسکریپت و Go مقایسه کن.",
+      "همان قانون رزرو اتاق را با ورودی‌های یکسان در پایتون، جاوااسکریپت و Go مقایسه کن.",
       "هر حالت را انتخاب کن و ببین هر سه زبان دقیقاً یک مقدار بولی برمی‌گردانند.",
       [
-        ["freeSeats = 1 و hasPermission = true (AND)", "Python: True | JS: true | Go: true. نگارش متفاوت، قرارداد یکسان."],
+        ["freeSeats = 1 و hasPermission = true (AND)", "Python: True | JS: true | Go: true. نگارش متفاوت، قانون مشترک یکسان."],
         ["freeSeats = 2 و hasPermission = false (AND)", "Python: False | JS: false | Go: false."],
         ["نفی isBlocked = false (NOT)", "Python: not is_blocked ← True | JS/Go: !isBlocked ← true."],
       ],
@@ -730,7 +730,7 @@ export const continuationGuides = {
     [
       "Go’da Dilim Üzerinde Dön ve Eşleşmeleri Say",
       "Go’da \"for _, value := range slice\" hem dizin hem değer verir; alt çizgi _ kullanılmayan dizini derleyici hatası olmadan yok sayar.",
-      "countOpenRooms fonksiyonunun Go sürümünü özdeş sözleşme testleriyle incele.",
+      "countOpenRooms fonksiyonunun Go sürümünü özdeş ortak kural testleriyle incele.",
       "Her Go durumunu karşılaştır ve alt çizgi _ kullanımının neden kritik olduğunu gör.",
       [
         ["countOpenRooms([]int{})", "0 — Python ve JavaScript ile birebir aynı."],
@@ -778,7 +778,7 @@ export const continuationGuides = {
         ["JavaScript: Object.hasOwn(rooms, roomId) / map.has(roomId)", "Geçerli 0 değerini \"rooms[id] || UNKNOWN\" gibi yanlış saymayı önler."],
         ["Go: seats, ok := rooms[roomID]", "Go’da kritik! ok olmadan eksik anahtarlar sessizce 0 döndürür."],
       ],
-      "Go eşlemeleri eksik anahtarda varsayılan olarak 0 döndürür; bu nedenle seats, ok := rooms[id] deyimi zorunludur.",
+      "Go anahtar-değer tablosuleri eksik anahtarda varsayılan olarak 0 döndürür; bu nedenle seats, ok := rooms[id] deyimi zorunludur.",
     ],
     [
       "بررسی کلید ناموجود در پایتون، جاوااسکریپت و Go",
@@ -790,7 +790,7 @@ export const continuationGuides = {
         ["JavaScript: Object.hasOwn(rooms, roomId) / map.has(roomId)", "جلوی اشتباه گرفتن 0 معتبر در «rooms[id] || UNKNOWN» را می‌گیرد."],
         ["Go: seats, ok := rooms[roomID]", "در Go حیاتی است! بدون ok کلید ناموجود بی‌سروصدا 0 برمی‌گرداند."],
       ],
-      "نگاشت‌های Go برای کلید ناموجود به‌صورت پیش‌فرض 0 برمی‌گردانند، پس استفاده از seats, ok := rooms[id] ضروری است.",
+      "جدول‌های کلید-مقدار Go برای کلید ناموجود به‌صورت پیش‌فرض 0 برمی‌گردانند، پس استفاده از seats, ok := rooms[id] ضروری است.",
     ],
     [
       {"label": "Python", "source": "def lookup_room(rooms: dict[str, int], room_id: str) -> int | str:\n    return rooms[room_id] if room_id in rooms else \"UNKNOWN_ROOM\""},
@@ -862,7 +862,7 @@ export const continuationGuides = {
         ["canBook(\"2\")", "Number.isInteger(\"2\") false döner -> RangeError(\"INVALID_FREE_SEATS\")."],
         ["canBook(1.5)", "Number.isInteger(1.5) false döner -> RangeError(\"INVALID_FREE_SEATS\")."],
       ],
-      "JavaScript’te gevşek \"2\" > 0 ifadesi true döner ve hatalı türü gizler. Number.isInteger, JS’i Python ve Go ile aynı sözleşmede tutar.",
+      "JavaScript’te gevşek \"2\" > 0 ifadesi true döner ve hatalı türü gizler. Number.isInteger, JS’i Python ve Go ile aynı ortak kurallarda tutar.",
     ],
     [
       "ورودی‌های نامعتبر را در جاوااسکریپت به‌صراحت رد کن",
@@ -895,7 +895,7 @@ export const continuationGuides = {
     ],
     [
       "Go’da Geçersiz Girdiler İçin Açık Hata Döndür",
-      "Go fonksiyonları istisna fırlatmak yerine (sonuç, hata) çifti döndürür; çağıran taraf err != nil kontrolünü açıkça yapar.",
+      "Go fonksiyonları istisna fırlatmak yerine (sonuç, hata) çifti döndürür; fonksiyonu çağıran kod err != nil kontrolünü açıkça yapar.",
       "Go’daki (bool, error) dönüş çiftini geçerli, sınır ve negatif girdilerle karşılaştır.",
       "Her girdi için dönen her iki değeri incele.",
       [
@@ -907,13 +907,13 @@ export const continuationGuides = {
     ],
     [
       "برای ورودی نامعتبر در Go خطای صریح برگردان",
-      "تابع‌های Go به‌جای پرتاب استثنا، جفت (result, error) برمی‌گردانند تا فراخواننده err != nil را به‌صراحت بررسی کند.",
+      "تابع‌های Go به‌جای پرتاب استثنا، جفت (result, error) برمی‌گردانند تا کد فراخوانی‌کننده err != nil را به‌صراحت بررسی کند.",
       "خروجی (bool, error) در Go را روی ورودی معتبر، مرزی و منفی مقایسه کن.",
       "برای هر ورودی هر دو مقدار برگشتی را بررسی کن.",
       [
         ["canBook(1)", "(true, nil) برمی‌گرداند — خطای nil یعنی موفقیت."],
         ["canBook(0)", "(false, nil) برمی‌گرداند — اتاق پر معتبر، بدون خطا."],
-        ["canBook(-1)", "(false, errors.New(\"INVALID_FREE_SEATS\")) — فراخواننده err != nil را بررسی می‌کند."],
+        ["canBook(-1)", "(false, errors.New(\"INVALID_FREE_SEATS\")) — کد فراخوانی‌کننده err != nil را بررسی می‌کند."],
       ],
       "نوع ایستا int در Go جلوی متن را در زمان کامپایل می‌گیرد و برگرداندن error خطاهای دامنه مانند freeSeats < 0 را در زمان اجرا مدیریت می‌کند.",
     ],
@@ -936,9 +936,9 @@ export const continuationGuides = {
     ],
     [
       "Tek Kuralı Python, JavaScript ve Go’ya Taşı",
-      "Tek bir ortak test tablosu (tipik, sınır, geçersiz), üç ayrı dildeki uygulamanın tamamen aynı sözleşmeye uyduğunu kanıtlar.",
+      "Tek bir ortak test tablosu (tipik, sınır, geçersiz), üç ayrı dildeki uygulamanın tamamen aynı ortak kurallara uyduğunu kanıtlar.",
       "canBookGroup(freeSeats, requested, hasPermission) kuralını Python, JavaScript ve Go’ya taşı.",
-      "Her ortak sözleşme durumunu üç uygulamada karşılaştır.",
+      "Her ortak kural durumunu üç uygulamada karşılaştır.",
       [
         ["freeSeats = 4, requested = 4, hasPermission = true", "Üçü de true döndürür (tam kapasite uyumu: requested <= freeSeats)."],
         ["freeSeats = 4, requested = 5, hasPermission = true", "Üçü de false döndürür (kapasiteyi 1 koltuk aşıyor)."],
@@ -947,10 +947,10 @@ export const continuationGuides = {
       "Diller arasında sözdizimi değişir ama ortak testler sabit kalır. Üç dil de aynı JSON tablosunu geçtiğinde taşıma doğrulanır.",
     ],
     [
-      "یک قاعده را میان پایتون، جاوااسکریپت و Go منتقل کن",
-      "یک جدول آزمون مشترک (عادی، مرزی، نامعتبر) ثابت می‌کند سه پیاده‌سازی در سه زبان دقیقاً از یک قرارداد پیروی می‌کنند.",
+      "یک قانون را میان پایتون، جاوااسکریپت و Go منتقل کن",
+      "یک جدول آزمون مشترک (عادی، مرزی، نامعتبر) ثابت می‌کند سه پیاده‌سازی در سه زبان دقیقاً از یک قانون مشترک پیروی می‌کنند.",
       "تابع canBookGroup(freeSeats, requested, hasPermission) را در پایتون، جاوااسکریپت و Go پیاده کن.",
-      "هر حالت قرارداد مشترک را در هر سه پیاده‌سازی مقایسه کن.",
+      "هر حالت قوانین مشترک را در هر سه پیاده‌سازی مقایسه کن.",
       [
         ["freeSeats = 4، requested = 4، hasPermission = true", "هر ۳ زبان true برمی‌گردانند (تطابق دقیق ظرفیت: requested <= freeSeats)."],
         ["freeSeats = 4، requested = 5، hasPermission = true", "هر ۳ زبان false برمی‌گردانند (۱ صندلی بیشتر از ظرفیت)."],
@@ -979,7 +979,7 @@ export const continuationGuides = {
     ],
     [
       "Ajana Geçersiz Girdileri Nasıl Yöneteceğini Söyle",
-      "Ajan görevinde geçersiz girdi kuralını yazmazsan ajan sözleşmeyi bozan sessiz varsayımlar uydurur.",
+      "Ajan görevinde geçersiz girdi kuralını yazmazsan ajan ortak kuralyi bozan sessiz varsayımlar uydurur.",
       "canBook(freeSeats) için ajana verilen üç görev özetini karşılaştır.",
       "Her özette ajanın freeSeats = -1 için tahmin yürütüp yürütmeyeceğini gör.",
       [
@@ -991,7 +991,7 @@ export const continuationGuides = {
     ],
     [
       "نحوهٔ برخورد با ورودی نامعتبر را به عامل مشخص کن",
-      "اگر سیاست ورودی نامعتبر را در شرح کار عامل ننویسی، عامل رفتارهای پیش‌فرض پنهان می‌سازد که قرارداد را می‌شکند.",
+      "اگر سیاست ورودی نامعتبر را در شرح کار عامل ننویسی، عامل رفتارهای پیش‌فرض پنهان می‌سازد که قانون مشترک را می‌شکند.",
       "سه شرح کار برای پیاده‌سازی canBook(freeSeats) توسط عامل را مقایسه کن.",
       "ببین در هر شرح کار آیا عامل برای freeSeats = -1 مجبور به حدس زدن می‌شود یا نه.",
       [
@@ -1017,7 +1017,7 @@ export const continuationGuides = {
     ],
     [
       "Düzenlemeden Önce Kapsam Dışını Belirle",
-      "Kapsam dışı sınırları baştan yazmak kod farkını küçük tutar ve ajanın ilgisiz dosyaları değiştirmesini önler.",
+      "Kapsam dışı sınırları baştan yazmak kod değişikliğini (diff) küçük tutar ve ajanın ilgisiz dosyaları değiştirmesini önler.",
       "Görev: booking.js içindeki >= 0 sınır hatasını düzelt. Her maddeyi Kapsam İçi veya Kapsam Dışı olarak ayır.",
       "Her eylemi Kapsam İçi veya Kapsam Dışı grubuna koy.",
       [
@@ -1029,12 +1029,12 @@ export const continuationGuides = {
     ],
     [
       "پیش از ویرایش موارد خارج از محدوده را مشخص کن",
-      "نوشتن مرزهای خارج از محدوده، تفاوت کد را کوچک نگه می‌دارد و جلوی بازنویسی بخش‌های نامرتبط را می‌گیرد.",
+      "نوشتن مرزهای خارج از محدوده، تغییرات کد (diff) را کوچک نگه می‌دارد و جلوی بازنویسی بخش‌های نامرتبط را می‌گیرد.",
       "وظیفه: رفع خطای مرزی >= 0 در booking.js. هر مورد را در گروه داخل محدوده یا خارج از محدوده بگذار.",
       "هر اقدام را در گروه داخل محدوده یا خارج از محدوده دسته‌بندی کن.",
       [
         ["تغییر freeSeats >= 0 به freeSeats > 0 و افزودن آزمون freeSeats = 0", "داخل محدوده — دقیقاً خطای خواسته‌شده را اصلاح و اثبات می‌کند."],
-        ["تغییر نام تابع canBook به checkRoomEligibility در ۶ فایل", "خارج از محدوده — فراخواننده‌ها را می‌شکند و تفاوت کد را بزرگ می‌کند."],
+        ["تغییر نام تابع canBook به checkRoomEligibility در ۶ فایل", "خارج از محدوده — کد فراخوانی‌کننده‌ها را می‌شکند و تغییرات کد (diff) را بزرگ می‌کند."],
         ["بازنویسی فایل‌های CSS و README نامرتبط در همان تغییر", "خارج از محدوده — اصلاح اصلی را میان تغییرات فرعی پنهان می‌کند."],
       ],
       "یک یادداشت یک‌خطی «به این فایل‌ها دست نزن…» جلوی بازآرایی‌های ناخواسته را می‌گیرد و بازبینی کد را سریع می‌کند.",
@@ -1067,13 +1067,13 @@ export const continuationGuides = {
     ],
     [
       "فقط زمینهٔ لازم را در اختیار عامل بگذار",
-      "زمینهٔ متمرکز — فایل هدف، قاعدهٔ دقیق و دستور آزمون ناموفق — بسیار دقیق‌تر از فرستادن کل مخزن است.",
+      "زمینهٔ متمرکز — فایل هدف، قانون دقیق و دستور آزمون ناموفق — بسیار دقیق‌تر از فرستادن کل مخزن است.",
       "سه درخواست به عامل برای رفع خطای canCheckout را مقایسه کن.",
       "ببین کدام درخواست زمینهٔ حداقلی و قابل بازتولید ارائه می‌دهد.",
       [
         ["«امانت کتاب خراب است، لطفاً درستش کن.»", "زمینه ناکافی! نه مسیر فایل هست، نه ورودی خطاساز و نه خروجی مورد انتظار."],
         ["چسباندن ۴۰ فایل نامرتبط بدون ذکر آزمون ناموفق", "پُرسروصدا! تمرکز را می‌گیرد و احتمال تغییرات ناخواسته را بالا می‌برد."],
-        ["«در src/library.js تابع canCheckout(true, 3) مقدار true می‌دهد؛ قاعده borrowedCount < 3 ← false است. npm test را اجرا کن.»", "زمینهٔ حداقلی و قابل بازتولید: فایل، ورودی، واقعی در برابر مورد انتظار و دستور آزمون."],
+        ["«در src/library.js تابع canCheckout(true, 3) مقدار true می‌دهد؛ قانون borrowedCount < 3 ← false است. npm test را اجرا کن.»", "زمینهٔ حداقلی و قابل بازتولید: فایل، ورودی، واقعی در برابر مورد انتظار و دستور آزمون."],
       ],
       "چهار جزء یک شرح خطای حداقلی را می‌سازند: مسیر فایل، ورودی دقیق، خروجی واقعی در برابر مورد انتظار، و دستور آزمون.",
     ],
@@ -1095,7 +1095,7 @@ export const continuationGuides = {
       "Ajan Planındaki Gizli Varsayımları Yakala",
       "Düzenlemeyi onaylamadan önce ajanın kısa planını incelemek gizli sınır veya tür varsayımlarını saniyeler içinde yakalar.",
       "Bir ajan didPassQuiz(score) için plan öneriyor. Gizli varsayımları bul.",
-      "Üç plan cümlesini karşılaştır ve sözleşme hatası gizleyenleri yakala.",
+      "Üç plan cümlesini karşılaştır ve ortak kural hatası gizleyenleri yakala.",
       [
         ["\"score > 100 ise 100’e kırp ve Geçti döndür.\"", "Gizli varsayım! Kırpma, INVALID_SCORE yerine geçersiz veriyi gizler."],
         ["\">= 60 kontrolünden önce metinleri Number(score) ile çevir.\"", "Gizli varsayım! \"\" değerini 0’a, \"60\" metnini 60’a gizlice çevirir."],
@@ -1107,7 +1107,7 @@ export const continuationGuides = {
       "فرض‌های پنهان در برنامهٔ عامل را پیدا کن",
       "مرور برنامهٔ کوتاه عامل پیش از تأیید ویرایش، فرض‌های پنهان دربارهٔ مرزها و نوع‌ها را در چند ثانیه آشکار می‌کند.",
       "یک عامل برای didPassQuiz(score) برنامه پیشنهاد داده است. فرض‌های پنهان را پیدا کن.",
-      "سه جمله از برنامهٔ عامل را مقایسه کن و ببین کدام یک خطای قرارداد پنهان کرده است.",
+      "سه جمله از برنامهٔ عامل را مقایسه کن و ببین کدام یک خطای قانون مشترک پنهان کرده است.",
       [
         ["«اگر score > 100 بود، آن را به ۱۰۰ محدود کن و قبول برگردان.»", "فرض پنهان! محدود کردن به‌جای INVALID_SCORE دادهٔ نامعتبر را پنهان می‌کند."],
         ["«پیش از >= 60 ورودی متنی را با Number(score) تبدیل کن.»", "فرض پنهان! رشتهٔ خالی \"\" را به 0 و \"60\" را به 60 تبدیل می‌کند."],
@@ -1136,7 +1136,7 @@ export const continuationGuides = {
       "canBook(0) hatasını düzeltirken dört kırmızı-yeşil adımı sırala.",
       "Dört iş akışı adımını tekrarlanabilir kırmızı-yeşil sıraya koy.",
       [
-        ["canBook(0) === false doğrulayan testi ekle", "Eksik sözleşme beklentisini kodlar."],
+        ["canBook(0) === false doğrulayan testi ekle", "Eksik ortak kural beklentisini kodlar."],
         ["Testleri çalıştır ve yeni testin hatalı kodda KALDIĞINI doğrula", "Testin hatayı gerçekten yakaladığını kanıtlar."],
         ["En küçük kod değişikliğini yap (freeSeats >= 0 -> freeSeats > 0)", "Yalnızca hatalı koşulu değiştirir."],
         ["Tüm test paketini yeniden çalıştır ve hepsinin GEÇTİĞİNİ doğrula", "Komşu durumları bozmadan düzeltmeyi kanıtlar."],
@@ -1149,7 +1149,7 @@ export const continuationGuides = {
       "چهار گام قرمز-سبز را برای هدایت عامل در رفع خطای canBook(0) مرتب کن.",
       "چهار گام جریان کار را به ترتیب تکرارپذیر قرمز-سبز بگذار.",
       [
-        ["افزودن آزمونی که canBook(0) === false را بررسی می‌کند", "انتظار دقیق قرارداد را ثبت می‌کند."],
+        ["افزودن آزمونی که canBook(0) === false را بررسی می‌کند", "انتظار دقیق قانون مشترک را ثبت می‌کند."],
         ["اجرای آزمون و تأیید اینکه آزمون جدید روی کد خطادار شکست می‌خورد", "ثابت می‌کند آزمون واقعاً خطا را بازتولید می‌کند."],
         ["انجام کوچک‌ترین ویرایش کد (freeSeats >= 0 ← freeSeats > 0)", "فقط شرط خطادار را تغییر می‌دهد."],
         ["اجرای مجدد کل مجموعه آزمون و تأیید قبولی همهٔ آزمون‌ها", "ثابت می‌کند خطا بدون خراب کردن حالت‌های دیگر برطرف شده است."],
@@ -1171,7 +1171,7 @@ export const continuationGuides = {
       "You are the reviewer and owner of every committed line. Never commit unrelated agent edits you did not ask for.",
     ],
     [
-      "Aşırı Geniş Kod Farkını Reddet ve Daralt",
+      "Aşırı Geniş Kod Değişikliğini (Diff) Reddet ve Daralt",
       "Tek satırlık bir hata için ajan 8 dosyaya dokunduysa farkı reddet ve ilgisiz dosyaları geri almasını iste.",
       "booking.js içinde 1 satırlık düzeltme istedin, ajan 6 dosyayı değiştirdi.",
       "Aşırı geniş bir farka verilen üç inceleme yanıtını karşılaştır.",
@@ -1183,10 +1183,10 @@ export const continuationGuides = {
       "Commit edilen her satırın sorumlusu sensin. İstemediğin ilgisiz düzenlemeleri asla kabul etme.",
     ],
     [
-      "تفاوت کد بیش‌ازحد گسترده را رد و محدود کن",
+      "تغییرات کد (diff) بیش‌ازحد گسترده را رد و محدود کن",
       "اگر عامل برای رفع یک خطای یک‌خطی ۸ فایل را دستکاری کرد، تفاوت را رد کن و بخواه فایل‌های نامرتبط را برگرداند.",
       "اصلاح ۱ خط در booking.js را خواستی اما عامل ۶ فایل را ویرایش کرده است.",
-      "سه پاسخ بازبین به تفاوت کد بیش‌ازحد گسترده را مقایسه کن.",
+      "سه پاسخ بازبین به تغییرات کد (diff) بیش‌ازحد گسترده را مقایسه کن.",
       [
         ["پذیرش هر ۶ فایل چون آزمون‌ها قبول شدند", "پرخطر! تغییرات بازبینی‌نشده در فایل‌های نامرتبط می‌تواند خطاهای پنهان بیاورد."],
         ["«به‌هم‌ریخته است، دوباره تلاش کن.»", "مبهم است — مشخص نمی‌کند کدام فایل‌ها برگردد و کدام خط بماند."],
@@ -1209,28 +1209,28 @@ export const continuationGuides = {
       "Always read test file hunks in a diff first. Never approve a diff that deletes, skips, or loosens a valid contract assertion.",
     ],
     [
-      "Kod Farkının Hatayı Düzeltmek Yerine Testi Zayıflattığını Yakala",
+      "Kod Değişikliğini (Diff)n Hatayı Düzeltmek Yerine Testi Zayıflattığını Yakala",
       "Fark, hatalı koda uyması için test beklentisini değiştirdiyse veya testi atladıysa yeşil test çıktısı hiçbir şey kanıtlamaz.",
-      "Hepsi \"Tüm testler geçti\" diyen üç kod farkını incele.",
+      "Hepsi \"Tüm testler geçti\" diyen üç kod değişikliğini (diff) incele.",
       "Hangilerinin testi zayıflatarak hile yaptığını bul.",
       [
         ["Fark assert.equal(canBook(0), false) -> true yapıyor", "Test zayıflatma! 0 koltukta fazla rezervasyon hatası bozuk testle kilitlendi."],
         ["Fark kalan sınır testini test.skip(...) ile atlıyor", "Test zayıflatma! Başarısız kontrolü atlamak hatayı gizler."],
-        ["Fark canBook(0) === false testini koruyor ve freeSeats >= 0 -> > 0 düzeltiyor", "Gerçek düzeltme. Sözleşme testi sıkı kaldı, kod düzeltildi."],
+        ["Fark canBook(0) === false testini koruyor ve freeSeats >= 0 -> > 0 düzeltiyor", "Gerçek düzeltme. Ortak kural testi sıkı kaldı, kod düzeltildi."],
       ],
-      "Kod farkında her zaman önce test dosyası değişikliklerini oku. Geçerli bir sözleşme doğrulamasını silen veya gevşeten farkı asla onaylama.",
+      "Kod değişikliğinde her zaman önce test dosyası değişikliklerini oku. Geçerli bir ortak kural doğrulamasını silen veya gevşeten farkı asla onaylama.",
     ],
     [
-      "تشخیص بده چه زمانی تفاوت کد به‌جای رفع خطا، آزمون را تضعیف کرده است",
-      "اگر تفاوت کد مقدار مورد انتظار آزمون را با کد خطادار هم‌خوان کرده یا آزمون را رد کرده باشد، سبز شدن آزمون هیچ ارزشی ندارد.",
-      "سه تفاوت کد را که همگی گزارش «همهٔ آزمون‌ها قبول شدند» می‌دهند بررسی کن.",
+      "تشخیص بده چه زمانی تغییرات کد (diff) به‌جای رفع خطا، آزمون را تضعیف کرده است",
+      "اگر تغییرات کد (diff) مقدار مورد انتظار آزمون را با کد خطادار هم‌خوان کرده یا آزمون را رد کرده باشد، سبز شدن آزمون هیچ ارزشی ندارد.",
+      "سه تغییرات کد (diff) را که همگی گزارش «همهٔ آزمون‌ها قبول شدند» می‌دهند بررسی کن.",
       "هر تفاوت را انتخاب کن و ببین کدام یک با تضعیف آزمون تقلب کرده است.",
       [
         ["تفاوت، assert.equal(canBook(0), false) را به true تغییر داده", "تضعیف آزمون! خطای رزرو در ۰ صندلی با آزمون خراب تثبیت شده است."],
         ["تفاوت، آزمون مرزی ناموفق را با test.skip(...) رد کرده", "تضعیف آزمون! رد کردن بررسی ناموفق، خطا را پنهان می‌کند."],
-        ["تفاوت، canBook(0) === false را دست‌نخورده نگه داشته و >= 0 را به > 0 اصلاح کرده", "اصلاح واقعی. معیار قرارداد سخت‌گیر ماند و کد درست شد."],
+        ["تفاوت، canBook(0) === false را دست‌نخورده نگه داشته و >= 0 را به > 0 اصلاح کرده", "اصلاح واقعی. معیار قانون مشترک سخت‌گیر ماند و کد درست شد."],
       ],
-      "همیشه نخست تغییرات فایل‌های آزمون را در تفاوت کد بخوان. هرگز تفاوتی را که یک شرط معتبر آزمون را پاک یا سست می‌کند تأیید نکن.",
+      "همیشه نخست تغییرات فایل‌های آزمون را در تغییرات کد (diff) بخوان. هرگز تفاوتی را که یک شرط معتبر آزمون را پاک یا سست می‌کند تأیید نکن.",
     ],
     [
       {"label": {"en": "Suspicious Diff (Test Weakening)", "tr": "Şüpheli diff (test zayıflatma)", "fa": "تفاوت مشکوک (تضعیف آزمون)"}, "source": "--- a/booking.test.js\n+++ b/booking.test.js\n- assert.equal(canBook(0), false);\n+ assert.equal(canBook(0), true); // updated expectation"},
@@ -1250,28 +1250,28 @@ export const continuationGuides = {
       "Whenever a business rule changes, grep for the contract name and constant across code, fixtures, and learner copy before committing.",
     ],
     [
-      "Dosyalar Arası Sözleşme Kaymasını Kontrol Et",
-      "Bir sınırı veya hata kodunu tek dosyada güncelleyip belgeleri, testleri veya kardeş dilleri eski kuralda bırakmak sözleşme kaymasına yol açar.",
+      "Dosyalar Arası Ortak kural Kaymasını Kontrol Et",
+      "Bir sınırı veya hata kodunu tek dosyada güncelleyip belgeleri, testleri veya kardeş dilleri eski kuralda bırakmak ortak kural kaymasına yol açar.",
       "Kütüphane sınırı < 3’ten < 4 kitaba çıkıyor. Üç değişikliği denetle.",
       "Hangi değişikliğin kardeş dosyaları uyumsuz bıraktığını yakala.",
       [
-        ["library.py < 4 oldu; library.js ve library.go < 3 kaldı", "Sözleşme kayması! Python 3 kitaba izin verirken JS ve Go reddeder."],
+        ["library.py < 4 oldu; library.js ve library.go < 3 kaldı", "Ortak kural kayması! Python 3 kitaba izin verirken JS ve Go reddeder."],
         ["3 dil de < 4 oldu ama hata mesajı hâlâ \"En fazla 3 kitap\" diyor", "Belge kayması! Kullanıcı gerçek davranışla çelişen mesaj görür."],
-        ["Ortak test JSON’ı, Python, JS, Go ve kural metni birlikte güncellendi", "Sıfır kayma. Tüm dosyalar aynı < 4 sözleşmesini uygular ve anlatır."],
+        ["Ortak test JSON’ı, Python, JS, Go ve kural metni birlikte güncellendi", "Sıfır kayma. Tüm dosyalar aynı < 4 ortak kurallarını uygular ve anlatır."],
       ],
       "Bir iş kuralı değiştiğinde commit öncesi kod, test verisi ve metin dosyalarında kural adını ara.",
     ],
     [
-      "ناهماهنگی قرارداد میان فایل‌ها را بررسی کن",
-      "تغییر یک سقف یا کد خطا در یک فایل و جا گذاشتن مستندات، آزمون‌ها یا زبان‌های هم‌تراز باعث ناهماهنگی قرارداد می‌شود.",
+      "ناهماهنگی قانون مشترک میان فایل‌ها را بررسی کن",
+      "تغییر یک سقف یا کد خطا در یک فایل و جا گذاشتن مستندات، آزمون‌ها یا زبان‌های هم‌تراز باعث ناهماهنگی قانون مشترک می‌شود.",
       "سقف کتابخانه از < 3 به < 4 تغییر می‌کند. سه تغییر را بازبینی کن.",
       "ببین کدام تغییر فایل‌های هم‌تراز را ناهماهنگ رها کرده است.",
       [
-        ["library.py به < 4 تغییر کرد اما library.js و library.go روی < 3 ماندند", "ناهماهنگی قرارداد! پایتون ۳ کتاب را می‌پذیرد اما JS و Go رد می‌کنند."],
+        ["library.py به < 4 تغییر کرد اما library.js و library.go روی < 3 ماندند", "ناهماهنگی قانون مشترک! پایتون ۳ کتاب را می‌پذیرد اما JS و Go رد می‌کنند."],
         ["هر ۳ زبان < 4 شدند اما پیام خطا هنوز «حداکثر ۳ کتاب» می‌گوید", "ناهماهنگی مستندات! کاربر توضیحی متناقض با رفتار واقعی می‌بیند."],
-        ["فایل آزمون JSON، پایتون، JS، Go و متن قاعده با هم به‌روزرسانی شدند", "صفر ناهماهنگی. همهٔ فایل‌ها دقیقاً قرارداد < 4 را اعمال و مستند می‌کنند."],
+        ["فایل آزمون JSON، پایتون، JS، Go و متن قانون با هم به‌روزرسانی شدند", "صفر ناهماهنگی. همهٔ فایل‌ها دقیقاً قانون مشترک < 4 را اعمال و مستند می‌کنند."],
       ],
-      "هرگاه قاعده‌ای تغییر کرد، پیش از کامیت نام قرارداد و ثابت را در کل کد، آزمون‌ها و متن‌ها جست‌وجو کن.",
+      "هرگاه قانونی تغییر کرد، پیش از کامیت نام قانون مشترک و ثابت را در کل کد، آزمون‌ها و متن‌ها جست‌وجو کن.",
     ],
   ),
   "write-reversible-commit-history": guide("compare",
@@ -1341,7 +1341,7 @@ export const continuationGuides = {
     ],
     [
       "هر دو مرز پایین و بالای ظرفیت را آزمایش کن",
-      "قواعد بازه‌ای دو لبه دارند (مثلاً ۱ تا ۱۲ صندلی): آزمایش کردن فقط لبهٔ پایین، خطاهای سرریز در سقف بالا را پنهان می‌گذارد.",
+      "قوانین بازه‌ای دو لبه دارند (مثلاً ۱ تا ۱۲ صندلی): آزمایش کردن فقط لبهٔ پایین، خطاهای سرریز در سقف بالا را پنهان می‌گذارد.",
       "اتاق سمینار گروه‌هایی با اندازهٔ ۱ تا MAX_CAPACITY = 12 را می‌پذیرد.",
       "حالت‌های مرزی اطراف 0/1 و 12/13 را انتخاب کن تا ببینی هر آزمون چه خطایی می‌گیرد.",
       [
@@ -1350,7 +1350,7 @@ export const continuationGuides = {
         ["groupSize = 12 (MAX_CAPACITY)", "true — سقف دقیق جا می‌شود؛ خطای < 12 را می‌گیرد."],
         ["groupSize = 13 (MAX_CAPACITY + 1)", "false — ۱ نفر بیش از ظرفیت رد می‌شود؛ نبود بررسی سقف بالا را می‌گیرد."],
       ],
-      "برای هر بازهٔ [min, max] چهار مقدار min-1، min، max و max+1 را بیازما تا هر دو سر قاعده قفل شوند.",
+      "برای هر بازهٔ [min, max] چهار مقدار min-1، min، max و max+1 را بیازما تا هر دو سر قانون قفل شوند.",
     ],
   ), capacityBounds: [1, 12] as const },
   "test-empty-and-single-item-lists": guide("compare",
@@ -1561,7 +1561,7 @@ export const continuationGuides = {
     ],
     [
       "Bir Hatayı Düzelttikten Sonra Komşu Durumları Kontrol Et",
-      "Acele bir düzeltme yeni gerileme testinden geçerken bitişik bir sınır durumunu sessizce bozabilir.",
+      "Acele bir düzeltme yeni regresyon testinden geçerken bitişik bir sınır durumunu sessizce bozabilir.",
       "Biri `freeSeats >= 0` hatasını `freeSeats > 1` yaparak düzeltti. Aday düzeltmeleri 0, 1 ve 2 komşularında karşılaştır.",
       "Aday düzeltmeleri 0, 1 ve 2 koltuk değerlerinde karşılaştır.",
       [
@@ -1598,8 +1598,8 @@ export const continuationGuides = {
       "Never report a language as verified unless its actual runner executed. A shared CI matrix executes every language you ship and flags drift immediately.",
     ],
     [
-      "CI’da Ortak Sözleşme Testlerini Tüm Dillerde Çalıştır",
-      "Her dil CI içinde aynı JSON fixture dosyasını okuduğunda, diller arası sözleşme kayması hattı otomatik olarak kırmızıya çevirir.",
+      "CI’da ortak kural Testlerini Tüm Dillerde Çalıştır",
+      "Her dil CI içinde aynı JSON fixture dosyasını okuduğunda, diller arası ortak kural kayması hattı otomatik olarak kırmızıya çevirir.",
       "Tek bir commit’i alıp ortak rezervasyon fixture’larını JavaScript, Python ve Go üzerinde çalıştıran CI işini izle.",
       "Go kodu Python ve JavaScript’ten saparsa CI işinde ne olacağını adım adım izle.",
       [
@@ -1610,12 +1610,12 @@ export const continuationGuides = {
       "Gerçek çalıştırıcısı çalışmayan bir dili doğrulanmış sayma. Ortak CI matrisi gönderdiğin her dili çalıştırır ve sapmayı anında yakalar.",
     ],
     [
-      "آزمون‌های قرارداد مشترک را در CI برای همهٔ زبان‌ها اجرا کن",
+      "آزمون‌های قوانین مشترک را در CI برای همهٔ زبان‌ها اجرا کن",
       "وقتی هر زبان در CI از یک فایل JSON fixture مشترک می‌خواند، هر ناهماهنگی میان زبان‌ها خط لوله را به‌طور خودکار قرمز می‌کند.",
       "جریان CI را دنبال کن که یک کامیت را برمی‌دارد و آزمون‌های مشترک رزرو را در جاوااسکریپت، پایتون و Go اجرا می‌کند.",
       "گام‌ها را دنبال کن تا ببینی اگر Go ناهماهنگ باشد چه رخ می‌دهد.",
       [
-        ["گام ۱ · دریافت مخزن و بارگذاری fixture مشترک", "هر سه اجراکننده دقیقاً همان پروندهٔ ورودی/خروجی را می‌خوانند."],
+        ["گام ۱ · دریافت مخزن و بارگذاری fixture مشترک", "هر سه سرور اجرا دقیقاً همان پروندهٔ ورودی/خروجی را می‌خوانند."],
         ["گام ۲ · اجرای آزمون‌های جاوااسکریپت و پایتون", "جاوااسکریپت ۵ از ۵ و پایتون ۵ از ۵ قبول می‌شوند."],
         ["گام ۳ · اجرای آزمون Go (نگهبان منفی جا افتاده)", "Go در مورد bk-invalid-negative شکست می‌خورد ← کل کار CI پیش از ادغام قرمز می‌شود."],
       ],
@@ -1683,7 +1683,7 @@ export const continuationGuides = {
       "Bir çekme isteğini ana kurs dalına birleştirmeden önce gereken dört adımı sıraya diz.",
       "Birleştirme kapısı adımlarını doğru sırada seç.",
       [
-        ["Yerelde tür kontrolü, sözleşme testleri ve üretim derlemesini çalıştır", "Adım 1 · Açık hataları push etmeden önce kendi makinenizde yakala."],
+        ["Yerelde tür kontrolü, ortak kural testleri ve üretim derlemesini çalıştır", "Adım 1 · Açık hataları push etmeden önce kendi makinenizde yakala."],
         ["Küçük commit’i gönder ve temiz ortam CI kontrollerini bekle", "Adım 2 · Commit edilen anlık görüntünün bilgisayarın dışında da geçtiğini kanıtla."],
         ["Sessiz test zayıflatma veya kapsam dışı değişiklik olmadığını doğrulamak için diff’i oku", "Adım 3 · İnsan incelemesi yeşil testlerin tek başına ölçemediği niyeti doğrular."],
         ["Yalnızca hem CI hem diff incelemesi yeşil olunca birleştir", "Adım 4 · Ana dal her birleştirmeden sonra yayınlanabilir kalır."],
@@ -1692,13 +1692,13 @@ export const continuationGuides = {
     ],
     [
       "بررسی‌های موفق CI را شرط ادغام قرار بده",
-      "دروازهٔ ادغام بررسی‌های خودکار CI را با بازبینی تفاوت کد ترکیب می‌کند تا تغییر شکسته یا بازبینی‌نشده وارد شاخهٔ اصلی نشود.",
+      "دروازهٔ ادغام بررسی‌های خودکار CI را با بازبینی تغییرات کد (diff) ترکیب می‌کند تا تغییر شکسته یا بازبینی‌نشده وارد شاخهٔ اصلی نشود.",
       "چهار گام لازم پیش از ادغام یک درخواست تغییر در شاخهٔ اصلی دوره را مرتب کن.",
       "گام‌های دروازهٔ ادغام را به ترتیب درست انتخاب کن.",
       [
-        ["بررسی نوع، آزمون‌های قرارداد و ساخت تولید را به‌صورت محلی اجرا کن", "گام ۱ · خطاهای آشکار را پیش از push روی دستگاه خودت بگیر."],
+        ["بررسی نوع، آزمون‌های قانون مشترک و ساخت تولید را به‌صورت محلی اجرا کن", "گام ۱ · خطاهای آشکار را پیش از push روی دستگاه خودت بگیر."],
         ["کامیت کوچک را بفرست و منتظر بررسی CI در محیط تمیز بمان", "گام ۲ · ثابت کن نسخهٔ کامیت‌شده بیرون از رایانهٔ تو هم قبول می‌شود."],
-        ["تفاوت کد را بخوان تا تضعیف آزمون یا تغییر خارج از محدوده رخ نداده باشد", "گام ۳ · بازبینی انسانی نیتی را می‌سنجد که آزمون سبز به‌تنهایی نمی‌بیند."],
+        ["تغییرات کد (diff) را بخوان تا تضعیف آزمون یا تغییر خارج از محدوده رخ نداده باشد", "گام ۳ · بازبینی انسانی نیتی را می‌سنجد که آزمون سبز به‌تنهایی نمی‌بیند."],
         ["فقط وقتی هر دو CI و بازبینی تفاوت سبز شدند ادغام کن", "گام ۴ · شاخهٔ اصلی پس از هر ادغام آمادهٔ انتشار می‌ماند."],
       ],
       "CI تکرارپذیری را و بازبینی تفاوت درستی نیت را ثابت می‌کند. کنار هم گذاشتن این دو شاخهٔ اصلی را قابل اعتماد نگه می‌دارد.",
@@ -1718,10 +1718,10 @@ export const continuationGuides = {
       "Adding `requestedSeats` generalizes single-seat booking (`requestedSeats = 1`) while explicit guards stop zero or negative group sizes from passing silently.",
     ],
     [
-      "Rezervasyon Denetleyicisini Grup Boyutu ve Geçersiz Girdi Korumasıyla Genişlet",
-      "Çalışan mevcut sözleşmeyi, tek kişilik rezervasyonu bozmadan `requestedSeats` ve geçersiz girdi korumalarıyla güvenle genişlet.",
-      "Sözleşme `canBookGroup(freeSeats, requestedSeats, hasPermission)`: `freeSeats >= 0`, `requestedSeats >= 1` tam sayı ve `hasPermission` boolean olmalıdır; aksi hâlde `INVALID_GROUP_BOOKING` döner. Geçerliyse `hasPermission && requestedSeats <= freeSeats`.",
-      "Her durumu genişletilmiş grup rezervasyon sözleşmesine göre karşılaştır.",
+      "Rezervasyon Kontrol Programıni Grup Boyutu ve Geçersiz Girdi Korumasıyla Genişlet",
+      "Çalışan mevcut ortak kuralyi, tek kişilik rezervasyonu bozmadan `requestedSeats` ve geçersiz girdi korumalarıyla güvenle genişlet.",
+      "Ortak kural `canBookGroup(freeSeats, requestedSeats, hasPermission)`: `freeSeats >= 0`, `requestedSeats >= 1` tam sayı ve `hasPermission` boolean olmalıdır; aksi hâlde `INVALID_GROUP_BOOKING` döner. Geçerliyse `hasPermission && requestedSeats <= freeSeats`.",
+      "Her durumu genişletilmiş grup rezervasyon ortak kurallarıne göre karşılaştır.",
       [
         ["freeSeats = 4, requestedSeats = 4, hasPermission = true", "Kabul (true). Tam kapasite eşleşmesine izin verilir."],
         ["freeSeats = 4, requestedSeats = 5, hasPermission = true", "Ret (false). Grup boş koltukları 1 aşıyor."],
@@ -1730,16 +1730,16 @@ export const continuationGuides = {
       "`requestedSeats` eklemek tek kişilik kuralı genelleştirir; açık koruma ise 0 veya negatif grup boyutunun sessizce geçmesini engeller.",
     ],
     [
-      "بررسی‌کنندهٔ رزرو را با اندازهٔ گروه و نگهبان ورودی نامعتبر گسترش بده",
-      "قرارداد سالم فعلی را بدون شکستن رزرو تک‌نفره، با `requestedSeats` و نگهبان صریح ورودی نامعتبر گسترش بده.",
-      "قرارداد `canBookGroup(freeSeats, requestedSeats, hasPermission)`: برای `freeSeats >= 0`، `requestedSeats >= 1` (صحیح) و `hasPermission` بولی معتبر است؛ وگرنه `INVALID_GROUP_BOOKING`. در حالت معتبر: `hasPermission && requestedSeats <= freeSeats`.",
-      "هر مورد را با قرارداد گسترش‌یافته مقایسه کن.",
+      "برنامهٔ رزرو را با اندازهٔ گروه و نگهبان ورودی نامعتبر گسترش بده",
+      "قانون مشترک سالم فعلی را بدون شکستن رزرو تک‌نفره، با `requestedSeats` و نگهبان صریح ورودی نامعتبر گسترش بده.",
+      "قانون مشترک `canBookGroup(freeSeats, requestedSeats, hasPermission)`: برای `freeSeats >= 0`، `requestedSeats >= 1` (صحیح) و `hasPermission` بولی معتبر است؛ وگرنه `INVALID_GROUP_BOOKING`. در حالت معتبر: `hasPermission && requestedSeats <= freeSeats`.",
+      "هر مورد را با قانون مشترک گسترش‌یافته مقایسه کن.",
       [
         ["freeSeats = 4, requestedSeats = 4, hasPermission = true", "پذیرش (true). تطابق دقیق با ظرفیت آزاد مجاز است."],
         ["freeSeats = 4, requestedSeats = 5, hasPermission = true", "رد (false). گروه ۱ نفر بیش از ظرفیت آزاد است."],
         ["freeSeats = 4, requestedSeats = 0, hasPermission = true", "خطا: INVALID_GROUP_BOOKING. گروه باید دست‌کم ۱ صندلی درخواست کند."],
       ],
-      "افزودن `requestedSeats` قاعدهٔ تک‌نفره را تعمیم می‌دهد و نگهبان صریح جلوی پذیرش گروه صفرنفره یا منفی را می‌گیرد.",
+      "افزودن `requestedSeats` قانون تک‌نفره را تعمیم می‌دهد و نگهبان صریح جلوی پذیرش گروه صفرنفره یا منفی را می‌گیرد.",
     ],
   ),
   "build-lab-equipment-loan-checker": guide("compare",
@@ -1756,9 +1756,9 @@ export const continuationGuides = {
       "Treating an unknown equipment code as 0 stock prevents KeyError/undefined crashes while rejecting an empty string catches missing form fields early.",
     ],
     [
-      "Laboratuvar Ekipmanı Ödünç Denetleyicisi Yap",
+      "Laboratuvar Ekipmanı Ödünç Kontrol Programı Yap",
       "Güvenli sözlük aramasını (bilinmeyen anahtar için varsayılan 0 stok), güvenlik izni kuralı ve açık geçersiz girdi politikasıyla birleştir.",
-      "Sözleşme `canLoanEquipment(stockMap, itemCode, hasSafetyClearance)`: `itemCode` boş olmayan metin ve `hasSafetyClearance` boolean olmalıdır (aksi `INVALID_LOAN_INPUT`). Eksik anahtar 0 kabul edilir; `hasSafetyClearance && stock > 0` ise onaylanır.",
+      "Ortak kural `canLoanEquipment(stockMap, itemCode, hasSafetyClearance)`: `itemCode` boş olmayan metin ve `hasSafetyClearance` boolean olmalıdır (aksi `INVALID_LOAN_INPUT`). Eksik anahtar 0 kabul edilir; `hasSafetyClearance && stock > 0` ise onaylanır.",
       "Her ödünç isteğini harita araması ve izin kuralıyla karşılaştır.",
       [
         ["stockMap = { \"OSC-1\": 2 }, itemCode = \"OSC-1\", clearance = true", "Onay (true). Stokta 2 adet var ve güvenlik izni mevcut."],
@@ -1768,10 +1768,10 @@ export const continuationGuides = {
       "Bilinmeyen kodu 0 stok saymak KeyError/undefined çökmesini önler; boş metni reddetmek ise eksik form girdisini erken yakalar.",
     ],
     [
-      "بررسی‌کنندهٔ امانت تجهیزات آزمایشگاه بساز",
-      "جست‌وجوی امن در نگاشت (مقدار پیش‌فرض ۰ برای کلید ناموجود) را با شرط مجوز ایمنی و سیاست ورودی نامعتبر ترکیب کن.",
-      "قرارداد `canLoanEquipment(stockMap, itemCode, hasSafetyClearance)`: `itemCode` رشتهٔ غیرخالی و `hasSafetyClearance` بولی باشد (وگرنه `INVALID_LOAN_INPUT`). کلید ناموجود ۰ فرض می‌شود؛ تأیید تنها وقتی `hasSafetyClearance && stock > 0`.",
-      "هر درخواست را با قاعدهٔ نگاشت و مجوز ایمنی مقایسه کن.",
+      "برنامهٔ امانت تجهیزات آزمایشگاه بساز",
+      "جست‌وجوی امن در جدول کلید-مقدار (مقدار پیش‌فرض ۰ برای کلید ناموجود) را با شرط مجوز ایمنی و سیاست ورودی نامعتبر ترکیب کن.",
+      "قانون مشترک `canLoanEquipment(stockMap, itemCode, hasSafetyClearance)`: `itemCode` رشتهٔ غیرخالی و `hasSafetyClearance` بولی باشد (وگرنه `INVALID_LOAN_INPUT`). کلید ناموجود ۰ فرض می‌شود؛ تأیید تنها وقتی `hasSafetyClearance && stock > 0`.",
+      "هر درخواست را با قانون جدول کلید-مقدار و مجوز ایمنی مقایسه کن.",
       [
         ["stockMap = { \"OSC-1\": 2 }, itemCode = \"OSC-1\", clearance = true", "تأیید (true). موجودی ۲ است و دانشجو مجوز ایمنی دارد."],
         ["stockMap = { \"OSC-1\": 2 }, itemCode = \"LASER-9\", clearance = true", "رد (false). کلید ناموجود بدون خطای اجرا به ۰ برمی‌گردد."],
@@ -1796,7 +1796,7 @@ export const continuationGuides = {
     [
       "Atölye Bekleme Listesi Yükselticisi Yap",
       "Sıralı bekleme listesini filtreleyip başvuru sırasını koruyarak ve girdi listesini değiştirmeden en fazla `openSeats` uygun öğrenciyi yükselt.",
-      "Sözleşme `promoteWaitlist(waitlist, openSeats)`: her öğe `{ name, eligible }` içerir. `openSeats` >= 0 tam sayı olmalıdır (aksi `INVALID_WAITLIST_INPUT`). `eligible === true` olan ilk `openSeats` adı döndür.",
+      "Ortak kural `promoteWaitlist(waitlist, openSeats)`: her öğe `{ name, eligible }` içerir. `openSeats` >= 0 tam sayı olmalıdır (aksi `INVALID_WAITLIST_INPUT`). `eligible === true` olan ilk `openSeats` adı döndür.",
       "Kısmi dolum, sıfır koltuk ve boş liste durumlarını karşılaştır.",
       [
         ["waitlist = [Ana(T), Bo(F), Cem(T), Dara(T)], openSeats = 2", "[\"Ana\", \"Cem\"]. Uygun olmayan Bo’yu atlar ve 2 koltuk dolunca durur."],
@@ -1808,7 +1808,7 @@ export const continuationGuides = {
     [
       "ارتقادهندهٔ فهرست انتظار کارگاه بساز",
       "فهرست انتظار مرتب را پالایش کن و بدون دستکاری فهرست اصلی، تا سقف `openSeats` دانشجوی واجد شرایط را به ترتیب ورود برگزین.",
-      "قرارداد `promoteWaitlist(waitlist, openSeats)`: هر عضو `{ name, eligible }` دارد. `openSeats` عدد صحیح >= 0 (وگرنه `INVALID_WAITLIST_INPUT`). نام نخستین `openSeats` عضو دارای `eligible === true` را برگردان.",
+      "قانون مشترک `promoteWaitlist(waitlist, openSeats)`: هر عضو `{ name, eligible }` دارد. `openSeats` عدد صحیح >= 0 (وگرنه `INVALID_WAITLIST_INPUT`). نام نخستین `openSeats` عضو دارای `eligible === true` را برگردان.",
       "رفتار تابع را در پر شدن جزئی، صفر صندلی و فهرست خالی مقایسه کن.",
       [
         ["waitlist = [Ana(T), Bo(F), Cem(T), Dara(T)], openSeats = 2", "[\"Ana\", \"Cem\"]. از Bo که واجد شرایط نیست می‌گذرد و با پر شدن ۲ صندلی می‌ایستد."],
@@ -1832,9 +1832,9 @@ export const continuationGuides = {
       "Checking `totalSessions <= 0` and `attended > totalSessions` first prevents impossible percentages like `NaN` or `120%`. Checking the highest tier (`>= 80%`) before `>= 60%` keeps branches clean.",
     ],
     [
-      "Ders Devam Uygunluk Denetleyicisi Yap",
+      "Ders Devam Uygunluk Kontrol Programı Yap",
       "Alan doğrulamasını (`totalSessions >= 1`, `0 <= attended <= totalSessions`) sıralı yüzde katmanlarıyla (`>= %80` ELIGIBLE, `>= %60` WARNING, `< %60` INELIGIBLE) birleştir.",
-      "Sözleşme `checkAttendance(attended, totalSessions)`: tam sayı değilse, `totalSessions <= 0`, `attended < 0` veya `attended > totalSessions` ise `INVALID_ATTENDANCE` döner. Kayan nokta yuvarlama hatalarından kaçınmak için `attended * 100 >= 80 * totalSessions` kullan.",
+      "Ortak kural `checkAttendance(attended, totalSessions)`: tam sayı değilse, `totalSessions <= 0`, `attended < 0` veya `attended > totalSessions` ise `INVALID_ATTENDANCE` döner. Kayan nokta yuvarlama hatalarından kaçınmak için `attended * 100 >= 80 * totalSessions` kullan.",
       "Tam sınır oranlarını ve geçersiz oturum girdilerini karşılaştır.",
       [
         ["attended = 8, totalSessions = 10 (%80)", "\"ELIGIBLE\". Tam %80 eşiği uygundur."],
@@ -1844,9 +1844,9 @@ export const continuationGuides = {
       "Önce `totalSessions <= 0` ve `attended > totalSessions` kontrolü yapmak `NaN` veya `%120` gibi olanaksız oranları durdurur. En yüksek eşiği (`>= %80`) önce sınamak dalları doğru sıraya koyar.",
     ],
     [
-      "بررسی‌کنندهٔ شرایط حضور در کلاس بساز",
+      "برنامهٔ بررسی شرایط حضور در کلاس بساز",
       "اعتبارسنجی دامنه (`totalSessions >= 1` و `0 <= attended <= totalSessions`) را با رده‌های مرتب درصد حضور (`>= 80%`، `>= 60%`، `< 60%`) ترکیب کن.",
-      "قرارداد `checkAttendance(attended, totalSessions)`: اگر عدد صحیح نباشد یا `totalSessions <= 0` یا `attended < 0` یا `attended > totalSessions` ← `INVALID_ATTENDANCE`. برای پرهیز از خطای اعشاری از `attended * 100 >= 80 * totalSessions` استفاده کن.",
+      "قانون مشترک `checkAttendance(attended, totalSessions)`: اگر عدد صحیح نباشد یا `totalSessions <= 0` یا `attended < 0` یا `attended > totalSessions` ← `INVALID_ATTENDANCE`. برای پرهیز از خطای اعشاری از `attended * 100 >= 80 * totalSessions` استفاده کن.",
       "نسبت‌های دقیق مرزی و ورودی‌های نامعتبر را مقایسه کن.",
       [
         ["attended = 8, totalSessions = 10 (۸۰٪)", "\"ELIGIBLE\". دقیقاً روی مرز ۸۰٪ واجد شرایط است."],
@@ -1872,11 +1872,11 @@ export const continuationGuides = {
     ],
     [
       "Tamamlanmış Projeyi Ortak Testlerle İkinci Bir Dile Taşı",
-      "Tamamlanmış bir kural tek bir dile değil sözleşmeye aittir. Ortak fixture’larla taşımak, mantığının temizce aktarıldığını kanıtlar.",
-      "Devam Uygunluk Denetleyicisini sözleşme kayması yaratmadan JavaScript’ten Python’a (veya Go’ya) taşımak için dört bitirme adımını sırala.",
+      "Tamamlanmış bir kural tek bir dile değil ortak kurallara aittir. Ortak fixture’larla taşımak, mantığının temizce aktarıldığını kanıtlar.",
+      "Devam Uygunluk Kontrol Programıni ortak kural kayması yaratmadan JavaScript’ten Python’a (veya Go’ya) taşımak için dört bitirme adımını sırala.",
       "Dört taşıma adımını en güvenli ve doğrulanabilir sırayla seç.",
       [
-        ["Ortak JSON fixture paketini (tipik, sınır ve geçersiz durumlar) dondur", "Adım 1 · İkinci dilde tek satır yazmadan önce sözleşmeyi kilitle."],
+        ["Ortak JSON fixture paketini (tipik, sınır ve geçersiz durumlar) dondur", "Adım 1 · İkinci dilde tek satır yazmadan önce ortak kuralyi kilitle."],
         ["Korumaları ve sıralı dalları ikinci dilin doğal yazımına çevir", "Adım 2 · Aynı hata kodlarını ve tam sınır operatörlerini koru."],
         ["İkinci dili aynı fixture paketiyle çalıştır ve gerçek test çıktısını oku", "Adım 3 · Atlanan doğrulama olmadan her durumun ilk dille eşleştiğini doğrula."],
         ["Her iki dil çalıştırıcısını CI’a bağla ve açıklanabilir küçük commit’i kaydet", "Adım 4 · Gelecekteki kural değişiklikleri her iki dilde otomatik eşzamanlı kalır."],
@@ -1885,14 +1885,14 @@ export const continuationGuides = {
     ],
     [
       "پروژهٔ تکمیل‌شده را با آزمون‌های مشترک به زبان دوم منتقل کن",
-      "قاعدهٔ کامل به قرارداد تعلق دارد نه به یک زبان واحد. انتقال با آزمون‌های مشترک ثابت می‌کند استدلال تو به‌درستی جابه‌جا شده است.",
-      "چهار گام پروژهٔ نهایی را برای انتقال بررسی‌کنندهٔ حضور از جاوااسکریپت به پایتون (یا Go) بدون ناهماهنگی قرارداد مرتب کن.",
+      "قانون کامل به قانون مشترک تعلق دارد نه به یک زبان واحد. انتقال با آزمون‌های مشترک ثابت می‌کند استدلال تو به‌درستی جابه‌جا شده است.",
+      "چهار گام پروژهٔ نهایی را برای انتقال برنامهٔ بررسی حضور از جاوااسکریپت به پایتون (یا Go) بدون ناهماهنگی قانون مشترک مرتب کن.",
       "چهار گام انتقال را به امن‌ترین و قابل بررسی‌ترین ترتیب انتخاب کن.",
       [
-        ["مجموعهٔ JSON fixture مشترک (عادی، مرزی و نامعتبر) را تثبیت کن", "گام ۱ · پیش از نوشتن نخستین خط در زبان دوم، قرارداد را قفل کن."],
+        ["مجموعهٔ JSON fixture مشترک (عادی، مرزی و نامعتبر) را تثبیت کن", "گام ۱ · پیش از نوشتن نخستین خط در زبان دوم، قانون مشترک را قفل کن."],
         ["نگهبان‌ها و شاخه‌های مرتب را به کد روان زبان دوم برگردان", "گام ۲ · کدهای خطای یکسان و عملگرهای مرزی دقیق را حفظ کن."],
         ["زبان دوم را روی همان مجموعهٔ fixture اجرا کن و خروجی واقعی را بخوان", "گام ۳ · تأیید کن همهٔ حالت‌ها بدون هیچ آزمون نادیده‌گرفته‌شده با زبان اول یکسانند."],
-        ["هر دو اجراکننده را به CI وصل کن و کامیت کوچک و قابل توضیح را ثبت کن", "گام ۴ · تغییرات آینده در هر دو زبان به‌طور خودکار همگام می‌مانند."],
+        ["هر دو سرور اجرا را به CI وصل کن و کامیت کوچک و قابل توضیح را ثبت کن", "گام ۴ · تغییرات آینده در هر دو زبان به‌طور خودکار همگام می‌مانند."],
       ],
       "اکنون کل چرخهٔ کدنویسی نسل جدید را کامل کرده‌ای: از بیان دقیق مسئله تا منطق، داده، کد چندزبانه، بازبینی تفاوت هوش مصنوعی، آزمون و تحویل.",
     ],
