@@ -60,6 +60,10 @@ jobs:
             platform: linux-x86_64
             bundles: appimage,deb
     runs-on: ${{ matrix.runner }}
+    environment: ${{ github.ref_type == 'tag' && 'native-release' || 'native-ci' }}
+    permissions:
+      actions: read
+      contents: read
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v6
@@ -128,7 +132,7 @@ jobs:
           if-no-files-found: error
       - name: Sign the Windows installer with SignPath
         if: steps.windows-unsigned.outcome == 'success'
-        uses: signpath/github-action-submit-signing-request@v3
+        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
@@ -162,6 +166,7 @@ jobs:
   android:
     needs: frontend
     runs-on: ubuntu-24.04
+    environment: ${{ github.ref_type == 'tag' && 'native-release' || 'native-ci' }}
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v6
@@ -214,6 +219,7 @@ jobs:
   ios:
     needs: frontend
     runs-on: macos-15
+    environment: ${{ github.ref_type == 'tag' && 'native-release' || 'native-ci' }}
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v6
@@ -266,6 +272,7 @@ jobs:
     if: github.event_name == 'push' && github.ref_type == 'tag'
     needs: [desktop, android, ios]
     runs-on: ubuntu-24.04
+    environment: native-release
     timeout-minutes: 15
     permissions:
       contents: write
@@ -283,6 +290,21 @@ jobs:
           path: release-assets
           merge-multiple: true
       - run: node scripts/native/release.mjs manifest unused release-assets
+      - name: Verify the updater signatures and record installer checksums
+        env:
+          TAURI_UPDATER_PUBLIC_KEY: ${{ vars.TAURI_UPDATER_PUBLIC_KEY }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y minisign
+          pubkey="$RUNNER_TEMP/updater.pub"
+          decoded="$RUNNER_TEMP/update.minisig"
+          printf '%s' "$TAURI_UPDATER_PUBLIC_KEY" | base64 --decode > "$pubkey"
+          for signature in release-assets/*.sig; do
+            base64 --decode "$signature" > "$decoded"
+            minisign -Vm "${signature%.sig}" -x "$decoded" -p "$pubkey"
+          done
+          cd release-assets
+          sha256sum New-Generation-Coding-* > SHA256SUMS.txt
       - name: Publish a complete release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -302,12 +324,13 @@ jobs:
     if: vars.PUBLISH_GOOGLE_PLAY == 'true'
     needs: release
     runs-on: ubuntu-24.04
+    environment: native-release
     timeout-minutes: 15
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: native-android
-      - uses: r0adkll/upload-google-play@v1
+      - uses: r0adkll/upload-google-play@eb49699984a39f23558439581660aa6f088acfd6 # v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
           packageName: com.keyvanarasteh.newgenerationcoding
@@ -319,6 +342,7 @@ jobs:
     if: vars.PUBLISH_TESTFLIGHT == 'true'
     needs: release
     runs-on: macos-15
+    environment: native-release
     timeout-minutes: 20
     steps:
       - uses: actions/download-artifact@v4

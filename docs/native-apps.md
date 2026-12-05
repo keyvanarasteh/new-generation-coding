@@ -18,7 +18,7 @@ The desktop app checks GitHub for an available version in the background on star
 
 ## Set up GitHub release signing
 
-Configure the following in the course repository’s Actions settings. Keep the updater private key and signing identities backed up securely. Replacing keys or changing the bundle identifier can break upgrades for existing installations.
+Create the `native-release` GitHub environment and put the signing configuration below there. Keep `native-ci` free of release credentials. Restrict deployments to native version tags and protect creation of those tags with a repository ruleset. Keep the updater private key and signing identities backed up securely. Replacing keys or changing the bundle identifier can break upgrades for existing installations.
 
 | Scope | Actions variables | Actions secrets |
 | --- | --- | --- |
@@ -32,13 +32,13 @@ Configure the following in the course repository’s Actions settings. Keep the 
 
 Use a dedicated Tauri updater key pair and a distribution profile assigned to the course bundle ID. Configure a course-specific SignPath project before enabling Authenticode. The workflow verifies that signature and creates the Tauri signature after Authenticode modifies the installer. Use an App Store Connect API key with access to the course record and the required upload permissions.
 
-Create the store records using the bundle identifier before enabling uploads. Play may require the first bundle to be uploaded in the console and requires Play App Signing. A Play install and a sideloaded APK may use different certificate chains. Keep each installation on the channel where it started. CI uploads to Play internal testing and App Store Connect when enabled. Promote builds and manage tester groups, store review, and production rollout in the respective consoles. [Tauri updater](https://v2.tauri.app/plugin/updater/) · [Android signing](https://v2.tauri.app/distribute/sign/android/) · [iOS signing](https://v2.tauri.app/distribute/sign/ios/)
+Set the two `PUBLISH_*` flags as repository variables so GitHub can select the store jobs before it loads environment secrets. Create the store records using the bundle identifier before enabling uploads. Play may require the first bundle to be uploaded in the console and requires Play App Signing. A Play install and a sideloaded APK may use different certificate chains. Keep each installation on the channel where it started. CI uploads to Play internal testing and App Store Connect when enabled. Promote builds and manage tester groups, store review, and production rollout in the respective consoles. [Tauri updater](https://v2.tauri.app/plugin/updater/) · [Android signing](https://v2.tauri.app/distribute/sign/android/) · [iOS signing](https://v2.tauri.app/distribute/sign/ios/)
 
 ## Ship a version
 
 1. Update the version in `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`, refresh `src-tauri/Cargo.lock`, and merge after CI passes. Increase the stable SemVer for each release.
 2. Push a tag matching that version from the verified main commit, such as `native-v0.1.0`. The tag runs the signed builds and optional store uploads.
-3. The release job stages a draft, validates and uploads the complete installers, signatures, and update manifest, then publishes it. The native updater reads `latest.json` from the repository's latest release. Keep **Latest** assigned to the newest native release.
+3. The release job verifies the updater signatures with the public key. It uploads the installers, SHA-256 checksums, signatures, and update manifest to a draft before publishing. The native updater reads `latest.json` from the repository's latest release. Keep **Latest** assigned to the newest native release.
 4. Verify installing and upgrading each package on its platform. Open Turkish and Persian lessons offline, exercise a flowchart, and confirm progress survives an update. Test optional support with a mock endpoint in development.
 
 For local development, install the [Tauri platform prerequisites](https://v2.tauri.app/start/prerequisites/), then run `npm ci`, `npm run tauri -- icon public/favicon.svg`, and `npm run tauri -- build`. For a mobile target, run `npm run tauri -- android init` or `npm run tauri -- ios init` before generating icons, then use the matching `android build` or `ios build` command. CI regenerates the platform scaffolds with the pinned Tauri CLI. The Rust and npm lockfiles are tracked.

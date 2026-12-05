@@ -25,7 +25,13 @@ test('native build opens the bundled JSON fixture within a lesson', async ({ pag
   const fixture = page.locator('[data-native-fixture]').first();
   await fixture.locator('xpath=ancestor::details[1]/summary').click();
   await fixture.locator('summary').click();
-  await expect(fixture.locator('textarea')).toHaveValue(/\{/);
+  const field = fixture.locator('textarea');
+  const fixtureUrl = await fixture.getAttribute('data-fixture-url');
+  expect(fixtureUrl).toBe('/fixtures/fixture-attendance-eligibility.json');
+  await expect(field).toHaveValue(/"fixtureId": "fixture-attendance-eligibility"/);
   await fixture.locator('[data-select-json]').click();
-  await expect(fixture.locator('textarea')).toBeFocused();
+  await expect(field).toBeFocused();
+  await expect.poll(() => field.evaluate((element: HTMLTextAreaElement) =>
+    element.value.slice(element.selectionStart, element.selectionEnd),
+  )).toBe(await field.inputValue());
 });

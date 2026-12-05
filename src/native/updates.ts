@@ -20,8 +20,8 @@ async function initialize() {
 
   if (!settings) {
     if (!info.updater || sessionStorage.getItem(checkedKey) === info.version) return;
-    sessionStorage.setItem(checkedKey, info.version);
     const update = await check({ timeout: 10_000 });
+    sessionStorage.setItem(checkedKey, info.version);
     if (update) {
       sessionStorage.setItem(availableKey, info.version);
       if (notice) notice.hidden = false;
