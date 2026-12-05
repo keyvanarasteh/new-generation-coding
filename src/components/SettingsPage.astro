@@ -57,7 +57,7 @@ const languageKey = `ngc-language:${courseHome('en')}`;
             <span class="settings-row-label" id="color-mode-label">{copy.colorMode}</span>
           </div>
           <div class="settings-row-control">
-            <div class="settings-segmented" role="radiogroup" aria-labelledby="color-mode-label">
+            <div id="color-mode" class="settings-segmented" role="radiogroup" aria-labelledby="color-mode-label">
               <label>
                 <input type="radio" name="color-mode" value="system" checked />
                 <span>{copy.modes.system}</span>
