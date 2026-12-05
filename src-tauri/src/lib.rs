@@ -25,7 +25,7 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_http::init())
         .plugin(
-            tauri::plugin::Builder::new("course-navigation")
+            tauri::plugin::Builder::<tauri::Wry>::new("course-navigation")
                 .on_navigation(|webview, url| {
                     let local = matches!(
                         (url.scheme(), url.host_str()),
