@@ -145,9 +145,13 @@ test('the site menu opens from the reading edge and links to appearance settings
 
   await page.goto('fa/');
   await trigger.click();
+  await expect(drawer.locator('.drawer-credit')).toHaveCount(0);
+  await expect(drawer.locator('.drawer-utility a[data-tooltip]')).toHaveCount(3);
   await drawer.locator('a[href$="#curriculum"]').click();
   await expect(page).toHaveURL(/#curriculum$/);
   await expect(page.locator('#curriculum')).toBeFocused();
+  await expect(page.locator('#curriculum')).toHaveCSS('outline-style', 'none');
+  await expect(page.locator('.lesson-row a').first()).toHaveCSS('text-decoration-line', 'none');
 });
 
 test('feedback requires acknowledgment and retains the draft if delivery is limited', async ({ page }) => {

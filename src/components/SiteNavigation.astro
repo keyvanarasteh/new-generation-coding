@@ -26,17 +26,22 @@ const { copy } = locales[locale];
       <button class="contents-button icon-button" aria-label={support.closeMenu} autofocus><Icon name="close" /></button>
     </form>
   </div>
-  <nav aria-labelledby="site-menu-title">
+  <nav class="drawer-primary" aria-labelledby="site-menu-title">
     <a href={home} aria-current={path === '' ? 'page' : undefined}><Icon name="home" />{support.home}</a>
     <a href={`${home}#curriculum`}><Icon name="book" />{copy.curriculum}</a>
-    <a href={`${home}settings/`} aria-current={path === 'settings/' ? 'page' : undefined}><Icon name="settings" />{support.settings}</a>
-    <a href={`${home}feedback/`} aria-current={path === 'feedback/' ? 'page' : undefined}><Icon name="message" />{support.feedback}</a>
-    <a href={`${home}legal/`} aria-current={path.startsWith('legal/') ? 'page' : undefined}><Icon name="file" />{support.legal}</a>
-  </nav>
-  <div class="drawer-footer">
     {!native && import.meta.env.PROD && <PwaControls locale={locale} base={base} />}
-    <small class="drawer-credit">{copy.footer}</small>
-  </div>
+  </nav>
+  <nav class="drawer-utility" aria-label={support.navigation}>
+    <a class="drawer-utility-button" href={`${home}feedback/`} aria-label={support.feedback} data-tooltip={support.feedback} aria-current={path === 'feedback/' ? 'page' : undefined}>
+      <Icon name="message" />
+    </a>
+    <a class="drawer-utility-button" href={`${home}settings/`} aria-label={support.settings} data-tooltip={support.settings} aria-current={path === 'settings/' ? 'page' : undefined}>
+      <Icon name="settings" />
+    </a>
+    <a class="drawer-utility-button" href={`${home}legal/`} aria-label={support.legal} data-tooltip={support.legal} aria-current={path.startsWith('legal/') ? 'page' : undefined}>
+      <Icon name="file" />
+    </a>
+  </nav>
 </dialog>
 
 <script>

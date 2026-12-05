@@ -16,7 +16,7 @@ const { copy } = locales[locale];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const examsPath = locale === 'en' ? `${base}/micro-exams/` : `${base}/${locale}/micro-exams/`;
 ---
-<section class:list={['curriculum', !current && 'home-curriculum']} id="curriculum" tabindex="-1" aria-labelledby="curriculum-title">
+<section class:list={['curriculum', !current && 'home-curriculum']} id="curriculum" tabindex="-1" aria-labelledby="curriculum-title" data-progressive-curriculum={current ? '' : undefined}>
   <div class="curriculum-intro">
     <h2 id="curriculum-title">{copy.curriculum}</h2>
     <div data-progress hidden>

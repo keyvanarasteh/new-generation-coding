@@ -51,6 +51,27 @@ function renderProgress() {
     meter.value = completed;
     overview.hidden = false;
   }
+  for (const progressive of document.querySelectorAll<HTMLElement>('[data-progressive-curriculum]')) {
+    const markers = [...progressive.querySelectorAll<HTMLElement>('[data-completed]')];
+    let previousPassed = true;
+    for (const marker of markers) {
+      const id = marker.dataset.completed!;
+      const done = isDone(id);
+      const item = marker.closest<HTMLElement>('li');
+      const isCurrent = Boolean(item?.querySelector('a[aria-current="page"]'));
+      const unlocked = previousPassed || done || isCurrent;
+      if (item) item.hidden = !unlocked;
+      previousPassed = previousPassed && done;
+    }
+    const groups = [...progressive.querySelectorAll<HTMLDetailsElement>('details')].reverse();
+    for (const group of groups) {
+      const hasVisibleLesson = [...group.querySelectorAll<HTMLElement>('[data-completed]')]
+        .some((marker) => !marker.closest<HTMLElement>('li')?.hidden);
+      const item = group.closest<HTMLElement>('li');
+      if (item) item.hidden = !hasVisibleLesson;
+      if (hasVisibleLesson) group.open = true;
+    }
+  }
   for (const note of document.querySelectorAll<HTMLElement>('[data-storage-warning]')) {
     note.hidden = !storageUnavailable;
   }

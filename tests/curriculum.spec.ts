@@ -151,31 +151,32 @@ test('guide explanations and practice evidence remain available without JavaScri
   await context.close();
 });
 
-test('lesson curriculum adapts from an RTL drawer to a wide sidebar', async ({ page }) => {
-  await page.setViewportSize({ width: 768, height: 900 });
-  await page.goto('fa/learn/last-available-seat/');
-  await page.getByRole('checkbox').check();
+test('lesson curriculum opens as a modal overlay and unlocks micro-guides progressively', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('fa/learn/describe-the-problem/');
 
   const trigger = page.getByRole('button', { name: 'برنامهٔ درسی', exact: true });
-  const drawer = page.getByRole('dialog');
+  const modal = page.getByRole('dialog', { name: 'برنامهٔ درسی' });
+  await expect(trigger).toBeVisible();
   await trigger.click();
-  await expect(drawer).toBeVisible();
-  await expect(drawer.getByRole('button', { name: 'بستن' })).toBeFocused();
-  await expect(drawer.locator('progress')).toHaveAttribute('value', '1');
-  await expect(drawer.locator('a[aria-current="page"]')).toBeVisible();
-  const bounds = (await drawer.boundingBox())!;
-  expect(bounds.x + bounds.width).toBeCloseTo(768, 0);
+  await expect(modal).toBeVisible();
+  await expect(modal.getByRole('button', { name: 'بستن' })).toBeFocused();
+  await expect(modal.locator('progress')).toHaveAttribute('value', '0');
+  await expect(modal.locator('a[aria-current="page"]')).toBeVisible();
+  // Only the first micro-guide is unlocked before passing it.
+  await expect(modal.locator('.lesson-row a:visible')).toHaveCount(1);
   await page.keyboard.press('Escape');
-  await expect(drawer).toBeHidden();
+  await expect(modal).toBeHidden();
   await expect(trigger).toBeFocused();
 
+  // Completing the first micro-guide unlocks the next one.
+  await page.getByRole('checkbox').check();
   await trigger.click();
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await expect(drawer).toBeHidden();
-  await expect(trigger).toBeHidden();
-  const sidebar = page.getByRole('complementary');
-  await expect(sidebar.locator('a[aria-current="page"]')).toBeFocused();
-  await expect(sidebar.locator('progress')).toHaveAttribute('value', '1');
+  await expect(modal.locator('progress')).toHaveAttribute('value', '1');
+  await expect(modal.locator('.lesson-row a:visible')).toHaveCount(2);
+  await expect(modal.locator('.curriculum-modal-footer a[href$="#curriculum"]')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(modal).toBeHidden();
 });
 
 test('home cards and the guided sequence work with the keyboard and without JavaScript', async ({ browser, baseURL }) => {
