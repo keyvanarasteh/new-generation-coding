@@ -67,7 +67,8 @@ npm run dev
 For a production preview under the GitHub Pages base path:
 
 ```sh
-SITE_BASE=/new-generation-coding/ npm run build
+export SITE_BASE=/new-generation-coding/
+npm run build
 npm run preview
 ```
 
