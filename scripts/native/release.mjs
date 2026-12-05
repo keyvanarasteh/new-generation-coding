@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 const config = JSON.parse(readFileSync('src-tauri/tauri.conf.json', 'utf8'));
@@ -51,6 +51,16 @@ switch (command) {
     }
     break;
   }
+  case 'check-promotion': {
+    if (!target) break;
+    const previous = /^native-v(\d+\.\d+\.\d+)$/.exec(target);
+    if (!previous) throw new Error(`The current latest release is not a native release: ${target}.`);
+    const parts = (version) => version.split('.').map(Number);
+    const current = parts(config.version);
+    const comparison = parts(previous[1]).map((value, index) => current[index] - value).find(Boolean);
+    if (comparison === undefined || comparison < 0) throw new Error(`Version must be newer than ${target}.`);
+    break;
+  }
   case 'desktop-config': {
     const publicKey = process.env.TAURI_UPDATER_PUBLIC_KEY?.trim();
     if (!publicKey || !process.env.TAURI_SIGNING_PRIVATE_KEY) throw new Error('Configure the Tauri signing key pair.');
@@ -92,13 +102,14 @@ switch (command) {
       const asset = `${prefix}-${name}`;
       const signature = readFileSync(join(folder, asset + '.sig'), 'utf8').trim();
       if (!signature) throw new Error(`Missing updater signature for ${platform}.`);
-      readFileSync(join(folder, asset));
+      if (!statSync(join(folder, asset)).size) throw new Error(`Empty update artifact for ${platform}.`);
       platforms[platform] = { signature, url: `${server}/${repository}/releases/download/${expectedTag}/${asset}` };
     }
     const expected = [...Object.values(desktop).flatMap((items) => items.map(([, name]) => name)),
       'Android.apk', 'Android.aab', 'iOS.ipa'];
+    const stagedAssets = new Set(files(folder).map((file) => basename(file)));
     for (const name of expected) {
-      if (!files(folder).some((file) => basename(file) === `${prefix}-${name}`)) {
+      if (!stagedAssets.has(`${prefix}-${name}`)) {
         throw new Error(`Missing release asset ${name}.`);
       }
     }
