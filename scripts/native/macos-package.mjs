@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -55,7 +55,13 @@ export function verifyMacPackage(path, expected) {
     const apps = readdirSync(expanded, { recursive: true })
       .filter((entry) => /(^|\/)Payload\/(Applications\/)?[^/]+\.app$/.test(entry));
     if (apps.length !== 1) throw new Error('Expected exactly one app in the installer package.');
-    return verifyMacApp(join(expanded, apps[0]), expected);
+    const app = join(expanded, apps[0]);
+    // codesign prints the certificate chain on stderr.
+    const details = spawnSync('codesign', ['-dvv', app], { encoding: 'utf8' }).stderr ?? '';
+    if (!/^Authority=(Apple Distribution|3rd Party Mac Developer Application): /m.test(details)) {
+      throw new Error('The app is not signed with a Mac App Store distribution certificate.');
+    }
+    return verifyMacApp(app, expected);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

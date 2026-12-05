@@ -33,6 +33,8 @@ gh workflow run testflight.yml --ref native-v0.1.3 -f operation=publish
 gh workflow run testflight.yml --ref native-v0.1.3 -f operation=distribute -f build_number=31
 ```
 
+The table names the iOS IPA; with `platform=macos` the same operations use the macOS package and macOS builds.
+
 | Operation | Result |
 | --- | --- |
 | `status` | Shows matching iOS build numbers, processing, expiry, encryption metadata, and available tester groups. |
@@ -41,7 +43,7 @@ gh workflow run testflight.yml --ref native-v0.1.3 -f operation=distribute -f bu
 | `distribute` | Waits for an existing build, fills missing notes, assigns selected groups, and submits external Beta App Review when enabled. Use this after an interrupted handoff. |
 | `publish` | Validates the IPA identity and release checksum, uploads if Apple lacks the exact build, waits for processing, and runs distribution. |
 
-Choose the exact build number from **status** when a marketing version has multiple builds. A failed, invalid, or expired build requires a new build number. A processing timeout can be retried with **distribute** while Apple finishes. Each run attaches a `testflight-report` artifact with the selected version, upload result, and handoff status. Successful upload and Beta App Review approval are separate App Store Connect states.
+Choose the exact build number from **status** when a marketing version has multiple builds. A failed, invalid, or expired build requires a new build number. A processing timeout can be retried with **distribute** while Apple finishes. Each run attaches a `testflight-report-ios` or `testflight-report-macos` artifact with the selected version, upload result, and handoff status. Successful upload and Beta App Review approval are separate App Store Connect states.
 
 ## macOS delivery
 
@@ -69,4 +71,4 @@ The Apple Distribution certificate, installer certificate, and profile expire in
 gh workflow run testflight.yml --ref native-v0.1.4 -f platform=macos -f operation=status
 ```
 
-A release tag must contain the macOS publisher. If a run fails after the package was attached, re-running the job reuses that package. Apple build numbers come from the Native apps run number.
+A release tag must contain the macOS publisher. Recover with **Re-run failed jobs**; re-running every job of an already published release skips store delivery. If a run fails after the package was attached, re-running the job reuses that package. Apple build numbers come from the Native apps run number.
