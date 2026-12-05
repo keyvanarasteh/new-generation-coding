@@ -275,7 +275,8 @@ jobs:
       - name: Build an Apple silicon simulator app
         if: github.ref_type != 'tag'
         run: |
-          npm run tauri -- ios build --ci --debug --target aarch64-sim --no-sign
+          # Optimized like the store build, so the privacy manifest check sees the same imports.
+          npm run tauri -- ios build --ci --target aarch64-sim --no-sign
           app=$(find src-tauri/gen/apple -type d -name '*.app' -path '*/arm64-sim/*' -print -quit)
           if [[ -z "$app" ]]; then
             app=$(find src-tauri/gen/apple -type d -name '*.app' ! -path '*.xcarchive/*' -print -quit)
@@ -300,6 +301,8 @@ jobs:
           ios_config=$(jq -cn --arg build "$GITHUB_RUN_NUMBER" '{bundle:{iOS:{bundleVersion:$build}}}')
           npm run tauri -- ios build --ci --target aarch64 --export-method app-store-connect --config "$ios_config"
           node scripts/native/release.mjs stage-ios
+          unzip -q native-artifacts/*.ipa -d "$RUNNER_TEMP/ipa"
+          bash scripts/native/check-privacy-manifest.sh "$RUNNER_TEMP"/ipa/Payload/*.app
       - uses: actions/upload-artifact@v4
         with:
           name: native-ios
