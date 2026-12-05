@@ -76,7 +76,7 @@ export const legalDocuments: Record<LegalSlug, Record<Locale, Document>> = {
       title: 'Cookies and browser storage',
       description: 'Progress, the offline cache, and diagnostic preferences.',
       sections: [
-        ['What this course stores', 'Browser storage keeps completed lessons, your chosen color mode, any analytics choice, and, if enabled, the diagnostic preference and one draft. Session storage records that the launch screen was shown in the tab. The service worker caches the published course and its assets for offline reading.'],
+        ['What this course stores', 'Browser storage keeps completed lessons, your chosen course language and color mode, any analytics choice, and, if enabled, the diagnostic preference and one draft. Session storage records that the launch screen was shown in the tab. The service worker caches the published course and its assets for offline reading.'],
         ['Analytics cookies', 'When analytics is available and you allow it, Google Analytics can set first-party course cookies named ngcga_ga and ngcga_ga_… to measure visits and sessions. Turning analytics off in Settings stops future measurement and removes those cookies where the browser allows it.'],
         ['Clear saved data', 'Turning off diagnostics in Settings removes the local diagnostic draft. Clearing site data in your browser removes progress, preferences, and cached lessons for that site. GitHub and external sites can have their own storage practices.'],
       ],
@@ -85,7 +85,7 @@ export const legalDocuments: Record<LegalSlug, Record<Locale, Document>> = {
       title: 'Çerezler ve tarayıcı deposu',
       description: 'İlerleme, çevrimdışı önbellek ve tanılama tercihleri.',
       sections: [
-        ['Dersin sakladığı veriler', 'Tarayıcı deposunda tamamlanan dersler, seçilen renk modu, varsa analitik tercihi ve açılırsa tanılama tercihi ile bir taslak tutulur. Oturum deposu açılış ekranının sekmede gösterildiğini hatırlar. Servis çalışanı yayımlanan dersi ve dosyalarını çevrimdışı erişim için önbelleğe alır.'],
+        ['Dersin sakladığı veriler', 'Tarayıcı deposunda tamamlanan dersler, seçilen kurs dili ve renk modu, varsa analitik tercihi ve açılırsa tanılama tercihi ile bir taslak tutulur. Oturum deposu açılış ekranının sekmede gösterildiğini hatırlar. Servis çalışanı yayımlanan dersi ve dosyalarını çevrimdışı erişim için önbelleğe alır.'],
         ['Analitik çerezleri', 'Analitik kullanılabilir durumdaysa ve izin verirsen Google Analytics, ziyaretleri ve oturumları ölçmek için ngcga_ga ve ngcga_ga_… adlı birinci taraf ders çerezlerini oluşturabilir. Ayarlar’dan analitiği kapatmak sonraki ölçümleri durdurur ve tarayıcı izin veriyorsa bu çerezleri siler.'],
         ['Kayıtlı verileri silme', 'Ayarlar’dan tanılamayı kapatmak yerel taslağı siler. Tarayıcıdan site verilerini temizlemek ilerlemeyi, tercihleri ve önbellekteki dersleri kaldırır. GitHub ve harici siteler farklı yöntemler kullanabilir.'],
       ],
@@ -94,7 +94,7 @@ export const legalDocuments: Record<LegalSlug, Record<Locale, Document>> = {
       title: 'کوکی و فضای ذخیره‌سازی مرورگر',
       description: 'پیشرفت، حافظهٔ آفلاین و تنظیمات عیب‌یابی.',
       sections: [
-        ['دوره چه چیزی ذخیره می‌کند', 'فضای مرورگر درس‌های تکمیل‌شده، حالت رنگ انتخابی، انتخاب آمار بازدید و در صورت فعال‌سازی، تنظیم عیب‌یابی و یک پیش‌نویس را نگه می‌دارد. فضای نشست نمایش صفحهٔ شروع در زبانه را ثبت می‌کند. سرویس‌ورکر دوره و فایل‌های منتشرشده را برای دسترسی آفلاین ذخیره می‌کند.'],
+        ['دوره چه چیزی ذخیره می‌کند', 'فضای مرورگر درس‌های تکمیل‌شده، زبان و حالت رنگ انتخابی دوره، انتخاب آمار بازدید و در صورت فعال‌سازی، تنظیم عیب‌یابی و یک پیش‌نویس را نگه می‌دارد. فضای نشست نمایش صفحهٔ شروع در زبانه را ثبت می‌کند. سرویس‌ورکر دوره و فایل‌های منتشرشده را برای دسترسی آفلاین ذخیره می‌کند.'],
         ['کوکی‌های آمار بازدید', 'اگر آمار بازدید در دسترس باشد و اجازه بدهی، گوگل آنالیتیکس می‌تواند برای اندازه‌گیری بازدیدها و نشست‌ها کوکی‌های متعلق به همین سایت را با نام‌های ngcga_ga و ngcga_ga_… تنظیم کند. خاموش کردن آمار بازدید در تنظیمات اندازه‌گیری‌های بعدی را متوقف می‌کند و اگر مرورگر اجازه بدهد این کوکی‌ها را پاک می‌کند.'],
         ['پاک کردن داده‌های ذخیره‌شده', 'خاموش کردن عیب‌یابی در تنظیمات پیش‌نویس محلی را حذف می‌کند. پاک کردن داده‌های سایت در مرورگر، پیشرفت، تنظیمات و درس‌های آفلاین را برمی‌دارد. گیت‌هاب و سایت‌های بیرونی ممکن است روش‌های ذخیره‌سازی خودشان را داشته باشند.'],
       ],

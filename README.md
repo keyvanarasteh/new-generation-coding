@@ -53,7 +53,8 @@ Each guide teaches one skill through a scenario, a prediction, a worked example,
 - Search the curriculum or resume at your first unfinished lesson. Progress stays in your browser and carries across the three languages.
 - Compare outcomes, sort cards, place steps in order, and trace changes in state. Keyboard controls, reduced motion, and text explanations are available.
 - Install the course from **Install and offline access** in the footer. Once the site reports that the lessons are ready, the three curricula, activities, exams, and downloadable fixture files are available offline.
-- Choose System, Light, or Dark in **Settings → Appearance**. Persian uses right-to-left layout and self-hosted Vazirmatn.
+- The course opens in your device language when it is English, Turkish, or Persian. To choose another, use **Settings → Language**.
+- Choose System, Light, or Dark in **Settings → Appearance**. Text uses your platform’s system font and type scale: SF with Apple’s text styles and Dynamic Type on iPhone, iPad, and Mac, and Roboto with Material 3 type roles on Android. Persian uses right-to-left layout and self-hosted Vazirmatn.
 
 ## Native apps
 
@@ -118,7 +119,7 @@ For each step, record whether the learner completed it unaided, which hint they 
 
 ### Feedback, optional diagnostics, and legal notices
 
-The site menu and footer link to localized feedback, settings, and legal pages. The menu opens from the left in English and Turkish and from the right in Persian. In **Settings → Appearance**, choose **System**, **Light**, or **Dark**. The course saves an explicit choice in this browser and applies it across languages and offline pages. The feedback form sends submissions to administrators using `POST https://qrofessor.com/api/public-feedback`. Core API can forward submissions to administrators via Telegram. It collects no contact fields or attachments. To contact the maintainer privately, use the email link on the feedback or privacy page.
+The site menu and footer link to localized feedback, settings, and legal pages. The menu opens from the left in English and Turkish and from the right in Persian. In **Settings → Language**, choose **Device language**, **English**, **Türkçe**, or **فارسی**. With Device language, the course root opens the matching translation. Links to a specific translation open as shared. An explicit choice opens every page in that language. In **Settings → Appearance**, choose **System**, **Light**, or **Dark**. The course saves explicit choices in this browser and applies them across languages and offline pages. The feedback form sends submissions to administrators using `POST https://qrofessor.com/api/public-feedback`. Core API can forward submissions to administrators via Telegram. It collects no contact fields or attachments. To contact the maintainer privately, use the email link on the feedback or privacy page.
 
 Settings can capture one sanitized browser diagnostic locally. Capture starts off. After inspection, the learner can delete the draft or explicitly submit it to `POST https://qrofessor.com/api/telemetry/ingest`. Reports use a stable random request ID for retries. Neither submission path uses credentials, performs a background upload, or uploads raw error messages, stacks, or unrelated browser data. The service worker caches support and legal pages and leaves submissions on the network.
 
