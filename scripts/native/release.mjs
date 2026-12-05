@@ -1,4 +1,5 @@
-import { copyFileSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { copyFileSync, createReadStream, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 const config = JSON.parse(readFileSync('src-tauri/tauri.conf.json', 'utf8'));
@@ -90,8 +91,26 @@ switch (command) {
   }
   case 'stage-android': {
     const candidates = files('src-tauri/gen/android/app/build/outputs');
-    copyOne(candidates, process.env.GITHUB_REF_TYPE === 'tag' ? '-release.apk' : '-debug.apk', 'Android.apk');
-    if (process.env.GITHUB_REF_TYPE === 'tag') copyOne(candidates, '.aab', 'Android.aab');
+    const release = process.env.GITHUB_REF_TYPE === 'tag';
+    copyOne(candidates, release ? '-release.apk' : '-debug.apk', 'Android.apk');
+    if (release) {
+      copyOne(candidates, '.aab', 'Android.aab');
+      const { GITHUB_SERVER_URL: server, GITHUB_REPOSITORY: repository } = process.env;
+      if (!server || !repository) throw new Error('GitHub release origin is missing.');
+      const asset = `${prefix}-Android.apk`;
+      const apk = join('native-artifacts', asset);
+      const checksum = createHash('sha256');
+      for await (const block of createReadStream(apk)) checksum.update(block);
+      const metadata = {
+        schemaVersion: 1,
+        version: config.version,
+        packageName: config.identifier,
+        url: `${server}/${repository}/releases/download/${expectedTag}/${asset}`,
+        sha256: checksum.digest('hex'),
+        size: statSync(apk).size,
+      };
+      writeFileSync('native-artifacts/android-update.json', JSON.stringify(metadata, null, 2) + '\n');
+    }
     break;
   }
   case 'stage-ios':
@@ -110,8 +129,9 @@ switch (command) {
     const expected = [...Object.values(desktop).flatMap((items) => items.map(([, name]) => name)),
       'Android.apk', 'Android.aab', 'iOS.ipa'];
     const stagedAssets = new Set(files(folder).map((file) => basename(file)));
-    for (const name of expected) {
-      if (!stagedAssets.has(`${prefix}-${name}`)) {
+    const required = [...expected.map((name) => `${prefix}-${name}`), 'android-update.json', 'android-update.json.sig'];
+    for (const name of required) {
+      if (!stagedAssets.has(name)) {
         throw new Error(`Missing release asset ${name}.`);
       }
     }

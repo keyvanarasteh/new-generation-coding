@@ -217,6 +217,14 @@ jobs:
           node scripts/native/android-signing.mjs
           npm run tauri -- android build --ci --apk --aab
       - run: node scripts/native/release.mjs stage-android
+      - name: Sign Android update metadata
+        if: github.ref_type == 'tag'
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          version=$(jq -er .version src-tauri/tauri.conf.json)
+          npm run tauri -- signer sign --app-version "$version" native-artifacts/android-update.json
       - uses: actions/upload-artifact@v4
         with:
           name: native-android
