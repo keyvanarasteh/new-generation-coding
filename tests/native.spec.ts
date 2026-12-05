@@ -35,3 +35,46 @@ test('native build opens the bundled JSON fixture within a lesson', async ({ pag
     element.value.slice(element.selectionStart, element.selectionEnd),
   )).toBe(await field.inputValue());
 });
+
+test('desktop update checks resume on reconnect and reuse a recent result', async ({ page }) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'onLine', {
+      configurable: true,
+      get: () => sessionStorage.getItem('test-online') === 'yes',
+    });
+    const signalled = window as typeof window & { isTauri: boolean; __TAURI_INTERNALS__: unknown };
+    signalled.isTauri = true;
+    signalled.__TAURI_INTERNALS__ = {
+      invoke: async (command: string) => {
+        if (command === 'native_info') return { version: '0.1.0', platform: 'windows', updater: true };
+        if (command === 'plugin:updater|check') {
+          const requests = Number(sessionStorage.getItem('test-update-checks'));
+          sessionStorage.setItem('test-update-checks', String(requests + 1));
+          return { rid: 1, currentVersion: '0.1.0', version: '0.2.0', rawJson: {} };
+        }
+        if (command === 'plugin:resources|close') return;
+        throw new Error(`Unexpected native command ${command}`);
+      },
+    };
+  });
+  const checks = () => page.evaluate(() => Number(sessionStorage.getItem('test-update-checks')));
+
+  await page.goto('/');
+  await expect(page.locator('[data-native-notice]')).toBeHidden();
+  expect(await checks()).toBe(0);
+
+  await page.evaluate(() => {
+    sessionStorage.setItem('test-online', 'yes');
+    dispatchEvent(new Event('online'));
+  });
+  await expect(page.locator('[data-native-notice]')).toBeVisible();
+  expect(await checks()).toBe(1);
+
+  await page.goto('/tr/learn/first-decision/');
+  await expect(page.locator('[data-native-notice]')).toBeVisible();
+  expect(await checks()).toBe(1);
+
+  await page.clock.fastForward(6 * 60 * 60 * 1000);
+  await expect.poll(checks).toBe(2);
+});

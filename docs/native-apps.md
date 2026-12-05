@@ -14,7 +14,7 @@ The Tauri 2 apps reuse the static Astro course on macOS, Windows, Linux, iOS, an
 | Android 7+ | Signed universal APK and Play AAB | Play installs updates for store users. APK users install the next APK signed with the same key. |
 | iOS 14+ | Signed App Store Connect IPA | Install and update through TestFlight or the App Store. The IPA is an upload artifact for Apple distribution. |
 
-The desktop app checks GitHub for an available version in the background on startup. Installing a signed update requires the learner to choose **Install and restart**. Prefer the matching architecture and use the same package channel for updates. A developer or CI build without the release key shows updates as unavailable.
+The desktop app checks GitHub on startup, when the connection returns, and periodically while an app window is open. Installing a signed update requires the learner to choose **Install and restart**. Prefer the matching architecture and use the same package channel for updates. A developer or CI build without the release key shows updates as unavailable.
 
 ## Set up GitHub release signing
 
