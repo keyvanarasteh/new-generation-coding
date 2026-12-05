@@ -66,8 +66,8 @@
   --highlight-ink: #1e2a20;
   --notice-surface: var(--warning-surface);
   --notice-ink: var(--warning);
-  --header-fallback: calc(4.1rem + env(safe-area-inset-top));
-  --header-clearance: calc(var(--header-height, var(--header-fallback)) + .65rem);
+  --header-fallback: calc(3.15rem + env(safe-area-inset-top));
+  --header-clearance: calc(var(--header-height, var(--header-fallback)) + .5rem);
   --mobile-nav-height: 4rem;
   --bottom-clearance: calc(var(--bottom-bar-height, calc(var(--mobile-nav-height) + env(safe-area-inset-bottom))) + 1.5rem);
   --button: light-dark(#17402f, #a8e0c0);
@@ -253,18 +253,24 @@ h2 + p, h3 + p { margin-block-start: .8rem; }
 .header-content {
   display: flex;
   align-items: center;
-  gap: .5rem 1.2rem;
-  min-block-size: 4rem;
-  padding-block: .4rem;
+  gap: .4rem .85rem;
+  min-block-size: 3rem;
+  padding-block: .22rem;
 }
 .brand, nav a, .primary-link, .header-curriculum {
   display: inline-flex;
   align-items: center;
-  min-block-size: 2.75rem;
+  min-block-size: 2.35rem;
   text-decoration: none;
 }
-.brand { gap: .55rem; font-size: var(--text-headline); font-weight: var(--weight-strong); line-height: 1.25; }
-.brand img { flex: none; }
+.brand {
+  justify-content: center;
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  border-radius: .6rem;
+}
+.brand:hover { background: var(--soft); }
+.brand img { flex: none; inline-size: 1.75rem; block-size: 1.75rem; }
 .header-nav {
   display: flex;
   align-items: center;
@@ -283,7 +289,12 @@ h2 + p, h3 + p { margin-block-start: .8rem; }
   color: var(--accent);
 }
 .header-curriculum:hover { background: var(--soft); }
-.header-tools { display: flex; align-items: center; gap: .5rem; margin-inline-start: auto; }
+.header-tools { display: flex; align-items: center; gap: .4rem; margin-inline-start: auto; }
+.header-tools .icon-button {
+  inline-size: 2.35rem;
+  min-block-size: 2.35rem;
+  border-radius: .6rem;
+}
 nav { display: flex; flex-wrap: wrap; gap: .25rem; }
 nav a { padding-inline: .62rem; color: var(--muted); border-radius: .65rem; }
 nav a:hover, nav a[aria-current] {
@@ -748,26 +759,26 @@ html:has(.side-drawer[open], .curriculum-modal[open]) { overflow: hidden; }
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: .35rem;
-  padding: .6rem .75rem max(.75rem, env(safe-area-inset-bottom));
+  gap: .5rem;
+  padding: .7rem .85rem max(.85rem, env(safe-area-inset-bottom));
   border-block-start: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
 }
 .drawer-utility-button {
   position: relative;
   display: inline-grid;
   place-items: center;
-  inline-size: 2.35rem;
-  block-size: 2.35rem;
-  min-block-size: 2.35rem;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  min-block-size: 2.75rem;
   padding: 0;
-  border-radius: .6rem;
+  border-radius: .7rem;
   color: var(--muted);
-  background: transparent;
+  background: color-mix(in srgb, var(--soft) 55%, transparent);
   text-decoration: none;
 }
 .drawer-utility-button .ui-icon {
-  inline-size: 1.05rem;
-  block-size: 1.05rem;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
 }
 .drawer-utility-button:hover {
   color: var(--ink);
@@ -847,19 +858,34 @@ html:has(.side-drawer[open], .curriculum-modal[open]) { overflow: hidden; }
   backdrop-filter: saturate(140%) blur(18px);
   -webkit-backdrop-filter: saturate(140%) blur(18px);
 }
+.curriculum-modal-close {
+  position: absolute;
+  inset-block-start: .6rem;
+  inset-inline-end: .6rem;
+  z-index: 2;
+  margin: 0;
+}
+.curriculum-modal-close .icon-button {
+  inline-size: 2.2rem;
+  min-block-size: 2.2rem;
+  border-radius: .6rem;
+  border-color: color-mix(in srgb, var(--line) 80%, transparent);
+}
 .curriculum-modal-body {
   flex: 1 1 auto;
   overflow: auto;
   overscroll-behavior: contain;
-  padding: .75rem 1rem;
+  padding: .9rem 1rem 1rem;
   scroll-padding-block: .5rem;
+}
+.curriculum-modal-body .curriculum-intro {
+  padding-inline-end: 2.75rem;
 }
 .curriculum-modal-body .curriculum { padding: 0; border: 0; }
 .curriculum-modal-body .curriculum-intro h2 { display: none; }
-.curriculum-modal-footer {
-  flex: none;
-  padding: .5rem 1rem;
-  border-block-start: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+.topic-list summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .lesson-contents #curriculum-title { font-size: var(--text-headline); line-height: 1.3; }
 .lesson-contents .lesson-row a[aria-current="page"] { color: var(--accent); font-weight: var(--weight-strong); }

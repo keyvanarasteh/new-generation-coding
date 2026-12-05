@@ -85,9 +85,8 @@ const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? local
     <a class="skip-link" href="#main">{copy.skip}</a>
     <header class="site-header">
       <div class="frame header-content">
-        <a class="brand" href={homePath(locale)}>
-          <img src={`${base}/favicon.svg`} alt="" width="32" height="32" />
-          {copy.brand}
+        <a class="brand" href={homePath(locale)} aria-label={copy.brand}>
+          <img src={`${base}/favicon.svg`} alt="" width="28" height="28" />
         </a>
         <nav class="header-nav" aria-label={support.navigation}>
           <a class="header-curriculum" href={`${homePath(locale)}#curriculum`}>

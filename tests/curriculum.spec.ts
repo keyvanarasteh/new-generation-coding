@@ -184,7 +184,6 @@ test('lesson curriculum opens as a modal overlay and unlocks micro-guides progre
   await trigger.click();
   await expect(modal.locator('progress')).toHaveAttribute('value', '1');
   await expect(modal.locator('.lesson-row a:visible')).toHaveCount(2);
-  await expect(modal.locator('.curriculum-modal-footer a[href$="#curriculum"]')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(modal).toBeHidden();
 });
