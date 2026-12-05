@@ -56,7 +56,11 @@ test('keyboard sorting updates bins and progress survives a language change', as
   await expect(dashboard.locator('progress')).toHaveAttribute('value', '1');
   await page.reload();
   await expect(page.getByRole('checkbox')).toBeChecked();
-  await page.getByRole('link', { name: 'فارسی' }).click();
+  const settings = await context.newPage();
+  await settings.goto('settings/');
+  await settings.getByLabel('Course language').selectOption('fa');
+  await expect(settings).toHaveURL(/\/fa\/settings\/$/);
+  await page.reload();
   await expect(page).toHaveURL(/\/fa\/learn\/name-inputs-outputs\/$/);
   await expect(page.getByRole('checkbox')).toBeChecked();
   await page.getByRole('checkbox').uncheck();

@@ -55,7 +55,7 @@ const titleId = `assessment-${assessment.id}`;
 <style>
   .assessment-question { min-inline-size: 0; padding: 0; margin: 1rem 0 0; border: 0; }
   .assessment-question + .assessment-question { margin-block-start: 1.4rem; }
-  legend { margin-block-end: .45rem; padding: 0; font-weight: 700; }
+  legend { margin-block-end: .45rem; padding: 0; font-weight: var(--weight-strong); }
   .assessment-option {
     display: flex;
     align-items: center;
@@ -71,5 +71,5 @@ const titleId = `assessment-${assessment.id}`;
   .assessment-option:has(:checked) { border-color: var(--accent); background: var(--soft); }
   .assessment-option input { accent-color: var(--accent); flex: none; }
   .assessment .contents-button { margin-block-start: .8rem; }
-  [data-assessment-score]:not(:empty) { margin-block-start: .5rem; font-weight: 700; }
+  [data-assessment-score]:not(:empty) { margin-block-start: .5rem; font-weight: var(--weight-strong); }
 </style>

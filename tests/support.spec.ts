@@ -18,6 +18,70 @@ async function respond(route: Route, status: number) {
   });
 }
 
+test.describe('on a Turkish device', () => {
+  test.use({ locale: 'tr-TR' });
+
+  test('the entry page follows the device language until a course language is chosen', async ({ page }) => {
+    await page.goto('./');
+    await expect(page).toHaveURL(/\/tr\/$/);
+    await expect(page.locator('.site-header [hreflang]')).toHaveCount(0);
+
+    await page.goto('learn/first-decision/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+    await page.goto('tr/settings/');
+    const language = page.getByLabel('Kurs dili');
+    await expect(language).toHaveValue('system');
+    await language.selectOption('en');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page).not.toHaveURL(/\/tr\//);
+
+    await page.goto('tr/learn/first-decision/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page).not.toHaveURL(/\/tr\//);
+    await expect(page).toHaveURL(/\/learn\/first-decision\/$/);
+    await page.goto('./');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+    await page.goto('settings/');
+    await expect(page.getByLabel('Course language')).toHaveValue('en');
+    await page.getByLabel('Course language').selectOption('system');
+    await expect(page).toHaveURL(/\/tr\/settings\/$/);
+  });
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('settings links to each course language', async ({ page }) => {
+    await page.goto('fa/settings/');
+    const languages = page.getByRole('navigation', { name: 'زبان' });
+    await expect(languages.getByRole('link')).toHaveCount(3);
+    await languages.getByRole('link', { name: 'Türkçe' }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+    await expect(page).toHaveURL(/\/tr\/settings\/$/);
+  });
+});
+
+for (const [platform, userAgent, body, titleWeight] of [
+  ['ios', 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148', '17px', '700'],
+  ['android', 'Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Mobile Safari/537.36', '16px', '400'],
+] as const) {
+  test.describe(`on ${platform}`, () => {
+    test.use({ userAgent });
+
+    test('pages use the platform type scale', async ({ page }) => {
+      await page.goto('settings/');
+      await expect(page.locator('html')).toHaveAttribute('data-platform', platform);
+      await expect(page.locator('body')).toHaveCSS('font-size', body);
+      await expect(page.locator('h1')).toHaveCSS('font-weight', titleWeight);
+      await page.goto('fa/settings/');
+      await expect(page.locator('body')).toHaveCSS('letter-spacing', 'normal');
+      expect(await page.locator('body').evaluate((element) => getComputedStyle(element).fontFamily)).toMatch(/^Vazirmatn/);
+    });
+  });
+}
+
 test('appearance follows the system unless a course preference is saved', async ({ page, context }) => {
   const canvas = page.locator('html');
   const override = page.locator('[data-theme-override]');

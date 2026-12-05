@@ -9,5 +9,14 @@
 <dict>
   <key>ITSAppUsesNonExemptEncryption</key>
   <false/>
+  <!-- WKWebView reports only these localizations in navigator.languages. Keep them in sync with the course locales. -->
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+  <key>CFBundleLocalizations</key>
+  <array>
+    <string>en</string>
+    <string>tr</string>
+    <string>fa</string>
+  </array>
 </dict>
 </plist>

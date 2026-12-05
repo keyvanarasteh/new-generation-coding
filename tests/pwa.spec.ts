@@ -93,7 +93,8 @@ test('unvisited lessons open offline with activities and localized fallback', as
   await page.getByRole('checkbox').check();
   await page.reload();
   await expect(page.getByRole('checkbox')).toBeChecked();
-  await page.getByRole('link', { name: 'Türkçe' }).click();
+  await page.goto('tr/learn/test-boundaries/?offline-test=1');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
   await expect(page.getByRole('checkbox')).toBeChecked();
   const result = await page.goto('tr/learn/route-not-in-the-release/');
   expect(result?.status()).toBe(503);

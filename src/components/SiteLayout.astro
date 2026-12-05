@@ -28,6 +28,8 @@ const localePath = (language: Locale) => `${homePath(language)}${path}`;
 const languages = Object.keys(locales) as Locale[];
 const localizedUrl = (language: Locale) =>
   Astro.site ? new URL(localePath(language), Astro.site).href : localePath(language);
+const languagePages = Object.fromEntries(languages.map((language) => [language, localePath(language)]));
+const languageKey = `ngc-language:${base}/`;
 const native = import.meta.env.PUBLIC_NATIVE_APP === '1';
 const nativeAnalyticsPath = native && (!path || path.startsWith('learn/')) ? localePath(locale) : undefined;
 const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? localizedUrl(locale) : undefined;
@@ -37,6 +39,40 @@ const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? local
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline define:vars={{ locale, path, languagePages, languageKey }}>
+      const root = document.documentElement;
+      const agent = navigator.userAgent;
+      const touchMac = /Macintosh/.test(agent) && navigator.maxTouchPoints > 1;
+      const platform = /Android/i.test(agent) ? 'android'
+        : /iPhone|iPad|iPod/.test(agent) || touchMac ? 'ios'
+        : /Macintosh|Mac OS X/.test(agent) ? 'macos' : '';
+      if (platform) root.dataset.platform = platform;
+
+      const supported = (value) => Object.keys(languagePages).includes(value);
+      const aliases = { pes: 'fa', prs: 'fa' };
+      const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
+      const device = preferred
+        .map((tag) => String(tag).toLowerCase().split(/[-_]/)[0])
+        .map((primary) => aliases[primary] ?? primary)
+        .find(supported) ?? 'en';
+      root.dataset.deviceLanguage = device;
+
+      let choice = null;
+      try {
+        choice = localStorage.getItem(languageKey);
+      } catch {
+        // Without storage, the device language applies on the entry page only.
+      }
+      let referrerOrigin = '';
+      try {
+        referrerOrigin = document.referrer ? new URL(document.referrer).origin : '';
+      } catch {
+        // An unreadable referrer counts as an external visit.
+      }
+      const entry = locale === 'en' && path === '' && referrerOrigin !== location.origin;
+      const target = supported(choice) ? choice : entry ? device : locale;
+      if (target !== locale) location.replace(languagePages[target] + location.search + location.hash);
+    </script>
     <meta name="description" content={description ?? copy.description} />
     <meta name="color-scheme" content="light dark" />
     <PwaHead locale={locale} base={base} />
@@ -59,15 +95,6 @@ const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? local
         </a>
         <div class="header-tools">
           <SiteNavigation locale={locale} home={homePath(locale)} path={path} />
-          <nav class="language-nav" aria-label={copy.language}>
-            <Icon name="globe" />
-            {languages.map((language) => (
-              <a href={localePath(language)} lang={language} dir={locales[language].direction}
-                hreflang={language} aria-current={language === locale ? 'page' : undefined}>
-                {locales[language].label}
-              </a>
-            ))}
-          </nav>
         </div>
       </div>
       {native ? <NativeUpdateNotice locale={locale} home={homePath(locale)} /> : import.meta.env.PROD && <PwaStatus locale={locale} />}
