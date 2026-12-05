@@ -20,6 +20,7 @@ for (const activity of document.querySelectorAll<HTMLElement>('[data-activity]')
 function setupComparison(activity: HTMLElement, outcome: HTMLElement) {
   const choices = [...activity.querySelectorAll<HTMLButtonElement>('[data-compare]')];
   const capacity = activity.querySelector<HTMLElement>('[data-capacity]');
+  const boundaries = activity.querySelector<HTMLOListElement>('[data-boundaries]');
   const rows = [...activity.querySelectorAll<HTMLTableRowElement>('[data-case-row]')];
 
   for (const [index, choice] of choices.entries()) {
@@ -28,6 +29,12 @@ function setupComparison(activity: HTMLElement, outcome: HTMLElement) {
       outcome.textContent = choice.dataset.compare!;
       for (const [rowIndex, row] of rows.entries()) row.toggleAttribute('data-selected', rowIndex === index);
       rows[index].cells[1].textContent = choice.dataset.compare!;
+      if (boundaries) {
+        for (const [position, boundary] of [...boundaries.children].entries()) {
+          boundary.toggleAttribute('data-selected', position === index);
+        }
+        boundaries.hidden = false;
+      }
       if (capacity) {
         const seats = capacity.querySelectorAll<HTMLElement>('[data-seat]');
         seats.forEach((seat, slot) => seat.toggleAttribute('data-free', slot < index));

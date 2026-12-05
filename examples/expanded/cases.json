@@ -8,7 +8,12 @@
       "first-function-python",
       "first-function-javascript",
       "first-function-go",
-      "handle-missing-or-invalid-input"
+      "handle-missing-or-invalid-input",
+      "handle-invalid-input-python",
+      "handle-invalid-input-javascript",
+      "handle-invalid-input-go",
+      "test-invalid-negative-and-wrong-type",
+      "verify-bug-fix-does-not-break-neighbors"
     ],
     "invalidInputPolicy": "freeSeats must be a non-negative integer (>= 0). Negative numbers or non-integers raise/return INVALID_FREE_SEATS.",
     "cases": [
@@ -68,7 +73,8 @@
     "lessonIds": [
       "define-valid-input-range",
       "first-decision",
-      "test-boundaries"
+      "test-boundaries",
+      "test-invalid-negative-and-wrong-type"
     ],
     "invalidInputPolicy": "score must be an integer in [0, 100]. Values below 0, above 100, or non-integers return INVALID_SCORE.",
     "cases": [
@@ -686,6 +692,917 @@
         },
         "expectedError": "INVALID_LENGTH",
         "reason": "Validate the lengths before counting."
+      },
+      {
+        "caseId": "qs-shifted",
+        "kind": "typical",
+        "input": {
+          "key": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answers": [
+            "C",
+            "A",
+            "B"
+          ]
+        },
+        "expected": 0,
+        "reason": "No letter matches at its own position.",
+        "catchesBug": "Catches ignoring index positions via includes()."
+      },
+      {
+        "caseId": "qs-all-correct",
+        "kind": "boundary",
+        "input": {
+          "key": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answers": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "expected": 3,
+        "reason": "All positions match for full score."
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-booking-with-permission",
+    "contractName": "canBookRoom(freeSeats, hasPermission)",
+    "lessonIds": [
+      "handle-missing-or-invalid-input",
+      "pair-positive-negative-examples",
+      "combine-and-or",
+      "trace-nested-decision",
+      "build-room-booking-checker",
+      "pass-multiple-inputs-to-function",
+      "boolean-and-or-python-js-go"
+    ],
+    "invalidInputPolicy": "freeSeats must be integer >= 0 and hasPermission must be boolean; otherwise return INVALID_BOOKING_INPUT.",
+    "cases": [
+      {
+        "caseId": "p1-ok",
+        "kind": "boundary",
+        "input": {
+          "freeSeats": 1,
+          "hasPermission": true
+        },
+        "expected": true,
+        "reason": "Last seat with permission granted must accept."
+      },
+      {
+        "caseId": "p1-zero-seats",
+        "kind": "boundary",
+        "input": {
+          "freeSeats": 0,
+          "hasPermission": true
+        },
+        "expected": false,
+        "reason": "No seats left even with permission must decline.",
+        "catchesBug": "Catches OR instead of AND."
+      },
+      {
+        "caseId": "p1-no-perm",
+        "kind": "typical",
+        "input": {
+          "freeSeats": 2,
+          "hasPermission": false
+        },
+        "expected": false,
+        "reason": "Permission denied must decline even when seats are open.",
+        "catchesBug": "Catches forgotten permission check."
+      },
+      {
+        "caseId": "p1-invalid-neg",
+        "kind": "invalid",
+        "input": {
+          "freeSeats": -2,
+          "hasPermission": true
+        },
+        "expectedError": "INVALID_BOOKING_INPUT",
+        "reason": "Negative seat count must trigger explicit error."
+      },
+      {
+        "caseId": "p1-invalid-perm-type",
+        "kind": "invalid",
+        "input": {
+          "freeSeats": 2,
+          "hasPermission": "yes"
+        },
+        "expectedError": "INVALID_BOOKING_INPUT",
+        "reason": "String permission must not be silently coerced to boolean."
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-threshold-comparison",
+    "contractName": "hasLabAccess(trainingHours)",
+    "lessonIds": [
+      "choose-inclusive-or-strict-threshold"
+    ],
+    "invalidInputPolicy": "trainingHours must be an integer >= 0; negative or non-integer inputs return INVALID_HOURS.",
+    "cases": [
+      {
+        "caseId": "th-below",
+        "kind": "boundary",
+        "input": {
+          "trainingHours": 3
+        },
+        "expected": false,
+        "reason": "One hour below the inclusive 4-hour minimum is declined."
+      },
+      {
+        "caseId": "th-exact",
+        "kind": "boundary",
+        "input": {
+          "trainingHours": 4
+        },
+        "expected": true,
+        "reason": "\"At least 4 hours\" includes 4 itself (>= 4).",
+        "catchesBug": "Catches strict > 4 off-by-one bug."
+      },
+      {
+        "caseId": "th-above",
+        "kind": "typical",
+        "input": {
+          "trainingHours": 6
+        },
+        "expected": true,
+        "reason": "Typical experienced student exceeds minimum hours."
+      },
+      {
+        "caseId": "th-invalid",
+        "kind": "invalid",
+        "input": {
+          "trainingHours": -1
+        },
+        "expectedError": "INVALID_HOURS",
+        "reason": "Negative hours are invalid."
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-grade-tier-order",
+    "contractName": "classifyBadge(score)",
+    "lessonIds": [
+      "order-multi-branch-decisions",
+      "simplify-redundant-branch"
+    ],
+    "invalidInputPolicy": "score must be an integer in [0, 100]; out-of-range or non-integer values return INVALID_SCORE.",
+    "cases": [
+      {
+        "caseId": "gt-distinction-92",
+        "kind": "typical",
+        "input": {
+          "score": 92
+        },
+        "expected": "Distinction",
+        "reason": "High score must hit >= 85 before >= 60.",
+        "catchesBug": "Catches shadowed >= 85 branch when >= 60 is checked first."
+      },
+      {
+        "caseId": "gt-distinction-85",
+        "kind": "boundary",
+        "input": {
+          "score": 85
+        },
+        "expected": "Distinction",
+        "reason": "Exact 85 boundary earns Distinction."
+      },
+      {
+        "caseId": "gt-pass-60",
+        "kind": "boundary",
+        "input": {
+          "score": 60
+        },
+        "expected": "Pass",
+        "reason": "Exact 60 boundary earns Pass."
+      },
+      {
+        "caseId": "gt-retry-59",
+        "kind": "boundary",
+        "input": {
+          "score": 59
+        },
+        "expected": "Try again",
+        "reason": "One point below 60 returns Try again."
+      },
+      {
+        "caseId": "gt-invalid-high",
+        "kind": "invalid",
+        "input": {
+          "score": 105
+        },
+        "expectedError": "INVALID_SCORE",
+        "reason": "Scores above 100 violate domain bounds."
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-list-filter-count",
+    "contractName": "countPassingScores(scores)",
+    "lessonIds": [
+      "handle-empty-list-safely",
+      "filter-matching-items-from-list",
+      "count-and-accumulate-across-list"
+    ],
+    "invalidInputPolicy": "scores must be an array of integers in [0, 100]; non-array or out-of-range item returns INVALID_SCORES_LIST.",
+    "cases": [
+      {
+        "caseId": "lfc-empty",
+        "kind": "boundary",
+        "input": {
+          "scores": []
+        },
+        "expected": 0,
+        "reason": "Empty list safely returns 0 with zero iterations."
+      },
+      {
+        "caseId": "lfc-single-pass",
+        "kind": "boundary",
+        "input": {
+          "scores": [
+            60
+          ]
+        },
+        "expected": 1,
+        "reason": "Single-item list at exact 60 threshold counts 1."
+      },
+      {
+        "caseId": "lfc-mixed",
+        "kind": "typical",
+        "input": {
+          "scores": [
+            45,
+            72,
+            60,
+            58
+          ]
+        },
+        "expected": 2,
+        "reason": "Counts 72 and 60 while skipping 45 and 58.",
+        "catchesBug": "Catches resetting counter inside the loop or using > 60."
+      },
+      {
+        "caseId": "lfc-invalid-item",
+        "kind": "invalid",
+        "input": {
+          "scores": [
+            70,
+            -5
+          ]
+        },
+        "expectedError": "INVALID_SCORES_LIST",
+        "reason": "Negative score inside list violates valid range."
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-map-lookup-default",
+    "contractName": "lookupRoomSeats(roomMap, roomId)",
+    "lessonIds": [
+      "handle-missing-key-with-default",
+      "map-lookup-across-languages"
+    ],
+    "invalidInputPolicy": "roomId must be a non-empty string; missing key returns \"UNKNOWN_ROOM\" (distinct from valid 0 seats).",
+    "cases": [
+      {
+        "caseId": "mld-open",
+        "kind": "typical",
+        "input": {
+          "roomMap": {
+            "Room-A": 2,
+            "Room-B": 0
+          },
+          "roomId": "Room-A"
+        },
+        "expected": 2,
+        "reason": "Known open room returns its integer seat count."
+      },
+      {
+        "caseId": "mld-zero",
+        "kind": "boundary",
+        "input": {
+          "roomMap": {
+            "Room-A": 2,
+            "Room-B": 0
+          },
+          "roomId": "Room-B"
+        },
+        "expected": 0,
+        "reason": "Known full room returns 0, NOT UNKNOWN_ROOM.",
+        "catchesBug": "Catches falsy fallback (roomMap[roomId] || \"UNKNOWN_ROOM\") which misclassifies 0."
+      },
+      {
+        "caseId": "mld-missing",
+        "kind": "boundary",
+        "input": {
+          "roomMap": {
+            "Room-A": 2,
+            "Room-B": 0
+          },
+          "roomId": "Room-Z"
+        },
+        "expected": "UNKNOWN_ROOM",
+        "reason": "Absent key returns explicit UNKNOWN_ROOM status."
+      },
+      {
+        "caseId": "mld-invalid-id",
+        "kind": "invalid",
+        "input": {
+          "roomMap": {
+            "Room-A": 2
+          },
+          "roomId": ""
+        },
+        "expectedError": "INVALID_ROOM_ID",
+        "reason": "Blank room ID is rejected explicitly."
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-list-count-cross-lang",
+    "contractName": "countOpenRooms(seatCounts)",
+    "lessonIds": [
+      "write-list-loop-python",
+      "write-list-loop-javascript",
+      "write-list-loop-go"
+    ],
+    "invalidInputPolicy": "seatCounts must be an array of integers >= 0; non-array or negative entries return INVALID_SEAT_LIST.",
+    "cases": [
+      {
+        "caseId": "lcc-empty",
+        "kind": "boundary",
+        "input": {
+          "seatCounts": []
+        },
+        "expected": 0,
+        "reason": "Empty list yields 0 open rooms."
+      },
+      {
+        "caseId": "lcc-single",
+        "kind": "boundary",
+        "input": {
+          "seatCounts": [
+            1
+          ]
+        },
+        "expected": 1,
+        "reason": "Single room with 1 seat counts as 1 open room."
+      },
+      {
+        "caseId": "lcc-mixed",
+        "kind": "typical",
+        "input": {
+          "seatCounts": [
+            0,
+            2,
+            0,
+            1
+          ]
+        },
+        "expected": 2,
+        "reason": "Counts rooms with > 0 seats across mixed list.",
+        "catchesBug": "Catches summing seats (3) instead of counting open rooms (2)."
+      },
+      {
+        "caseId": "lcc-invalid",
+        "kind": "invalid",
+        "input": {
+          "seatCounts": [
+            2,
+            -1
+          ]
+        },
+        "expectedError": "INVALID_SEAT_LIST",
+        "reason": "Negative seat count inside list is rejected."
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-multi-lang-booking-port",
+    "contractName": "canBookGroup(freeSeats, requested, hasPermission)",
+    "lessonIds": [
+      "port-rule-across-three-languages",
+      "run-multi-language-contract-suite"
+    ],
+    "invalidInputPolicy": "freeSeats must be integer >= 0, requested integer >= 1, hasPermission boolean; otherwise return INVALID_GROUP_BOOKING.",
+    "cases": [
+      {
+        "caseId": "mgb-exact",
+        "kind": "boundary",
+        "input": {
+          "freeSeats": 4,
+          "requested": 4,
+          "hasPermission": true
+        },
+        "expected": true,
+        "reason": "Exact capacity fit with permission passes.",
+        "catchesBug": "Catches strict requested < freeSeats bug."
+      },
+      {
+        "caseId": "mgb-over",
+        "kind": "boundary",
+        "input": {
+          "freeSeats": 4,
+          "requested": 5,
+          "hasPermission": true
+        },
+        "expected": false,
+        "reason": "One seat over available capacity declines."
+      },
+      {
+        "caseId": "mgb-no-perm",
+        "kind": "typical",
+        "input": {
+          "freeSeats": 4,
+          "requested": 2,
+          "hasPermission": false
+        },
+        "expected": false,
+        "reason": "Missing permission declines even when seats fit."
+      },
+      {
+        "caseId": "mgb-zero-req",
+        "kind": "invalid",
+        "input": {
+          "freeSeats": 4,
+          "requested": 0,
+          "hasPermission": true
+        },
+        "expectedError": "INVALID_GROUP_BOOKING",
+        "reason": "Zero requested seats violates requested >= 1 policy."
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-capacity-bounds",
+    "contractName": "fitsSeminarRoom(groupSize)",
+    "lessonIds": [
+      "test-upper-and-lower-capacity-limits"
+    ],
+    "invalidInputPolicy": "groupSize must be an integer; values < 0 or non-integers return INVALID_GROUP_SIZE, while 0 or > 12 return false.",
+    "cases": [
+      {
+        "caseId": "cb-zero",
+        "kind": "boundary",
+        "input": {
+          "groupSize": 0
+        },
+        "expected": false,
+        "reason": "Zero people cannot reserve a seminar room."
+      },
+      {
+        "caseId": "cb-min",
+        "kind": "boundary",
+        "input": {
+          "groupSize": 1
+        },
+        "expected": true,
+        "reason": "Exact lower boundary 1 is accepted."
+      },
+      {
+        "caseId": "cb-max",
+        "kind": "boundary",
+        "input": {
+          "groupSize": 12
+        },
+        "expected": true,
+        "reason": "Exact upper capacity 12 fits.",
+        "catchesBug": "Catches strict < 12 upper bug."
+      },
+      {
+        "caseId": "cb-over",
+        "kind": "boundary",
+        "input": {
+          "groupSize": 13
+        },
+        "expected": false,
+        "reason": "13 exceeds MAX_CAPACITY = 12.",
+        "catchesBug": "Catches missing upper-bound check."
+      },
+      {
+        "caseId": "cb-neg",
+        "kind": "invalid",
+        "input": {
+          "groupSize": -2
+        },
+        "expectedError": "INVALID_GROUP_SIZE",
+        "reason": "Negative group size is invalid."
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-empty-single-list",
+    "contractName": "findMaxFreeSeats(seatList)",
+    "lessonIds": [
+      "test-empty-and-single-item-lists"
+    ],
+    "invalidInputPolicy": "seatList must be an array of integers >= 0; empty list returns \"NO_ROOMS\", negative/non-integer returns INVALID_SEAT_LIST.",
+    "cases": [
+      {
+        "caseId": "es-empty",
+        "kind": "boundary",
+        "input": {
+          "seatList": []
+        },
+        "expected": "NO_ROOMS",
+        "reason": "Empty list safely returns explicit NO_ROOMS sentinel."
+      },
+      {
+        "caseId": "es-single",
+        "kind": "boundary",
+        "input": {
+          "seatList": [
+            4
+          ]
+        },
+        "expected": 4,
+        "reason": "Single-element list returns its sole value.",
+        "catchesBug": "Catches loop skipping last element."
+      },
+      {
+        "caseId": "es-typical",
+        "kind": "typical",
+        "input": {
+          "seatList": [
+            2,
+            5,
+            1
+          ]
+        },
+        "expected": 5,
+        "reason": "Returns maximum free seats across rooms."
+      },
+      {
+        "caseId": "es-invalid",
+        "kind": "invalid",
+        "input": {
+          "seatList": [
+            2,
+            -3
+          ]
+        },
+        "expectedError": "INVALID_SEAT_LIST",
+        "reason": "Negative entry rejected explicitly."
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-extended-group-booking",
+    "contractName": "canBookGroup(freeSeats, requestedSeats, hasPermission)",
+    "lessonIds": [
+      "extend-booking-checker-capacity-and-invalid-guard"
+    ],
+    "invalidInputPolicy": "freeSeats must be integer >= 0, requestedSeats integer >= 1, and hasPermission boolean; otherwise return INVALID_GROUP_BOOKING.",
+    "cases": [
+      {
+        "caseId": "egb-exact-fit",
+        "kind": "boundary",
+        "input": {
+          "freeSeats": 4,
+          "requestedSeats": 4,
+          "hasPermission": true
+        },
+        "expected": true,
+        "reason": "Requested group exactly fills remaining seats with permission.",
+        "catchesBug": "Catches strict < instead of <= comparison."
+      },
+      {
+        "caseId": "egb-over-by-one",
+        "kind": "boundary",
+        "input": {
+          "freeSeats": 4,
+          "requestedSeats": 5,
+          "hasPermission": true
+        },
+        "expected": false,
+        "reason": "Requesting one more seat than free declines."
+      },
+      {
+        "caseId": "egb-no-perm",
+        "kind": "typical",
+        "input": {
+          "freeSeats": 4,
+          "requestedSeats": 2,
+          "hasPermission": false
+        },
+        "expected": false,
+        "reason": "Missing permission declines even with ample seats."
+      },
+      {
+        "caseId": "egb-single-seat",
+        "kind": "typical",
+        "input": {
+          "freeSeats": 1,
+          "requestedSeats": 1,
+          "hasPermission": true
+        },
+        "expected": true,
+        "reason": "Preserves single-seat booking compatibility."
+      },
+      {
+        "caseId": "egb-invalid-zero-req",
+        "kind": "invalid",
+        "input": {
+          "freeSeats": 4,
+          "requestedSeats": 0,
+          "hasPermission": true
+        },
+        "expectedError": "INVALID_GROUP_BOOKING",
+        "reason": "Zero requested seats violates requestedSeats >= 1.",
+        "catchesBug": "Catches missing lower bound guard on requestedSeats."
+      },
+      {
+        "caseId": "egb-invalid-neg-free",
+        "kind": "invalid",
+        "input": {
+          "freeSeats": -1,
+          "requestedSeats": 2,
+          "hasPermission": true
+        },
+        "expectedError": "INVALID_GROUP_BOOKING",
+        "reason": "Negative freeSeats is invalid."
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-lab-equipment-loan",
+    "contractName": "canLoanEquipment(stockMap, itemCode, hasSafetyClearance)",
+    "lessonIds": [
+      "build-lab-equipment-loan-checker"
+    ],
+    "invalidInputPolicy": "stockMap must be a plain object with integer values >= 0, itemCode a non-empty string, and hasSafetyClearance boolean; else INVALID_LOAN_INPUT.",
+    "cases": [
+      {
+        "caseId": "lel-in-stock",
+        "kind": "typical",
+        "input": {
+          "stockMap": {
+            "OSC-1": 2,
+            "METER-2": 0
+          },
+          "itemCode": "OSC-1",
+          "hasSafetyClearance": true
+        },
+        "expected": true,
+        "reason": "Available equipment with safety clearance approves."
+      },
+      {
+        "caseId": "lel-zero-stock",
+        "kind": "boundary",
+        "input": {
+          "stockMap": {
+            "OSC-1": 2,
+            "METER-2": 0
+          },
+          "itemCode": "METER-2",
+          "hasSafetyClearance": true
+        },
+        "expected": false,
+        "reason": "Zero stock declines loan."
+      },
+      {
+        "caseId": "lel-missing-key",
+        "kind": "boundary",
+        "input": {
+          "stockMap": {
+            "OSC-1": 2
+          },
+          "itemCode": "LASER-9",
+          "hasSafetyClearance": true
+        },
+        "expected": false,
+        "reason": "Missing key defaults safely to 0 stock and declines.",
+        "catchesBug": "Catches uncaught missing-key crashes."
+      },
+      {
+        "caseId": "lel-no-clearance",
+        "kind": "typical",
+        "input": {
+          "stockMap": {
+            "OSC-1": 2
+          },
+          "itemCode": "OSC-1",
+          "hasSafetyClearance": false
+        },
+        "expected": false,
+        "reason": "Without safety clearance, loan is declined even when in stock.",
+        "catchesBug": "Catches forgetting clearance check."
+      },
+      {
+        "caseId": "lel-invalid-empty-code",
+        "kind": "invalid",
+        "input": {
+          "stockMap": {
+            "OSC-1": 2
+          },
+          "itemCode": "",
+          "hasSafetyClearance": true
+        },
+        "expectedError": "INVALID_LOAN_INPUT",
+        "reason": "Empty itemCode is invalid input."
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-waitlist-promoter",
+    "contractName": "promoteWaitlist(waitlist, openSeats)",
+    "lessonIds": [
+      "build-event-waitlist-promoter"
+    ],
+    "invalidInputPolicy": "waitlist must be an array of { name: string, eligible: boolean } and openSeats an integer >= 0; else INVALID_WAITLIST_INPUT.",
+    "cases": [
+      {
+        "caseId": "wlp-filter-then-take",
+        "kind": "typical",
+        "input": {
+          "waitlist": [
+            {
+              "name": "Ana",
+              "eligible": true
+            },
+            {
+              "name": "Bo",
+              "eligible": false
+            },
+            {
+              "name": "Cem",
+              "eligible": true
+            },
+            {
+              "name": "Dara",
+              "eligible": true
+            }
+          ],
+          "openSeats": 2
+        },
+        "expected": [
+          "Ana",
+          "Cem"
+        ],
+        "reason": "Skips ineligible Bo and promotes first two eligible students in order.",
+        "catchesBug": "Catches slicing before filtering ineligible entries."
+      },
+      {
+        "caseId": "wlp-zero-seats",
+        "kind": "boundary",
+        "input": {
+          "waitlist": [
+            {
+              "name": "Ana",
+              "eligible": true
+            }
+          ],
+          "openSeats": 0
+        },
+        "expected": [],
+        "reason": "Zero open seats returns an empty promotion list."
+      },
+      {
+        "caseId": "wlp-empty-waitlist",
+        "kind": "boundary",
+        "input": {
+          "waitlist": [],
+          "openSeats": 3
+        },
+        "expected": [],
+        "reason": "Empty waitlist safely returns empty list."
+      },
+      {
+        "caseId": "wlp-more-seats-than-eligible",
+        "kind": "boundary",
+        "input": {
+          "waitlist": [
+            {
+              "name": "Ana",
+              "eligible": true
+            },
+            {
+              "name": "Bo",
+              "eligible": false
+            }
+          ],
+          "openSeats": 5
+        },
+        "expected": [
+          "Ana"
+        ],
+        "reason": "Promotes only available eligible students without padding."
+      },
+      {
+        "caseId": "wlp-invalid-neg-seats",
+        "kind": "invalid",
+        "input": {
+          "waitlist": [
+            {
+              "name": "Ana",
+              "eligible": true
+            }
+          ],
+          "openSeats": -1
+        },
+        "expectedError": "INVALID_WAITLIST_INPUT",
+        "reason": "Negative openSeats is invalid."
+      },
+      {
+        "caseId": "wlp-invalid-after-capacity",
+        "kind": "invalid",
+        "input": {
+          "waitlist": [
+            {
+              "name": "Ana",
+              "eligible": true
+            },
+            {
+              "name": "Cem",
+              "eligible": "yes"
+            }
+          ],
+          "openSeats": 1
+        },
+        "expectedError": "INVALID_WAITLIST_INPUT",
+        "reason": "Validate all entries before selecting eligible names, even after filling the last seat."
+      }
+    ]
+  },
+  {
+    "fixtureId": "fixture-attendance-eligibility",
+    "contractName": "checkAttendance(attended, totalSessions)",
+    "lessonIds": [
+      "build-attendance-eligibility-checker",
+      "port-capstone-project-to-second-language"
+    ],
+    "invalidInputPolicy": "attended and totalSessions must be integers with totalSessions >= 1 and 0 <= attended <= totalSessions; else INVALID_ATTENDANCE.",
+    "cases": [
+      {
+        "caseId": "att-80-exact",
+        "kind": "boundary",
+        "input": {
+          "attended": 4,
+          "totalSessions": 5
+        },
+        "expected": "ELIGIBLE",
+        "reason": "Exact 80% attendance meets ELIGIBLE cutoff.",
+        "catchesBug": "Catches strict > 80% bug."
+      },
+      {
+        "caseId": "att-79-below",
+        "kind": "boundary",
+        "input": {
+          "attended": 79,
+          "totalSessions": 100
+        },
+        "expected": "WARNING",
+        "reason": "79% falls just under ELIGIBLE into WARNING."
+      },
+      {
+        "caseId": "att-60-exact",
+        "kind": "boundary",
+        "input": {
+          "attended": 3,
+          "totalSessions": 5
+        },
+        "expected": "WARNING",
+        "reason": "Exact 60% meets WARNING cutoff.",
+        "catchesBug": "Catches strict > 60% bug."
+      },
+      {
+        "caseId": "att-59-below",
+        "kind": "boundary",
+        "input": {
+          "attended": 59,
+          "totalSessions": 100
+        },
+        "expected": "INELIGIBLE",
+        "reason": "59% is below 60% and therefore INELIGIBLE."
+      },
+      {
+        "caseId": "att-invalid-zero-total",
+        "kind": "invalid",
+        "input": {
+          "attended": 0,
+          "totalSessions": 0
+        },
+        "expectedError": "INVALID_ATTENDANCE",
+        "reason": "Zero total sessions prevents divide-by-zero.",
+        "catchesBug": "Catches missing totalSessions >= 1 guard."
+      },
+      {
+        "caseId": "att-invalid-over-total",
+        "kind": "invalid",
+        "input": {
+          "attended": 11,
+          "totalSessions": 10
+        },
+        "expectedError": "INVALID_ATTENDANCE",
+        "reason": "Attended sessions cannot exceed total sessions."
       }
     ]
   }

@@ -111,5 +111,617 @@
         }
       }
     ]
+  },
+  {
+    "examId": "exam-m2-mid",
+    "moduleId": "flowcharts-logic",
+    "placement": "midpoint",
+    "answers": [
+      {
+        "questionId": "m2-mid-q1",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "put-steps-in-order",
+        "reasoning": {
+          "en": "The kiosk must read the badge and check its status before deciding whether to unlock the locker.",
+          "tr": "Kiosk kilidi açmaya karar vermeden önce kartı okumalı ve durumunu doğrulamalıdır.",
+          "fa": "کیوسک پیش از تصمیم به باز کردن قفل باید کارت را بخواند و وضعیت آن را بسنجد."
+        }
+      },
+      {
+        "questionId": "m2-mid-q2",
+        "acceptedOptionId": "opt-b",
+        "points": 3,
+        "remediationGuideId": "choose-inclusive-or-strict-threshold",
+        "reasoning": {
+          "en": "\"Under 18\" is a strict upper bound (`age < 18`), so a visitor aged 18 is excluded from free entry.",
+          "tr": "\"18 yaşın altında\" kesin üst sınırdır (`age < 18`); 18 yaşındaki ziyaretçi ücretsiz giriş kapsamı dışındadır.",
+          "fa": "«زیر ۱۸ سال» مرز اکید (`age < 18`) است، بنابراین سن ۱۸ شامل ورود رایگان نمی‌شود."
+        }
+      },
+      {
+        "questionId": "m2-mid-q3",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "invert-rule-with-not",
+        "reasoning": {
+          "en": "`!true` evaluates to `false`, and `true && false` evaluates to `false`.",
+          "tr": "`!true` ifadesi `false` olur ve `true && false` sonucu `false` verir.",
+          "fa": "عبارت `!true` برابر `false` است و `true && false` نتیجهٔ `false` می‌دهد."
+        }
+      },
+      {
+        "questionId": "m2-mid-q4",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "order-multi-branch-decisions",
+        "reasoning": {
+          "en": "Because `120 >= 50` matches first, the `>= 100` branch is unreachable unless ordered from highest threshold to lowest.",
+          "tr": "`120 >= 50` ilk eşleştiği için en yüksek eşikten aşağı doğru sıralanmadıkça `>= 100` dalına hiç ulaşılamaz.",
+          "fa": "چون `120 >= 50` اول برقرار می‌شود، تا وقتی از بالاترین آستانه به پایین مرتب نشود به شاخهٔ `>= 100` نمی‌رسد."
+        }
+      }
+    ]
+  },
+  {
+    "examId": "exam-m2-final",
+    "moduleId": "flowcharts-logic",
+    "placement": "final",
+    "answers": [
+      {
+        "questionId": "m2-fin-q1",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "compare-nested-vs-combined-rules",
+        "reasoning": {
+          "en": "When both nested conditions must be true for the sole success path and all other paths share one rejection action, AND is equivalent.",
+          "tr": "Başarı için iki iç içe koşul da gerekliyse ve diğer tüm yollar aynı ret eylemine gidiyorsa AND kuralı denktir.",
+          "fa": "وقتی هر دو شرط تودرتو برای تنها مسیر موفقیت لازمند و بقیهٔ مسیرها یک خروجی رد دارند، AND هم‌ارز آن است."
+        }
+      },
+      {
+        "questionId": "m2-fin-q2",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "verify-every-branch-reaches-end",
+        "reasoning": {
+          "en": "Every possible input path must terminate in an explicit output; the false branch was left unhandled.",
+          "tr": "Olası her girdi yolu açık bir çıktıya ulaşmalıdır; false dalı tanımsız bırakılmıştır.",
+          "fa": "هر مسیر ورودی باید به یک خروجی صریح برسد؛ شاخهٔ نادرست بی‌پاسخ رها شده است."
+        }
+      },
+      {
+        "questionId": "m2-fin-q3",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "check-zero-iteration-loop",
+        "reasoning": {
+          "en": "A pre-test `while (pagesLeft > 0)` loop checks before running: 0 > 0 is immediately false (0 passes), while 3 runs for 3, 2, 1 (3 passes).",
+          "tr": "Ön kontrollü `while (pagesLeft > 0)` döngüsü önce koşula bakar: 0 için 0 tur, 3 için 3, 2, 1 olmak üzere 3 tur çalışır.",
+          "fa": "حلقهٔ پیش‌آزمون `while (pagesLeft > 0)` برای ۰ اصلاً اجرا نمی‌شود و برای ۳ دقیقاً ۳ بار (۳، ۲، ۱) اجرا می‌شود."
+        }
+      },
+      {
+        "questionId": "m2-fin-q4",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "spot-infinite-loop-risk",
+        "reasoning": {
+          "en": "Without decrementing `remaining`, a missing target means the stopping condition is never reached.",
+          "tr": "`remaining` azaltılmazsa aranan öğe bulunmadığında durma koşuluna asla ulaşılamaz.",
+          "fa": "بدون کم کردن `remaining`، اگر مورد پیدا نشود شرط توقف هرگز رخ نمی‌دهد."
+        }
+      }
+    ]
+  },
+  {
+    "examId": "exam-m3-mid",
+    "moduleId": "programming-foundations",
+    "placement": "midpoint",
+    "answers": [
+      {
+        "questionId": "m3-mid-q1",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "swap-two-variables-safely",
+        "reasoning": {
+          "en": "`left = right` immediately overwrites `\"Room A\"` with `\"Room B\"`, so `right = left` simply copies `\"Room B\"` back.",
+          "tr": "`left = right` hemen `\"Room A\"` değerini `\"Room B\"` ile ezer; bu yüzden `right = left` yine `\"Room B\"` yazar.",
+          "fa": "دستور `left = right` مقدار `\"Room A\"` را از بین می‌برد و دستور بعدی فقط `\"Room B\"` را کپی می‌کند."
+        }
+      },
+      {
+        "questionId": "m3-mid-q2",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "avoid-string-number-mismatch",
+        "reasoning": {
+          "en": "In JavaScript, `+` with a string concatenates text (`\"12\" + 1 === \"121\"`). Explicit integer checks prevent silent type bugs.",
+          "tr": "JavaScript’te metinle `+` birleştirme yapar (`\"12\" + 1 === \"121\"`). Açık tam sayı kontrolü sessiz tür hatalarını engeller.",
+          "fa": "در جاوااسکریپت `+` با رشته الحاق متنی انجام می‌دهد (`\"121\"`). بررسی صریح نوع عدد صحیح مانع این خطا می‌شود."
+        }
+      },
+      {
+        "questionId": "m3-mid-q3",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "distinguish-empty-zero-missing",
+        "reasoning": {
+          "en": "Zero is a real numeric measurement, an empty string is blank text, and null represents absent data.",
+          "tr": "Sıfır gerçek bir sayısal ölçümdür, boş metin karakter içermez, null ise verinin yokluğunu gösterir.",
+          "fa": "صفر یک مقدار عددی واقعی، رشتهٔ خالی متن بی‌کاراکتر و null نشانهٔ نبود داده است."
+        }
+      },
+      {
+        "questionId": "m3-mid-q4",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "handle-empty-list-safely",
+        "reasoning": {
+          "en": "An empty list causes 0 loop iterations and cleanly returns the initial `count = 0`; direct index `[0]` access fails when length is 0.",
+          "tr": "Boş liste 0 tur çalıştırıp başlangıç `count = 0` değerini döner; uzunluk 0 iken doğrudan `[0]` okumak hata doğurur.",
+          "fa": "فهرست خالی ۰ دور اجرا می‌شود و `count = 0` برمی‌گرداند؛ خواندن مستقیم `[0]` روی طول صفر ناامن است."
+        }
+      }
+    ]
+  },
+  {
+    "examId": "exam-m3-final",
+    "moduleId": "programming-foundations",
+    "placement": "final",
+    "answers": [
+      {
+        "questionId": "m3-fin-q1",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "filter-matching-items-from-list",
+        "reasoning": {
+          "en": "Because the threshold is inclusive (`>= 60`), 70, 60, and 88 all qualify in their original order (count = 3).",
+          "tr": "Eşik dahil (`>= 60`) olduğu için 70, 60 ve 88 özgün sırayla seçilir (sayı = 3).",
+          "fa": "چون مرز شامل (`>= 60`) است، عددهای ۷۰، ۶۰ و ۸۸ با ترتیب اصلی انتخاب می‌شوند (تعداد ۳)."
+        }
+      },
+      {
+        "questionId": "m3-fin-q2",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "handle-missing-key-with-default",
+        "reasoning": {
+          "en": "A map looks up keys directly by room code and a safe default (`0`) prevents crashes on unknown rooms.",
+          "tr": "Harita oda kodunu doğrudan bulur; güvenli varsayılan (`0`) bilinmeyen odalarda çökmeyi önler.",
+          "fa": "نگاشت دسترسی مستقیم با کد اتاق می‌دهد و پیش‌فرض امن `0` از خطای کلید ناموجود جلوگیری می‌کند."
+        }
+      },
+      {
+        "questionId": "m3-fin-q3",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "separate-calculation-from-display",
+        "reasoning": {
+          "en": "Returning a boolean lets automated tests and any UI format the result however they need.",
+          "tr": "Boolean döndürmek otomatik testlerin ve farklı arayüzlerin sonucu doğrudan kullanmasını sağlar.",
+          "fa": "بازگرداندن بولی اجازه می‌دهد آزمون‌های خودکار و هر رابط کاربری خروجی را مستقل مصرف کنند."
+        }
+      },
+      {
+        "questionId": "m3-fin-q4",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "keep-functions-pure-and-predictable",
+        "reasoning": {
+          "en": "Returning a fresh array leaves caller state intact so calling the function twice with the same inputs produces identical results.",
+          "tr": "Yeni bir dizi döndürmek çağıranın durumunu korur ve aynı girdide her zaman aynı sonucu üretir.",
+          "fa": "ساخت آرایهٔ تازه وضعیت فراخواننده را دست‌نخورده نگه می‌دارد تا فراخوانی تکراری خروجی یکسان بدهد."
+        }
+      }
+    ]
+  },
+  {
+    "examId": "exam-m4-mid",
+    "moduleId": "from-plan-to-code",
+    "placement": "midpoint",
+    "answers": [
+      {
+        "questionId": "m4-mid-q1",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "validate-input-before-processing-pseudocode",
+        "reasoning": {
+          "en": "Input validation must run before the main return statement so invalid values are caught immediately.",
+          "tr": "Geçersiz değerlerin hemen yakalanması için doğrulama ana dönüşten önce çalışmalıdır.",
+          "fa": "اعتبارسنجی ورودی باید پیش از return اصلی اجرا شود تا دادهٔ نامعتبر همان ابتدا گرفته شود."
+        }
+      },
+      {
+        "questionId": "m4-mid-q2",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "write-pseudocode-for-loop-and-counter",
+        "reasoning": {
+          "en": "Three items in `[true, false, true, true]` equal `true`, incrementing `count` from 0 to 3.",
+          "tr": "`[true, false, true, true]` içinde üç `true` vardır; sayaç 0’dan 3’e çıkar.",
+          "fa": "سه عضو در فهرست برابر `true` هستند و شمارنده از ۰ به ۳ می‌رسد."
+        }
+      },
+      {
+        "questionId": "m4-mid-q3",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "first-function-python",
+        "reasoning": {
+          "en": "`def ... -> bool:` is Python, `function name(...)` is JavaScript, and `func name(arg int) bool` is Go.",
+          "tr": "`def ... -> bool:` Python, `function name(...)` JavaScript, `func name(arg int) bool` Go sözdizimidir.",
+          "fa": "`def` پایتون، `function` جاوااسکریپت و `func ... int) bool` زبان Go است."
+        }
+      },
+      {
+        "questionId": "m4-mid-q4",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "same-inputs-two-languages",
+        "reasoning": {
+          "en": "Boundary input `0` immediately exposes an off-by-one `>= 0` vs `> 0` drift between the two ports.",
+          "tr": "Sınır girdisi `0`, iki sürüm arasındaki `>= 0` ile `> 0` sapmasını anında ortaya çıkarır.",
+          "fa": "ورودی مرزی `0` بلافاصله اختلاف `>= 0` و `> 0` میان دو نسخه را آشکار می‌کند."
+        }
+      }
+    ]
+  },
+  {
+    "examId": "exam-m4-final",
+    "moduleId": "from-plan-to-code",
+    "placement": "final",
+    "answers": [
+      {
+        "questionId": "m4-fin-q1",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "boolean-and-or-python-js-go",
+        "reasoning": {
+          "en": "Python uses lowercase `and`/`or`/`not`, whereas JavaScript and Go use `&&`/`||`/`!`.",
+          "tr": "Python küçük harfli `and`/`or`/`not`, JavaScript ve Go ise `&&`/`||`/`!` kullanır.",
+          "fa": "پایتون از `and`/`or`/`not` و جاوااسکریپت و Go از `&&`/`||`/`!` استفاده می‌کنند."
+        }
+      },
+      {
+        "questionId": "m4-fin-q2",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "write-list-loop-go",
+        "reasoning": {
+          "en": "In Go, the first variable of `range` is always the index; use `for _, value := range items` to read element values.",
+          "tr": "Go’da `range` ifadesinin ilk değişkeni her zaman indekstir; öğe değerini okumak için `for _, value := range items` kullanılır.",
+          "fa": "در Go متغیر اولِ `range` همیشه اندیس است؛ برای خواندن مقدار باید `for _, value := range items` نوشت."
+        }
+      },
+      {
+        "questionId": "m4-fin-q3",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "map-lookup-across-languages",
+        "reasoning": {
+          "en": "Nullish coalescing (`??`) preserves valid `0` and `false` values, whereas logical OR (`||`) overwrites them with the fallback.",
+          "tr": "`??` geçerli `0` ve `false` değerlerini korur; `||` ise bunları yedek değerle ezer.",
+          "fa": "عملگر `??` مقدار معتبر `0` و `false` را حفظ می‌کند اما `||` آن را با مقدار جایگزین بازنویسی می‌کند."
+        }
+      },
+      {
+        "questionId": "m4-fin-q4",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "handle-invalid-input-python",
+        "reasoning": {
+          "en": "Explicitly rejecting `isinstance(x, bool)` before `isinstance(x, int)` stops `True`/`False` from slipping through as `1`/`0`.",
+          "tr": "`isinstance(x, bool)` kontrolünü açıkça reddetmek `True`/`False` değerlerinin `1`/`0` gibi geçmesini önler.",
+          "fa": "رد صریح `isinstance(x, bool)` مانع عبور `True`/`False` به جای عددهای `1`/`0` می‌شود."
+        }
+      }
+    ]
+  },
+  {
+    "examId": "exam-m5-mid",
+    "moduleId": "devops-ai",
+    "placement": "midpoint",
+    "answers": [
+      {
+        "questionId": "m5-mid-q1",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "specify-invalid-input-policy-for-agent",
+        "reasoning": {
+          "en": "Naming the exact file scope, explicit error code (`INVALID_LOAN_INPUT`), and test command gives the agent a checkable specification.",
+          "tr": "Tam dosya kapsamını, açık hata kodunu (`INVALID_LOAN_INPUT`) ve test komutunu yazmak ajana kontrol edilebilir bir görev verir.",
+          "fa": "ذکر دقیق فایل‌های هدف، کد خطای صریح (`INVALID_LOAN_INPUT`) و دستور آزمون، دستور را قابل بررسی می‌کند."
+        }
+      },
+      {
+        "questionId": "m5-mid-q2",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "define-out-of-scope-boundaries",
+        "reasoning": {
+          "en": "Renaming CSS variables and reformatting 14 unrelated UI files has nothing to do with the `>= 60` rule and makes diff review harder.",
+          "tr": "CSS değişkenlerini adlandırmak ve ilgisiz 14 dosyayı biçimlendirmek `>= 60` kuralıyla ilgisizdir ve diff incelemesini zorlaştırır.",
+          "fa": "تغییر متغیرهای CSS و قالب‌بندی ۱۴ فایل نامرتبط ربطی به مرز `>= 60` ندارد و بازبینی تفاوت را سخت می‌کند."
+        }
+      },
+      {
+        "questionId": "m5-mid-q3",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "review-agent-plan",
+        "reasoning": {
+          "en": "Supplying minimal relevant context and checking the agent’s plan before edits catches scope creep and wrong assumptions early.",
+          "tr": "Minimal ilgili bağlam verip düzenleme öncesi planı incelemek kapsam taşmasını ve yanlış varsayımları erken yakalar.",
+          "fa": "ارائهٔ زمینهٔ دقیق و بازبینی برنامه پیش از ویرایش، خروج از محدوده و فرض‌های اشتباه را زود آشکار می‌کند."
+        }
+      },
+      {
+        "questionId": "m5-mid-q4",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "verify-agent-assumptions-before-edit",
+        "reasoning": {
+          "en": "Fixing a silent clamping assumption in the plan takes seconds and avoids writing code that contradicts the contract.",
+          "tr": "Plandaki sessiz sabitleme varsayımını düzeltmek saniyeler sürer ve sözleşmeye aykırı kod yazılmasını önler.",
+          "fa": "اصلاح فرض پنهان در مرحلهٔ برنامه از نوشتن کدی که با قرارداد در تضاد است جلوگیری می‌کند."
+        }
+      }
+    ]
+  },
+  {
+    "examId": "exam-m5-final",
+    "moduleId": "devops-ai",
+    "placement": "final",
+    "answers": [
+      {
+        "questionId": "m5-fin-q1",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "guide-agent-from-failing-test",
+        "reasoning": {
+          "en": "Seeing the new test fail red before editing proves the test actually exercises the bug; seeing the full suite turn green afterward proves the fix.",
+          "tr": "Düzenleme öncesi yeni testin kırmızı kaldığını görmek hatayı yakaladığını, ardından tüm paketin yeşil olması düzeltmeyi kanıtlar.",
+          "fa": "دیدن شکست قرمز آزمون پیش از ویرایش و سپس سبز شدن کل مجموعه، واقعی بودن اصلاح را ثابت می‌کند."
+        }
+      },
+      {
+        "questionId": "m5-fin-q2",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "spot-silent-test-weakening-in-diff",
+        "reasoning": {
+          "en": "Changing an expected `INVALID_FREE_SEATS` error into `false` weakens the contract test instead of fixing the buggy function.",
+          "tr": "Beklenen `INVALID_FREE_SEATS` hatasını `false` yapmak hatalı fonksiyonu düzeltmek yerine sözleşme testini zayıflatır.",
+          "fa": "تغییر انتظار خطای `INVALID_FREE_SEATS` به `false` به‌جای اصلاح تابع، آزمون قرارداد را تضعیف کرده است."
+        }
+      },
+      {
+        "questionId": "m5-fin-q3",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "check-cross-file-contract-drift",
+        "reasoning": {
+          "en": "Both sibling implementations must stay synchronized at `65`, and unrelated `README.md` edits should be reverted out of the patch.",
+          "tr": "Her iki kardeş dil uygulaması da `65` değerinde eşitlenmeli ve ilgisiz `README.md` değişiklikleri yamadan çıkarılmalıdır.",
+          "fa": "هر دو زبان باید روی `65` همگام شوند و ویرایش نامرتبط `README.md` باید کنار گذاشته شود."
+        }
+      },
+      {
+        "questionId": "m5-fin-q4",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "write-reversible-commit-history",
+        "reasoning": {
+          "en": "Small atomic commits isolate one logical change so teammates can review, audit, or revert it cleanly.",
+          "tr": "Küçük atomik commit’ler tek bir mantıksal değişikliği yalıtır; ekip arkadaşları kolayca inceleyip geri alabilir.",
+          "fa": "کامیت‌های کوچک و اتمی یک تغییر مشخص را جدا نگه می‌دارند تا بازبینی و بازگشت آن بی‌دردسر باشد."
+        }
+      }
+    ]
+  },
+  {
+    "examId": "exam-m6-mid",
+    "moduleId": "testing-delivery",
+    "placement": "midpoint",
+    "answers": [
+      {
+        "questionId": "m6-mid-q1",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "test-upper-and-lower-capacity-limits",
+        "reasoning": {
+          "en": "Testing `0, 1, 2` checks the inclusive lower bound `1`, and `11, 12, 13` checks the inclusive upper bound `12`.",
+          "tr": "`0, 1, 2` dahil alt sınır `1`’i, `11, 12, 13` ise dahil üst sınır `12`’yi sıkı biçimde doğrular.",
+          "fa": "`0, 1, 2` مرز پایین ۱ و `11, 12, 13` مرز بالای ۱۲ را به‌دقت می‌سنجند."
+        }
+      },
+      {
+        "questionId": "m6-mid-q2",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "test-empty-and-single-item-lists",
+        "reasoning": {
+          "en": "Empty lists, single-element lists, and invalid-type/negative cases catch initialization and validation bugs that typical 3-item lists hide.",
+          "tr": "Boş listeler, tek öğeli listeler ve yanlış tür/negatif durumlar tipik 3 öğeli listelerin gizlediği hataları yakalar.",
+          "fa": "فهرست خالی، تک‌عضوی و نوع نادرست/منفی خطاهایی را آشکار می‌کنند که فهرست‌های عادی پنهان می‌کنند."
+        }
+      },
+      {
+        "questionId": "m6-mid-q3",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "reproduce-bug",
+        "reasoning": {
+          "en": "Naming exact input, expected result, and actual result lets any teammate reproduce the bug in seconds.",
+          "tr": "Tam girdi, beklenen ve gerçek sonucu yazmak her ekip arkadaşının hatayı saniyeler içinde yeniden üretmesini sağlar.",
+          "fa": "بیان دقیق ورودی، خروجی مورد انتظار و خروجی واقعی بازتولید فوری خطا را ممکن می‌کند."
+        }
+      },
+      {
+        "questionId": "m6-mid-q4",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "compare-expected-vs-actual-diff",
+        "reasoning": {
+          "en": "Both outputs are strings, so it is a threshold/branch-order logic bug at exact 80% (`4/5`).",
+          "tr": "Her iki çıktı da metindir; yani tam %80 (`4/5`) noktasında eşik veya dal sırası mantık hatası vardır.",
+          "fa": "هر دو خروجی رشته هستند، پس خطا از نوع منطق مرزی یا ترتیب شاخه‌ها در دقیقاً ۸۰٪ است."
+        }
+      }
+    ]
+  },
+  {
+    "examId": "exam-m6-final",
+    "moduleId": "testing-delivery",
+    "placement": "final",
+    "answers": [
+      {
+        "questionId": "m6-fin-q1",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "diagnose-off-by-one-loop-error",
+        "reasoning": {
+          "en": "Fixing the stop bound to `i < key.length` checks the final index, and rerunning the full fixture suite confirms no neighbors broke.",
+          "tr": "Sınırı `i < key.length` yapmak son indeksi kapsar; tam paketi çalıştırmak komşuların sağlam kaldığını kanıtlar.",
+          "fa": "اصلاح شرط به `i < key.length` اندیس آخر را پوشش می‌دهد و اجرای کل مجموعه نبودِ آسیب به همسایه‌ها را ثابت می‌کند."
+        }
+      },
+      {
+        "questionId": "m6-fin-q2",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "read-test-output",
+        "reasoning": {
+          "en": "Zero tests executed proves nothing even when exit code is 0; real verification requires seeing the targeted checks execute.",
+          "tr": "Çıkış kodu 0 olsa bile 0 testin çalışması hiçbir şeyi kanıtlamaz; gerçek doğrulama hedeflenen testlerin çalıştığını görmektir.",
+          "fa": "حتی با کد خروج ۰، اجرای صفر آزمون هیچ چیز را ثابت نمی‌کند؛ باید اجرای واقعی آزمون‌ها دیده شود."
+        }
+      },
+      {
+        "questionId": "m6-fin-q3",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "diagnose-ci-only-test-failure",
+        "reasoning": {
+          "en": "Missing committed files cause CI-only `Cannot find module` errors, and runtimes that did not run must be reported explicitly as unexecuted.",
+          "tr": "Commit edilmemiş dosyalar CI’a özgü modül bulunamadı hatalarına yol açar; çalışmayan diller açıkça çalıştırılmadı diye yazılmalıdır.",
+          "fa": "کامیت نشدن فایل باعث خطای CI می‌شود و محیط‌هایی که اجرا نشده‌اند باید به‌صراحت اجرا‌نشده گزارش شوند."
+        }
+      },
+      {
+        "questionId": "m6-fin-q4",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "gate-merges-with-repeatable-checks",
+        "reasoning": {
+          "en": "Local verification, green clean-environment CI, and human diff review together form a reliable merge gate.",
+          "tr": "Yerel doğrulama, temiz ortamda yeşil CI ve insan diff incelemesi birlikte güvenilir bir birleştirme kapısı oluşturur.",
+          "fa": "تأیید محلی، CI سبز در محیط تمیز و بازبینی تفاوت کد در کنار هم دروازهٔ ادغام مطمئن می‌سازند."
+        }
+      }
+    ]
+  },
+  {
+    "examId": "exam-m7-mid",
+    "moduleId": "practice-projects",
+    "placement": "midpoint",
+    "answers": [
+      {
+        "questionId": "m7-mid-q1",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "extend-booking-checker-capacity-and-invalid-guard",
+        "reasoning": {
+          "en": "`3 <= 3` fits (`true`), `4 <= 3` exceeds capacity (`false`), and `requestedSeats = 0` violates `>= 1` (`INVALID_GROUP_BOOKING`).",
+          "tr": "`3 <= 3` sığar (`true`), `4 <= 3` kapasiteyi aşar (`false`), `requestedSeats = 0` ise `>= 1` kuralını ihlal eder (`INVALID_GROUP_BOOKING`).",
+          "fa": "`3 <= 3` می‌گنجد (`true`)، `4 <= 3` بیش از ظرفیت است (`false`) و `requestedSeats = 0` خطای `INVALID_GROUP_BOOKING` می‌دهد."
+        }
+      },
+      {
+        "questionId": "m7-mid-q2",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "build-library-checkout-checker",
+        "reasoning": {
+          "en": "With `isAvailable = true` and `borrowedCount = 3`, the correct `< 3` rule returns `false` while the buggy `<= 3` rule wrongly returns `true`.",
+          "tr": "`isAvailable = true` ve `borrowedCount = 3` iken doğru `< 3` kuralı `false`, hatalı `<= 3` kuralı ise yanlışlıkla `true` döner.",
+          "fa": "با `isAvailable = true` و `borrowedCount = 3`، شرط درست `< 3` مقدار `false` و شرط خطادار `<= 3` به‌اشتباه `true` می‌دهد."
+        }
+      },
+      {
+        "questionId": "m7-mid-q3",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "build-lab-equipment-loan-checker",
+        "reasoning": {
+          "en": "Unknown equipment code defaults safely to `0` stock (`false`), whereas an empty string violates the input contract (`INVALID_LOAN_INPUT`).",
+          "tr": "Bilinmeyen kod güvenli biçimde `0` stok (`false`) verir; boş metin ise girdi sözleşmesini ihlal eder (`INVALID_LOAN_INPUT`).",
+          "fa": "کد ناشناخته به‌صورت امن به موجودی `0` (`false`) می‌رود، اما رشتهٔ خالی خطای `INVALID_LOAN_INPUT` برمی‌گرداند."
+        }
+      },
+      {
+        "questionId": "m7-mid-q4",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "build-room-booking-checker",
+        "reasoning": {
+          "en": "Complete project evidence pairs the clear rule and pure code with runnable fixtures, real test output, and a reviewable diff.",
+          "tr": "Eksiksiz proje kanıtı; açık kural, saf kod, çalıştırılabilir fixture testleri, gerçek test çıktısı ve incelenebilir diff’i birlikte sunar.",
+          "fa": "مدرک کامل پروژه شامل قرارداد روشن، کد خالص، آزمون‌های قابل اجرا، خروجی واقعی آزمون و تفاوت کد قابل بازبینی است."
+        }
+      }
+    ]
+  },
+  {
+    "examId": "exam-m7-final",
+    "moduleId": "practice-projects",
+    "placement": "final",
+    "answers": [
+      {
+        "questionId": "m7-fin-q1",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "build-quiz-scorer",
+        "reasoning": {
+          "en": "Quiz scoring compares answers at matching indexes; `\"C\"`, `\"A\"`, `\"B\"` never match `\"A\"`, `\"B\"`, `\"C\"` at the same position (score 0).",
+          "tr": "Sınav puanlama aynı indeksteki yanıtları karşılaştırır; kaydırılmış harfler hiçbir konumda eşleşmez (puan 0).",
+          "fa": "نمره‌دهی پاسخ‌ها را در اندیس هم‌مکان می‌سنجد؛ حروف جابه‌جاشده در هیچ جایگاهی منطبق نیستند (نمره ۰)."
+        }
+      },
+      {
+        "questionId": "m7-fin-q2",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "build-event-waitlist-promoter",
+        "reasoning": {
+          "en": "Filtering eligible entries first skips Ece, selects Kaan and Mina (2 seats), and leaves the original 4-item waitlist unmutated.",
+          "tr": "Önce uygunları filtrelemek Ece’yi atlar, Kaan ve Mina’yı seçer ve 4 öğeli özgün listeyi korur.",
+          "fa": "پالایش اولِ افراد واجد شرایط از Ece می‌گذرد، Kaan و Mina را برمی‌گزیند و فهرست ۴ عضوی اصلی را تغییر نمی‌دهد."
+        }
+      },
+      {
+        "questionId": "m7-fin-q3",
+        "acceptedOptionId": "opt-a",
+        "points": 3,
+        "remediationGuideId": "build-attendance-eligibility-checker",
+        "reasoning": {
+          "en": "`3/5` is exact 60% (`\"WARNING\"`), `0/0` fails `totalSessions >= 1`, and `6/5` fails `attended <= totalSessions`.",
+          "tr": "`3/5` tam %60 (`\"WARNING\"`), `0/0` `totalSessions >= 1` kuralını, `6/5` ise `attended <= totalSessions` kuralını ihlal eder.",
+          "fa": "`3/5` دقیقاً ۶۰٪ (`\"WARNING\"`) است، `0/0` شرط `totalSessions >= 1` و `6/5` شرط `attended <= totalSessions` را نقض می‌کند."
+        }
+      },
+      {
+        "questionId": "m7-fin-q4",
+        "acceptedOptionId": "opt-a",
+        "points": 2,
+        "remediationGuideId": "port-capstone-project-to-second-language",
+        "reasoning": {
+          "en": "Freezing shared fixtures first, running the second language against those exact cases, and gating both in CI prevents contract drift.",
+          "tr": "Ortak fixture’ları dondurup ikinci dili aynı durumlarla sınamak ve ikisini CI’a eklemek sözleşme kaymasını önler.",
+          "fa": "تثبیت fixture مشترک، اجرای زبان دوم روی دقیقاً همان موارد و افزودن هر دو به CI جلوی ناهماهنگی را می‌گیرد."
+        }
+      }
+    ]
   }
 ]

@@ -17,14 +17,16 @@ type Mode =
   | { mode: 'classify'; answers: Classification };
 
 export interface Snippet {
-  label: string;
+  label: string | Record<Locale, string>;
   source: string;
 }
 
 export type Guide = Mode & {
   text: Record<Locale, GuideText>;
   snippets?: readonly Snippet[];
-  visual?: 'room-capacity';
+  visual?: 'room-capacity' | 'state-trace';
+  capacityBounds?: readonly [minimum: number, maximum: number];
+  classificationLabels?: Record<Locale, readonly [string, string]>;
 };
 
 export const guide = (

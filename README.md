@@ -24,7 +24,7 @@ The static Astro site serves English at `/`, Turkish at `/tr/`, and Persian at `
 
 ### Curriculum and progress
 
-The course has 57 micro-guides across problem solving, flowcharts and logic, programming foundations, language workshops, DevOps-style planned coding with AI, testing and delivery, and practice projects. Each guide has its own address. Learners can compare outcomes, classify cards, order steps, or trace a process before revealing the explanation. Motion honors the browser’s reduced-motion preference.
+The course has 105 micro-guides and 14 micro-exams across problem solving, flowcharts and logic, programming foundations, language workshops, DevOps-style planned coding with AI, testing and delivery, and practice projects. Each guide has its own address. Learners can compare outcomes, classify cards, order steps, or trace a process before revealing the explanation. Motion honors the browser’s reduced-motion preference.
 
 Start with the first lesson from the homepage, search lesson and topic titles, or open a topic card to browse its lessons. Once you mark a lesson done, **Continue learning** links to the first unfinished lesson in curriculum order. The guided booking sequence expands from the curriculum. In a lesson, use the links below the title to jump to the scenario, activity, or learner task. On phones, the bottom bar keeps Home, Curriculum, and Settings within reach. Marking a lesson as done updates the curriculum progress meter. Open **Curriculum** from a lesson on a phone or tablet, or use the sidebar on a wide display. Progress is stored in the current browser and restored on later visits, including when switching between English, Turkish, and Persian. Clearing site data resets progress. The new problem-solving and flowchart guides end with short retrieval checks. Open **Micro-exams** from the curriculum to try the two problem-solving assessments with explanations and review links. Scores stay within the page.
 
@@ -70,7 +70,7 @@ The workflow runs a separate fixture build with a simulated tag and a test ID. T
 
 ### Verify a release
 
-The [shared booking contract](examples/booking/cases.json) supplies the same three cases to the Python, JavaScript, and Go examples. The example checks also verify that the intentionally faulty comparison fails only the zero-seat case. The [expanded JavaScript contracts](examples/expanded/cases.json) verify the new threshold, sequencing, loop, and input-validation examples. Run the examples with Node.js, Python 3, and Go installed.
+The [shared booking contract](examples/booking/cases.json) supplies the same three cases to the Python, JavaScript, and Go examples. The example checks also verify that the intentionally faulty comparison fails only the zero-seat case. The [expanded fixtures](examples/expanded/cases.json) contain 112 cases across 23 contracts. JavaScript and Python run every case. Go also runs the single-seat booking, group booking, and list-count contracts against the same expanded file. The JavaScript suite verifies that the cases catch 23 deliberately faulty implementations. Lessons link to their fixture JSON files for offline practice. Run the examples with Node.js, Python 3, and Go installed.
 
 ```sh
 npm run test:examples

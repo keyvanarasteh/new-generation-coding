@@ -28,7 +28,8 @@ export interface Assessment {
 export const assessmentCopy = {
   en: {
     exams: 'Micro-exams',
-    intro: 'Try these short checks after studying the problem-solving guides. Pick one answer for each question, then compare your reasoning with the worked answers.',
+    examModules: 'Jump to a module',
+    intro: 'Try a midpoint or final exam for the module you are studying. Pick one answer for each question, then compare your reasoning with the worked answers.',
     retrieval: 'Quick check',
     grade: 'Check answers',
     reveal: 'Show the answer and reasoning',
@@ -38,7 +39,8 @@ export const assessmentCopy = {
   },
   tr: {
     exams: 'Mini sınavlar',
-    intro: 'Problem çözme rehberlerini çalıştıktan sonra bu kısa sınavları dene. Her soru için bir yanıt seç, ardından düşünceni açıklamalı yanıtlarla karşılaştır.',
+    examModules: 'Modüle git',
+    intro: 'Çalıştığın modülün ara veya modül sonu sınavını dene. Her soru için bir yanıt seç, ardından düşünceni açıklamalı yanıtlarla karşılaştır.',
     retrieval: 'Kısa kontrol',
     grade: 'Yanıtları kontrol et',
     reveal: 'Yanıtı ve gerekçesini göster',
@@ -48,7 +50,8 @@ export const assessmentCopy = {
   },
   fa: {
     exams: 'آزمون‌های کوتاه',
-    intro: 'پس از مطالعهٔ راهنماهای حل مسئله، این آزمون‌های کوتاه را انجام بده. برای هر سؤال یک پاسخ انتخاب کن و سپس استدلالت را با پاسخ‌های تشریحی مقایسه کن.',
+    examModules: 'رفتن به فصل',
+    intro: 'آزمون میانی یا پایانی فصلی را که می‌خوانی انجام بده. برای هر سؤال یک پاسخ انتخاب کن و سپس استدلالت را با پاسخ‌های تشریحی مقایسه کن.',
     retrieval: 'بررسی کوتاه',
     grade: 'بررسی پاسخ‌ها',
     reveal: 'نمایش پاسخ و استدلال',

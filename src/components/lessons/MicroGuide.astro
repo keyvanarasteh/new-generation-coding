@@ -15,9 +15,10 @@ interface Props {
 const { guide, locale, lesson } = Astro.props;
 const labels = activityCopy[locale];
 const visual = visualCopy[locale];
+const [firstCategory, secondCategory] = guide.classificationLabels?.[locale] ?? [labels.input, labels.output];
 const isLoop = lesson === 'repeat-until-done';
 const isNested = lesson === 'trace-nested-decision';
-const isStateTrace = [
+const isStateTrace = guide.visual === 'state-trace' || [
   'watch-variable-change', 'walk-through-list', 'function-input-result',
   'trace-state-before-and-after', 'count-passes-with-loop-table', 'stop-loop-early-on-match',
 ].some((id) => id === lesson);
@@ -25,6 +26,8 @@ const evidence = ['checkable-agent-task', 'read-the-diff', 'first-function-pytho
 const number = new Intl.NumberFormat(locale);
 const [, , scenario, prompt, examples, explanation] = guide.text[locale];
 const ordered = examples.map(([label, outcome], index) => ({ label, outcome, index }));
+const bounds = guide.capacityBounds;
+const boundaries = bounds ? [bounds[0] - 1, ...bounds, bounds[1] + 1] : [];
 const shuffled = [...ordered.slice(1), ordered[0]];
 ---
 <div class="micro-guide">
@@ -36,7 +39,7 @@ const shuffled = [...ordered.slice(1), ordered[0]];
       </section>
       {guide.snippets?.map(({ label, source }) => (
         <figure class="micro-code">
-          <figcaption>{label}</figcaption>
+          <figcaption>{typeof label === 'string' ? label : label[locale]}</figcaption>
           <pre dir="ltr" tabindex="0"><code>{source}</code></pre>
         </figure>
       ))}
@@ -60,6 +63,13 @@ const shuffled = [...ordered.slice(1), ordered[0]];
               ))}
             </tbody>
           </table>
+        )}
+        {bounds && (
+          <ol class="capacity-boundaries" data-boundaries dir="ltr" aria-hidden="true" hidden>
+            {boundaries.map((value) => (
+              <li data-fits={value >= bounds[0] && value <= bounds[1]}>{number.format(value)}</li>
+            ))}
+          </ol>
         )}
         {guide.visual === 'room-capacity' && (
           <div class="micro-capacity" data-capacity aria-hidden="true" hidden>
@@ -142,16 +152,16 @@ const shuffled = [...ordered.slice(1), ordered[0]];
                   <span dir="auto">{label}</span>
                   <select data-answer={guide.answers[index]} data-explanation={outcome}>
                     <option value="">{labels.choose}</option>
-                    <option value="input">{labels.input}</option>
-                    <option value="output">{labels.output}</option>
+                    <option value="input">{firstCategory}</option>
+                    <option value="output">{secondCategory}</option>
                   </select>
                 </label>
                 <p data-classification-result hidden></p>
               </div>
             ))}
             <div class="classification-bins" aria-hidden="true">
-              <div><strong>{labels.input}</strong><ul data-bin="input"></ul></div>
-              <div><strong>{labels.output}</strong><ul data-bin="output"></ul></div>
+              <div><strong>{firstCategory}</strong><ul data-bin="input"></ul></div>
+              <div><strong>{secondCategory}</strong><ul data-bin="output"></ul></div>
             </div>
             <p data-classification-hint>{labels.classifyHint}</p>
             <div class="micro-actions"><button type="button" data-check-classification>{labels.check}</button></div>

@@ -2,6 +2,8 @@
 import Icon from './Icon.astro';
 import Assessment from './Assessment.astro';
 import { assessmentCopy } from '../content/expansion/assessment-model';
+import { fixturesForLesson } from '../content/expansion/fixtures';
+import { prerequisites } from '../content/expansion/prerequisites';
 import { retrievalChecks } from '../content/expansion/retrieval';
 import { taskCopy } from '../content/projects';
 import SiteLayout from './SiteLayout.astro';
@@ -26,6 +28,8 @@ const labels = activityCopy[locale];
 const title = lessonTitle(locale, lesson);
 const guide = lesson === 'first-decision' ? undefined : guides[lesson];
 const retrieval = retrievalChecks[lesson];
+const requirements = prerequisites[lesson];
+const fixtures = fixturesForLesson(lesson);
 const description = guide?.text[locale][1] ?? copy.lessonIntro;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const home = locale === 'en' ? `${base}/` : `${base}/${locale}/`;
@@ -51,6 +55,24 @@ const next = lessonIds[position + 1];
         {guide ? <MicroGuide guide={guide} lesson={lesson} locale={locale} /> : <FirstDecision locale={locale} />}
         {lesson === 'first-decision' && (
           <a class="text-link" href={lessonPath(locale, 'last-available-seat')}>{visualCopy[locale].bookingTransfer}</a>
+        )}
+        {!!requirements?.length && (
+          <details>
+            <summary>{labels.prerequisites}</summary>
+            <ul>
+              {requirements.map((id) => <li><a href={lessonPath(locale, id)}>{lessonTitle(locale, id)}</a></li>)}
+            </ul>
+          </details>
+        )}
+        {!!fixtures.length && (
+          <details>
+            <summary>{labels.fixtures}</summary>
+            <ul>
+              {fixtures.map((suite) => (
+                <li><a href={`${base}/fixtures/${suite.fixtureId}.json`} download><bdi>{suite.contractName}</bdi> (JSON)</a></li>
+              ))}
+            </ul>
+          </details>
         )}
         <LearnerTask locale={locale} lesson={lesson} />
         {retrieval && <Assessment assessment={retrieval} locale={locale} title={assessmentCopy[locale].retrieval} currentLesson={lesson} />}

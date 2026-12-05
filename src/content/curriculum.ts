@@ -1,5 +1,6 @@
 import { locales, type Locale } from '.';
 import { guides } from './guides';
+import { prerequisites } from './expansion/prerequisites';
 
 export type LessonId = 'first-decision' | keyof typeof guides;
 
@@ -83,18 +84,57 @@ export const curriculum: Module[] = [
     tr: 'Küçük veri parçalarını izlemek programı açıklamayı ve hataları bulmayı kolaylaştırır.',
     fa: 'ردگیری بخش‌های کوچک داده توضیح رفتار برنامه و یافتن خطا را آسان‌تر می‌کند.',
   }, [
-    topic('Values', 'Değerler', 'مقدارها', ['watch-variable-change', 'pick-value-type']),
-    topic('Collections', 'Koleksiyonlar', 'مجموعه‌های داده', ['walk-through-list', 'look-up-by-key']),
-    topic('Functions', 'Fonksiyonlar', 'تابع‌ها', ['function-input-result']),
+    topic("Values", "Değerler", "مقدارها", [
+      "watch-variable-change",
+      "swap-two-variables-safely",
+      "use-named-constants-for-limits",
+      "pick-value-type",
+      "avoid-string-number-mismatch",
+      "distinguish-empty-zero-missing",
+    ]),
+    topic("Collections", "Koleksiyonlar", "مجموعه‌های داده", [
+      "walk-through-list",
+      "handle-empty-list-safely",
+      "filter-matching-items-from-list",
+      "count-and-accumulate-across-list",
+      "look-up-by-key",
+      "handle-missing-key-with-default",
+      "compare-list-vs-map-lookup",
+    ]),
+    topic("Functions", "Fonksiyonlar", "تابع‌ها", [
+      "function-input-result",
+      "separate-calculation-from-display",
+      "pass-multiple-inputs-to-function",
+      "keep-functions-pure-and-predictable",
+    ]),
   ]),
   module('From Plan to Code', 'Plandan Koda', 'از برنامه تا کد', {
     en: 'Carrying one rule into different languages lets you reuse your reasoning and checks.',
     tr: 'Bir kuralı farklı dillere taşımak, mantığını ve kontrollerini yeniden kullanmanı sağlar.',
     fa: 'انتقال یک قاعده به زبان‌های مختلف اجازه می‌دهد استدلال و آزمون‌ها را دوباره به کار ببری.',
   }, [
-    topic('Pseudocode', 'Sözde kod', 'شبه‌کد', ['flowchart-to-pseudocode']),
-    topic('Language workshops', 'Dil atölyeleri', 'کارگاه زبان‌ها', [
-      'first-function-python', 'first-function-javascript', 'first-function-go', 'same-inputs-two-languages',
+    topic("Pseudocode", "Sözde kod", "شبه‌کد", [
+      "flowchart-to-pseudocode",
+      "write-pseudocode-for-else-if-chain",
+      "write-pseudocode-for-loop-and-counter",
+      "validate-input-before-processing-pseudocode",
+    ]),
+    topic("Language workshops", "Dil atölyeleri", "کارگاه زبان‌ها", [
+      "first-function-python",
+      "first-function-javascript",
+      "first-function-go",
+      "same-inputs-two-languages",
+    ]),
+    topic("Cross-language transfer", "Diller arası aktarım", "انتقال میان زبان‌ها", [
+      "boolean-and-or-python-js-go",
+      "write-list-loop-python",
+      "write-list-loop-javascript",
+      "write-list-loop-go",
+      "map-lookup-across-languages",
+      "handle-invalid-input-python",
+      "handle-invalid-input-javascript",
+      "handle-invalid-input-go",
+      "port-rule-across-three-languages",
     ]),
   ]),
   module('DevOps-Style Planned Coding with AI', 'Yapay Zekâyla DevOps Tarzı Planlı Kodlama', 'کدنویسی برنامه‌ریزی‌شده با هوش مصنوعی به شیوهٔ DevOps', {
@@ -102,32 +142,75 @@ export const curriculum: Module[] = [
     tr: 'Kontrol edilebilir bir plan, ajanın işini anladığın kanıtlarla karşılaştırmanı sağlar.',
     fa: 'برنامهٔ قابل بررسی اجازه می‌دهد کار عامل را با مدرکی که می‌فهمی بسنجی.',
   }, [
-    topic('Planning', 'Planlama', 'برنامه‌ریزی', ['checkable-agent-task', 'review-agent-plan']),
-    topic('Working with an agent', 'Ajanla çalışma', 'کار با عامل', ['ask-for-small-change']),
-    topic('Review', 'İnceleme', 'بازبینی', ['read-the-diff', 'commit-explainable-change']),
+    topic("Planning", "Planlama", "برنامه‌ریزی", [
+      "checkable-agent-task",
+      "specify-invalid-input-policy-for-agent",
+      "define-out-of-scope-boundaries",
+      "provide-minimal-reproducible-context",
+      "review-agent-plan",
+    ]),
+    topic("Working with an agent", "Ajanla çalışma", "کار با عامل", [
+      "verify-agent-assumptions-before-edit",
+      "ask-for-small-change",
+      "guide-agent-from-failing-test",
+      "reject-and-rescope-broad-diff",
+    ]),
+    topic("Review", "İnceleme", "بازبینی", [
+      "read-the-diff",
+      "spot-silent-test-weakening-in-diff",
+      "check-cross-file-contract-drift",
+      "commit-explainable-change",
+      "write-reversible-commit-history",
+    ]),
   ]),
   module('Testing and Delivery', 'Test ve Teslim', 'آزمون و تحویل', {
     en: 'A repeatable check helps you catch an error and prove the fix worked.',
     tr: 'Tekrarlanabilir bir kontrol hatayı yakalamayı ve düzeltmeyi kanıtlamayı kolaylaştırır.',
     fa: 'بررسی تکرارپذیر کمک می‌کند خطا را بگیری و درستی اصلاح را نشان بدهی.',
   }, [
-    topic('Boundary cases', 'Sınır durumları', 'حالت‌های مرزی', [
-      'test-boundaries',
-      topic('Capacity rules', 'Kapasite kuralları', 'قواعد ظرفیت', ['last-available-seat']),
+    topic("Boundary cases", "Sınır durumları", "حالت‌های مرزی", [
+      "test-boundaries",
+      "test-empty-and-single-item-lists",
+      topic("Capacity rules", "Kapasite kuralları", "قواعد ظرفیت", [
+        "last-available-seat",
+        "test-upper-and-lower-capacity-limits",
+      ]),
+      "test-invalid-negative-and-wrong-type",
     ]),
-    topic('Debugging', 'Hata ayıklama', 'اشکال‌زدایی', [
-      'reproduce-bug', 'regression-test', 'read-test-output',
+    topic("Debugging", "Hata ayıklama", "اشکال‌زدایی", [
+      "reproduce-bug",
+      "isolate-failing-branch-with-trace",
+      "compare-expected-vs-actual-diff",
+      "diagnose-off-by-one-loop-error",
+      "regression-test",
+      "verify-bug-fix-does-not-break-neighbors",
+      "read-test-output",
     ]),
-    topic('Automation', 'Otomasyon', 'خودکارسازی', ['tests-on-every-push']),
+    topic("Automation", "Otomasyon", "خودکارسازی", [
+      "tests-on-every-push",
+      "run-multi-language-contract-suite",
+      "diagnose-ci-only-test-failure",
+      "gate-merges-with-repeatable-checks",
+    ]),
   ]),
   module('Practice Projects', 'Uygulama Projeleri', 'پروژه‌های تمرینی', {
     en: 'A small working project shows how your reasoning, code, and tests fit together.',
     tr: 'Çalışan küçük bir proje, mantığının, kodunun ve testlerinin birlikte nasıl işlediğini gösterir.',
     fa: 'پروژه‌ای کوچک و قابل اجرا نشان می‌دهد استدلال، کد و آزمون‌ها چگونه کنار هم کار می‌کنند.',
   }, [
-    topic('Guided project', 'Rehberli proje', 'پروژهٔ هدایت‌شده', ['build-room-booking-checker']),
-    topic('Independent challenges', 'Bağımsız alıştırmalar', 'تمرین‌های مستقل', [
-      'build-library-checkout-checker', 'build-quiz-scorer',
+    topic("Guided project", "Rehberli proje", "پروژهٔ هدایت‌شده", [
+      "build-room-booking-checker",
+      "extend-booking-checker-capacity-and-invalid-guard",
+    ]),
+    topic("Independent challenges", "Bağımsız alıştırmalar", "تمرین‌های مستقل", [
+      "build-library-checkout-checker",
+      "build-lab-equipment-loan-checker",
+      "build-quiz-scorer",
+      "build-event-waitlist-promoter",
+      "build-attendance-eligibility-checker",
+    ]),
+    topic("Cross-language capstone", "Diller arası bitirme projesi", "پروژهٔ نهایی میان‌زبانی", [
+      "port-capstone-project-to-second-language",
     ]),
   ]),
 ];
@@ -155,6 +238,17 @@ if (listedLessons.size !== Object.keys(guides).length + 1) {
   throw new Error('Every lesson must appear in the curriculum.');
 }
 export const lessonIds = [...listedLessons];
+
+for (const [lesson, requirements] of Object.entries(prerequisites)) {
+  const lessonIndex = lessonIds.findIndex((id) => id === lesson);
+  if (lessonIndex < 0 || new Set(requirements).size !== requirements.length ||
+    requirements.some((requirement) => {
+      const index = lessonIds.indexOf(requirement);
+      return index < 0 || index >= lessonIndex;
+    })) {
+    throw new Error(`Prerequisites must be distinct earlier lessons: ${lesson}`);
+  }
+}
 
 export function lessonPurpose(locale: Locale, lesson: LessonId) {
   return purposeByLesson.get(lesson)![locale];

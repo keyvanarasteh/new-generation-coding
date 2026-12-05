@@ -20,6 +20,31 @@ export const projectBriefs: ProjectBriefs = {
     tr: ['Verilen yanıtları konum, beklenen harf, gerçek harf ve toplam puan tablosuyla izle.', 'Puanlayıcıyı uygula. Kısmi eşleşmeyi, tümü yanlış yanıtları ve farklı uzunlukları test et.', 'Boş girdi ve tümü doğru örneği ekle. Puanlayıcıyı ikinci dile taşırken bu durumları yeniden kullan.'],
     fa: ['پاسخ‌ها را با جدول جایگاه، حرف مورد انتظار، حرف واقعی و نمرهٔ جاری دنبال کن.', 'نمره‌دهنده را پیاده و تطابق جزئی، همهٔ پاسخ‌های نادرست و طول‌های نابرابر را آزمایش کن.', 'ورودی خالی و مثال کاملاً درست اضافه کن و هنگام انتقال به زبان دوم همان موارد را استفاده کن.'],
   },
+  "extend-booking-checker-capacity-and-invalid-guard": {
+    en: ["Implement `canBookGroup` with exact-fit (`<=`) and permission checks plus 4 core tests.", "Add explicit `INVALID_GROUP_BOOKING` validation for `requestedSeats < 1`, `freeSeats < 0`, and wrong types.", "Return remaining seats after an accepted booking while leaving state unchanged on decline."],
+    tr: ["`canBookGroup` fonksiyonunu `<=` kapasite ve izin kontrolleriyle yaz, 4 temel test ekle.", "`requestedSeats < 1`, `freeSeats < 0` ve yanlış türler için `INVALID_GROUP_BOOKING` doğrulaması ekle.", "Kabul edilen rezervasyondan sonra kalan koltuk sayısını döndür; ret durumunda durumu değiştirme."],
+    fa: ["`canBookGroup` را با بررسی `<=` و مجوز و ۴ آزمون اصلی پیاده‌سازی کن.", "نگهبان `INVALID_GROUP_BOOKING` را برای `requestedSeats < 1`، `freeSeats < 0` و نوع نادرست اضافه کن.", "پس از پذیرش، صندلی باقی‌مانده را برگردان و هنگام رد وضعیت را بدون تغییر بگذار."],
+  },
+  "build-lab-equipment-loan-checker": {
+    en: ["Implement map lookup with safe default `0` and clearance check.", "Reject empty `itemCode`, non-object `stockMap`, or non-boolean clearance with `INVALID_LOAN_INPUT`.", "Add a `requestedQty` parameter and return a descriptive reason string alongside the boolean."],
+    tr: ["Varsayılan `0` ile güvenli harita araması ve izin kontrolünü yaz.", "Boş `itemCode` veya yanlış türler için `INVALID_LOAN_INPUT` hatası döndür.", "`requestedQty` parametresi ekleyip kararın yanında kısa neden metni döndür."],
+    fa: ["جست‌وجوی امن با پیش‌فرض `0` و بررسی مجوز ایمنی را بنویس.", "برای `itemCode` خالی یا نوع نادرست خطای `INVALID_LOAN_INPUT` برگردان.", "پارامتر `requestedQty` بیفزا و همراه نتیجهٔ بولی، دلیل کوتاه برگردان."],
+  },
+  "build-event-waitlist-promoter": {
+    en: ["Filter eligible entries in order and return up to `openSeats` names.", "Validate `openSeats >= 0` and array input (`INVALID_WAITLIST_INPUT`) plus verify empty waitlist returns `[]`.", "Return both `{ promoted, remaining }` without mutating the original waitlist."],
+    tr: ["Uygun öğeleri sırayla filtreleyip en fazla `openSeats` ad döndür.", "`openSeats >= 0` ve dizi doğrulaması (`INVALID_WAITLIST_INPUT`) ekle; boş listenin `[]` döndüğünü sına.", "Girdi listesini bozmadan `{ promoted, remaining }` nesnesi döndür."],
+    fa: ["افراد واجد شرایط را به ترتیب پالایش کن و تا سقف `openSeats` نام برگردان.", "اعتبارسنجی `openSeats >= 0` و آرایه (`INVALID_WAITLIST_INPUT`) و حالت فهرست خالی را بیفزا.", "بدون تغییر فهرست اصلی، هر دو فهرست `{ promoted, remaining }` را برگردان."],
+  },
+  "build-attendance-eligibility-checker": {
+    en: ["Implement the 3 ordered attendance tiers (`ELIGIBLE`, `WARNING`, `INELIGIBLE`) with exact 80% and 60% tests.", "Guard `totalSessions <= 0`, `attended < 0`, `attended > totalSessions`, and non-integers with `INVALID_ATTENDANCE`.", "Accept a boolean array `[true, false, true]` of session records and compute `attended` and `totalSessions` first."],
+    tr: ["Sıralı 3 devam katmanını (`ELIGIBLE`, `WARNING`, `INELIGIBLE`) %80 ve %60 testleriyle yaz.", "`totalSessions <= 0`, `attended < 0`, `attended > totalSessions` ve yanlış türleri `INVALID_ATTENDANCE` ile koru.", "`[true, false, true]` boolean oturum listesinden devam sayısını hesaplayan yardımcı ekle."],
+    fa: ["سه ردهٔ مرتب (`ELIGIBLE`، `WARNING`، `INELIGIBLE`) را با آزمون‌های دقیق ۸۰٪ و ۶۰٪ پیاده‌سازی کن.", "نگهبان `INVALID_ATTENDANCE` را برای `totalSessions <= 0`، منفی و بیش از کل جلسات اضافه کن.", "آرایهٔ بولی جلسات مثل `[true, false, true]` را بپذیر و ابتدا شمارش را انجام بده."],
+  },
+  "port-capstone-project-to-second-language": {
+    en: ["Port `checkAttendance` to a second language and pass all typical + boundary cases.", "Verify exact `INVALID_ATTENDANCE` error parity across both languages using one shared fixture file.", "Add a CI workflow running both language test commands and reporting each runtime separately."],
+    tr: ["`checkAttendance` fonksiyonunu ikinci bir dile taşı ve tipik + sınır testlerini geçir.", "Tek ortak fixture dosyasıyla her iki dilde tam `INVALID_ATTENDANCE` hata eşitliğini doğrula.", "Her iki dil test komutunu çalıştıran ve ayrı raporlayan bir CI iş akışı ekle."],
+    fa: ["`checkAttendance` را به زبان دوم ببر و آزمون‌های عادی و مرزی را بگذران.", "همسانی دقیق خطای `INVALID_ATTENDANCE` را با یک فایل fixture مشترک در هر دو زبان بسنج.", "جریان CI بساز که فرمان آزمون هر دو زبان را اجرا و جداگانه گزارش کند."],
+  },
 };
 
 const en = {
