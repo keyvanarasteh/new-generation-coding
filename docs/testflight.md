@@ -19,6 +19,10 @@ Keep the Apple credentials in the protected `native-release` environment. Both t
 
 Internal groups with access to all builds receive the build through Apple. The workflow assigns the remaining selected groups after Apple reports the build valid. Use a credential with permission for the intended Apple action. A Developer-role credential supports binary uploads. Tester-group assignment and external Beta App Review can require an App Manager or administrator. Export-compliance questions remain in App Store Connect. [Apple upload roles](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/) · [Tester-group roles](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-testers-to-builds)
 
+## Export compliance
+
+`src-tauri/Info.plist` (macOS) and `src-tauri/Info.ios.plist` set `ITSAppUsesNonExemptEncryption` to `false`, so new builds do not wait on App Store Connect’s “Missing Compliance” question. The app uses standard HTTPS/TLS and signature verification. Review this answer before adding other encryption. A build uploaded without the key keeps its own state: answer it once under **TestFlight → Manage**, then run `distribute`.
+
 ## Run or recover a release
 
 Dispatch **TestFlight distribution** in GitHub Actions with a protected native tag that contains the workflow. The **Target native release tag** input can select an earlier release from the same repository. Operations for a release queue behind each other. For example, for `native-v0.1.3`:
@@ -53,8 +57,9 @@ Set the repository variable `PUBLISH_MACOS_TESTFLIGHT=true` to enable it. After 
 It also reuses `APPLE_TEAM_ID` and the three App Store Connect key secrets. To store the five secrets:
 
 1. In [Apple Developer profiles](https://developer.apple.com/account/resources/profiles/list), download **New Generation Coding macOS App Store** to a folder outside the repository.
-2. In Keychain Access, under **My Certificates**, export **Apple Distribution: Keyvan Arasteh** and **3rd Party Mac Developer Installer: Keyvan Arasteh** as two password-protected `.p12` files.
-3. Run `scripts/native/set-macos-appstore-secrets.sh PROFILE APP.p12 INSTALLER.p12`, then move the `.p12` files to encrypted storage or delete them.
+2. Run `scripts/native/set-macos-appstore-secrets.sh PROFILE` and allow the Keychain prompts. It exports the two identities in memory under a random password and pipes them to GitHub, so no `.p12` file is written.
+
+If Keychain refuses the export, export both identities from Keychain Access as password-protected `.p12` files and run `scripts/native/set-macos-appstore-secrets.sh PROFILE APP.p12 INSTALLER.p12`.
 
 The Apple Distribution certificate, installer certificate, and profile expire in July 2027.
 

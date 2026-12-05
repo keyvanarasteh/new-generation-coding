@@ -15,6 +15,9 @@ export function checkMacMetadata({ info, entitlements, architectures }, { bundle
       (buildNumber && info.CFBundleVersion !== buildNumber)) {
     throw new Error('The macOS app bundle identifier, version, or build number does not match this release.');
   }
+  if (info.ITSAppUsesNonExemptEncryption !== false) {
+    throw new Error('The macOS app must declare ITSAppUsesNonExemptEncryption as false.');
+  }
   if (!['arm64', 'x86_64'].every((architecture) => architectures.includes(architecture))) {
     throw new Error('The macOS App Store build must contain both arm64 and x86_64.');
   }

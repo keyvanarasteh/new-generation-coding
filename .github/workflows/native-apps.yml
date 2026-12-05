@@ -280,6 +280,7 @@ jobs:
             app=$(find src-tauri/gen/apple -type d -name '*.app' ! -path '*.xcarchive/*' -print -quit)
           fi
           test -n "$app"
+          test "$(plutil -extract ITSAppUsesNonExemptEncryption raw "$app/Info.plist")" = false
           mkdir -p native-artifacts
           ditto -c -k --keepParent "$app" native-artifacts/New-Generation-Coding-iOS-Simulator.zip
       - name: Build a signed App Store IPA

@@ -148,7 +148,7 @@ test('macOS lookups and waits filter by platform so an iOS build cannot be selec
 test('macOS package metadata must be universal, sandboxed, and match the release', () => {
   const expected = { bundleId: 'com.qrofessor.coding', version: '0.1.4', buildNumber: '31', teamId: 'TEAM' };
   const valid = {
-    info: { CFBundleIdentifier: expected.bundleId, CFBundleShortVersionString: '0.1.4', CFBundleVersion: '31' },
+    info: { CFBundleIdentifier: expected.bundleId, CFBundleShortVersionString: '0.1.4', CFBundleVersion: '31', ITSAppUsesNonExemptEncryption: false },
     entitlements: {
       'com.apple.security.app-sandbox': true,
       'com.apple.application-identifier': 'TEAM.com.qrofessor.coding',
@@ -158,6 +158,8 @@ test('macOS package metadata must be universal, sandboxed, and match the release
   };
   assert.equal(checkMacMetadata(valid, expected), '31');
   assert.throws(() => checkMacMetadata(valid, { ...expected, buildNumber: '32' }), /build number/);
+  const undeclared = { ...valid.info, ITSAppUsesNonExemptEncryption: undefined };
+  assert.throws(() => checkMacMetadata({ ...valid, info: undeclared }, expected), /ITSAppUsesNonExemptEncryption/);
   assert.throws(() => checkMacMetadata({ ...valid, architectures: ['arm64'] }, expected), /both arm64 and x86_64/);
   assert.throws(() => checkMacMetadata({ ...valid, entitlements: {} }, expected), /App Sandbox/);
   assert.throws(() => checkMacMetadata(valid, { ...expected, teamId: 'OTHER' }), /Apple team/);

@@ -13,3 +13,4 @@ __pycache__/
 /src-tauri/icons/
 /native-artifacts/
 /release-assets/
+.swift-cache.*/

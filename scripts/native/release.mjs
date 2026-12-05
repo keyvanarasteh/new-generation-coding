@@ -118,6 +118,7 @@ switch (command) {
     copyOne(files('src-tauri/gen/apple'), '.ipa', 'iOS.ipa');
     const build = verifyIosPackage(join('native-artifacts', `${prefix}-iOS.ipa`), {
       bundleId: config.identifier, version: config.version, buildNumber: process.env.GITHUB_RUN_NUMBER,
+      requireExportDeclaration: true,
     });
     console.log(`Verified iOS ${config.version} build ${build}.`);
     break;
