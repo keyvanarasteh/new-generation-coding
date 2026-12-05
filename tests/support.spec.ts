@@ -102,7 +102,7 @@ test('feedback requires acknowledgment and retains the draft if delivery is limi
   await page.getByRole('button', { name: 'Send feedback' }).click();
   expect(submissions).toHaveLength(0);
 
-  await page.getByLabel('I understand this feedback may be public.').check();
+  await page.getByLabel('I understand this feedback is sent to administrators.').check();
   await page.getByRole('button', { name: 'Send feedback' }).click();
   await expect(page.locator('[data-support-status]')).toContainText('limiting requests');
   await expect(page.getByLabel('Title')).toHaveValue('Translation example');

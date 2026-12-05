@@ -42,7 +42,7 @@ export const legalDocuments: Record<LegalSlug, Record<Locale, Document>> = {
       description: 'What the course stores, what you can send, and who receives it.',
       sections: [
         ['Project contact and hosting', 'Keyvan Arasteh operates the course and is the contact for privacy requests about course submissions. GitHub Pages hosts the site and processes network requests under GitHub’s privacy statement. The course has no accounts. Lesson completion stays in your browser.'],
-        ['Public feedback', 'Choosing Send feedback sends your category, title, message and site language to Qrofessor Core API for course support. The endpoint stores the submission and connection IP, may make submitted fields available in its public feed, and can forward the report to the team via Telegram. The form asks you to acknowledge that visibility before sending.'],
+        ['Course feedback', 'Choosing Send feedback sends your category, title, message and site language to Qrofessor Core API for course support. The service stores the submission and connection IP. Only administrators can read the submission, and the service can forward it to them via Telegram.'],
         ['Optional diagnostic reports', 'Diagnostics are off initially. When enabled in Settings, the latest eligible browser error stays on this device for review. Choosing Send report authorizes sending the visible report to Core API’s restricted-read telemetry store for diagnosis. The service also receives the connection IP and browser user agent. The report uses a random ID, public course route, error category, language, and optional course script and line number.'],
         ['Optional usage analytics', 'When Google Analytics is configured and you choose Allow analytics, Google receives measurements for public home and lesson pages so we can understand course usage. These include the public page route, course language, a cookie identifier and standard connection, browser, device and session information. The integration excludes account identifiers, lesson completion, feedback and diagnostic reports. You can turn off future collection in Settings. Contact the maintainer privately about data already sent.'],
         ['Storage, control and rights', 'You can delete the local draft or turn off capture in Settings. Reports that have already reached a service must be handled through the maintainer. No fixed server retention period is stated for this course. Contact the maintainer privately with the report ID if you have one to ask about retention, access, correction or deletion, or exercise other applicable data rights.'],
@@ -53,7 +53,7 @@ export const legalDocuments: Record<LegalSlug, Record<Locale, Document>> = {
       description: 'Dersin neyi sakladığı, ne gönderebildiğin ve veriyi kimin aldığı.',
       sections: [
         ['Proje sorumlusu ve barındırma', 'Dersi Keyvan Arasteh işletir ve ders bildirimlerine ilişkin gizlilik taleplerini kabul eder. Siteyi GitHub Pages barındırır ve ağ isteklerini GitHub gizlilik bildirimi kapsamında işler. Ders hesabı yoktur. Tamamlanan dersler tarayıcında kalır.'],
-        ['Herkese açık geri bildirim', 'Geri bildirim gönder’i seçtiğinde kategori, başlık, mesaj ve site dili ders desteği için Qrofessor Core API’ye gider. Servis bildirimi ve bağlantı IP adresini saklar, gönderilen alanları herkese açık akışında gösterebilir ve bildirimi Telegram üzerinden ekibe iletebilir. Form, göndermeden önce bu görünürlüğü onaylamanı ister.'],
+        ['Ders geri bildirimi', 'Geri bildirim gönder’i seçtiğinde kategori, başlık, mesaj ve site dili ders desteği için Qrofessor Core API’ye gider. Servis bildirimi ve bağlantı IP adresini saklar. Bildirimi yalnızca yöneticiler okuyabilir ve servis bildirimi onlara Telegram üzerinden iletebilir.'],
         ['İsteğe bağlı tanılama raporları', 'Tanılama başlangıçta kapalıdır. Ayarlar’dan açınca son uygun tarayıcı hatası incelemek için cihazda kalır. Raporu gönder’i seçmek, görünen raporun tanılama için Core API’nin erişimi kısıtlı telemetri deposuna iletilmesine izin verir. Servis bağlantı IP adresini ve tarayıcı tanımlayıcısını da alır. Rapor rastgele kimlik, herkese açık ders yolu, hata türü, dil ve varsa ders betiği ile satır numarasını içerir.'],
         ['İsteğe bağlı kullanım analitiği', 'Google Analytics yapılandırıldığında ve analitiğe izin verdiğinde Google, ders kullanımını anlamamız için herkese açık ana sayfa ve ders ziyaretlerine ilişkin ölçümleri alır. Bunlar herkese açık sayfa yolu, ders dili, çerez tanımlayıcısı ve standart bağlantı, tarayıcı, cihaz ve oturum bilgilerini içerir. Hesap kimlikleri, ders tamamlama bilgisi, geri bildirim ve tanılama raporları gönderilmez. Ayarlar’dan gelecekteki veri toplamayı kapatabilirsin. Gönderilmiş veriler için proje sorumlusuyla özel olarak iletişime geç.'],
         ['Saklama, denetim ve haklar', 'Yerel taslağı Ayarlar’dan silebilir veya kaydı kapatabilirsin. Servise ulaşan raporlar için proje sorumlusuyla iletişim kur. Bu ders için belirli bir sunucu saklama süresi yayımlanmamıştır. Saklama, erişim, düzeltme, silme veya geçerli diğer veri hakların için varsa rapor kimliğiyle özel olarak iletişime geç.'],
@@ -64,7 +64,7 @@ export const legalDocuments: Record<LegalSlug, Record<Locale, Document>> = {
       description: 'دوره چه چیزی ذخیره می‌کند، چه چیزی می‌توانی بفرستی و گیرنده کیست.',
       sections: [
         ['تماس با پروژه و میزبانی', 'کیوان آراسته دوره را اداره می‌کند و مسئول ارتباط دربارهٔ درخواست‌های حریم خصوصی ارسال‌های دوره است. گیت‌هاب پیجز سایت را میزبانی و درخواست‌های شبکه را طبق اطلاعیهٔ حریم خصوصی گیت‌هاب پردازش می‌کند. دوره حساب کاربری ندارد و تکمیل درس‌ها در مرورگر می‌ماند.'],
-        ['بازخورد عمومی', 'با انتخاب «ارسال بازخورد»، دسته، عنوان، پیام و زبان سایت برای پشتیبانی دوره به Qrofessor Core API می‌رسند. سرویس پیام و IP اتصال را ذخیره می‌کند، می‌تواند فیلدهای ارسال‌شده را در فهرست عمومی نشان دهد و گزارش را از راه تلگرام به تیم برساند. فرم پیش از ارسال تأیید می‌خواهد که این وضعیت را می‌دانی.'],
+        ['بازخورد دوره', 'با انتخاب «ارسال بازخورد»، دسته، عنوان، پیام و زبان سایت برای پشتیبانی دوره به Qrofessor Core API فرستاده می‌شوند. سرویس بازخورد و نشانی IP اتصال را ذخیره می‌کند. فقط مدیران می‌توانند بازخورد را بخوانند و سرویس می‌تواند آن را از طریق تلگرام به آن‌ها برساند.'],
         ['گزارش عیب‌یابی اختیاری', 'عیب‌یابی در ابتدا خاموش است. اگر در تنظیمات روشن شود، آخرین خطای واجد شرایط برای بررسی روی دستگاه می‌ماند. انتخاب «ارسال گزارش» اجازه می‌دهد گزارش مشاهده‌شده برای عیب‌یابی به بخش تله‌متری با دسترسی محدود Core API برود. سرویس IP اتصال و شناسهٔ مرورگر را نیز دریافت می‌کند. گزارش شناسهٔ تصادفی، مسیر عمومی درس، دستهٔ خطا، زبان و در صورت وجود نام فایل و شمارهٔ خط دارد.'],
         ['آمار بازدید اختیاری', 'اگر گوگل آنالیتیکس تنظیم شده باشد و اجازه بدهی، گوگل برای شناخت نحوهٔ استفاده از دوره، آمار بازدید از صفحهٔ اصلی و صفحه‌های عمومی درس را دریافت می‌کند. این داده‌ها شامل مسیر عمومی صفحه، زبان دوره، شناسهٔ کوکی و اطلاعات معمول اتصال، مرورگر، دستگاه و نشست است. شناسهٔ حساب، وضعیت تکمیل درس، بازخورد و گزارش عیب‌یابی ارسال نمی‌شود. می‌توانی گردآوری داده‌های بعدی را در تنظیمات خاموش کنی. دربارهٔ داده‌های ارسال‌شده، خصوصی با مسئول پروژه تماس بگیر.'],
         ['نگهداری، کنترل و حقوق', 'در تنظیمات می‌توانی پیش‌نویس محلی را حذف یا ثبت خطا را خاموش کنی. برای گزارش‌های رسیده به سرویس با مسئول پروژه تماس بگیر. برای این دوره دورهٔ ثابت نگهداری سرور اعلام نشده است. برای پرسش دربارهٔ نگهداری، دسترسی، اصلاح یا حذف، یا اعمال سایر حقوق دادهٔ قابل اجرا، به‌صورت خصوصی و در صورت وجود با شناسهٔ گزارش تماس بگیر.'],
@@ -106,7 +106,7 @@ export const legalDocuments: Record<LegalSlug, Record<Locale, Document>> = {
       description: 'Use the examples and feedback channels responsibly.',
       sections: [
         ['Practice in an authorized environment', 'Use the exercises on your own materials or systems you have permission to use. Respect other people’s privacy, intellectual property, and access controls.'],
-        ['Keep reporting channels useful', 'Send relevant feedback and avoid harassment, spam, and private information in public submissions. Report security concerns directly to the maintainer using the private contact on the feedback page.'],
+        ['Keep reporting channels useful', 'Send relevant feedback and leave out harassment, spam, and private information. Report security concerns directly to the maintainer using the private contact on the feedback page.'],
       ],
     },
     tr: {
@@ -114,7 +114,7 @@ export const legalDocuments: Record<LegalSlug, Record<Locale, Document>> = {
       description: 'Örnekleri ve geri bildirim kanallarını sorumlu biçimde kullan.',
       sections: [
         ['Yetkili ortamda alıştırma yap', 'Alıştırmaları kendi materyallerinde ya da kullanmaya yetkili olduğun sistemlerde yap. Başkalarının gizliliğine, fikri haklarına ve erişim denetimlerine saygı göster.'],
-        ['Bildirim kanallarını amacına uygun kullan', 'Konuyla ilgili bildirim gönder. Herkese açık bildirimlerde özel bilgi, taciz ve istenmeyen mesajlar bulunmasın. Güvenlik sorunlarında geri bildirim sayfasındaki özel iletişim yolunu kullan.'],
+        ['Bildirim kanallarını amacına uygun kullan', 'Konuyla ilgili geri bildirim gönder. Özel bilgi, taciz ve istenmeyen mesajlar gönderme. Güvenlik sorunlarında geri bildirim sayfasındaki özel iletişim yolunu kullan.'],
       ],
     },
     fa: {
@@ -122,7 +122,7 @@ export const legalDocuments: Record<LegalSlug, Record<Locale, Document>> = {
       description: 'از نمونه‌ها و راه‌های بازخورد مسئولانه استفاده کن.',
       sections: [
         ['در محیط مجاز تمرین کن', 'تمرین‌ها را روی منابع خودت یا سامانه‌هایی که اجازهٔ استفاده از آن‌ها را داری انجام بده. به حریم خصوصی، مالکیت فکری و کنترل دسترسی دیگران احترام بگذار.'],
-        ['راه‌های گزارش را مفید نگه دار', 'بازخورد مرتبط بفرست و در گزارش عمومی از آزار، پیام ناخواسته و اطلاعات خصوصی پرهیز کن. مشکل امنیتی را از راه تماس خصوصی در صفحهٔ بازخورد به مسئول پروژه گزارش بده.'],
+        ['راه‌های گزارش را مفید نگه دار', 'بازخورد مرتبط بفرست و از آزار، پیام ناخواسته و ارسال اطلاعات خصوصی پرهیز کن. مشکل امنیتی را از راه تماس خصوصی در صفحهٔ بازخورد به مسئول پروژه گزارش بده.'],
       ],
     },
   },
