@@ -36,6 +36,9 @@ export function verifyMacApp(app, expected) {
   if (!existsSync(join(app, 'Contents/embedded.provisionprofile'))) {
     throw new Error('The macOS app has no embedded provisioning profile.');
   }
+  if (!existsSync(join(app, 'Contents/Resources/PrivacyInfo.xcprivacy'))) {
+    throw new Error('The macOS app has no privacy manifest.');
+  }
   const info = plist(readFileSync(join(app, 'Contents/Info.plist')));
   const entitlements = plist(run('codesign', ['-d', '--entitlements', '-', '--xml', app], { stdio: ['ignore', 'pipe', 'pipe'] }));
   const architectures = run('lipo', ['-archs', join(app, 'Contents/MacOS', info.CFBundleExecutable)]).trim().split(/\s+/);

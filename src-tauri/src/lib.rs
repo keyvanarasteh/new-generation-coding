@@ -87,12 +87,19 @@ pub fn run() {
         native_analytics::native_analytics_send
     ]);
 
-    #[cfg(desktop)]
-    let builder = builder
-        .plugin(tauri_plugin_process::init())
-        .plugin(tauri_plugin_updater::Builder::new().build());
-
     let mut context: tauri::Context<tauri::Wry> = tauri::generate_context!();
+
+    // Store and CI builds carry no updater configuration, and the plugin cannot start without it.
+    #[cfg(desktop)]
+    let builder = {
+        let builder = builder.plugin(tauri_plugin_process::init());
+        if context.config().plugins.0.contains_key("updater") {
+            builder.plugin(tauri_plugin_updater::Builder::new().build())
+        } else {
+            builder
+        }
+    };
+
     context.assets = Box::new(course_cache::CourseAssets::new(context.assets));
     builder
         .run(context)

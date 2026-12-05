@@ -8,6 +8,7 @@ on:
       - 'src-tauri/src/capture.rs'
       - 'src-tauri/src/lib.rs'
       - 'src-tauri/Cargo.toml'
+      - 'src-tauri/src/course_cache.rs'
       - '.github/workflows/app-store-screenshots.yml'
 
 permissions:
@@ -53,6 +54,8 @@ jobs:
           scripts/screenshots/capture-ios.sh "$app" screenshots
       - name: Capture the Mac screens
         if: matrix.platform == 'macos'
+        env:
+          NGC_STORE_BUILD: '1'
         run: |
           npm run tauri -- icon public/favicon.svg
           npm run tauri -- build --ci --bundles app --features capture -- --locked

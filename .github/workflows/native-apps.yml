@@ -271,16 +271,19 @@ jobs:
           npm run tauri -- ios init --ci
           npm run tauri -- icon public/favicon.svg
           node scripts/native/ios-icons.mjs
+          bash scripts/native/ios-privacy-manifest.sh
       - name: Build an Apple silicon simulator app
         if: github.ref_type != 'tag'
         run: |
-          npm run tauri -- ios build --ci --debug --target aarch64-sim --no-sign
+          # Optimized like the store build, so the privacy manifest check sees the same imports.
+          npm run tauri -- ios build --ci --target aarch64-sim --no-sign
           app=$(find src-tauri/gen/apple -type d -name '*.app' -path '*/arm64-sim/*' -print -quit)
           if [[ -z "$app" ]]; then
             app=$(find src-tauri/gen/apple -type d -name '*.app' ! -path '*.xcarchive/*' -print -quit)
           fi
           test -n "$app"
           test "$(plutil -extract ITSAppUsesNonExemptEncryption raw "$app/Info.plist")" = false
+          bash scripts/native/check-privacy-manifest.sh "$app"
           mkdir -p native-artifacts
           ditto -c -k --keepParent "$app" native-artifacts/New-Generation-Coding-iOS-Simulator.zip
       - name: Build a signed App Store IPA
@@ -298,6 +301,8 @@ jobs:
           ios_config=$(jq -cn --arg build "$GITHUB_RUN_NUMBER" '{bundle:{iOS:{bundleVersion:$build}}}')
           npm run tauri -- ios build --ci --target aarch64 --export-method app-store-connect --config "$ios_config"
           node scripts/native/release.mjs stage-ios
+          unzip -q native-artifacts/*.ipa -d "$RUNNER_TEMP/ipa"
+          bash scripts/native/check-privacy-manifest.sh "$RUNNER_TEMP"/ipa/Payload/*.app
       - uses: actions/upload-artifact@v4
         with:
           name: native-ios
@@ -437,11 +442,15 @@ jobs:
         env:
           APPLE_SIGNING_IDENTITY: '-'
           APPLE_TEAM_ID: 85LMQ23WJC
+          NGC_STORE_BUILD: '1'
         run: |
           mkdir -p src-tauri/target
           echo 'placeholder' > src-tauri/target/appstore.provisionprofile
           npm run tauri -- build --ci --target universal-apple-darwin --bundles app --config src-tauri/tauri.appstore.conf.json -- --locked
-          node scripts/native/macos-package.mjs "src-tauri/target/universal-apple-darwin/release/bundle/macos/New Generation Coding.app"
+          app="src-tauri/target/universal-apple-darwin/release/bundle/macos/New Generation Coding.app"
+          node scripts/native/macos-package.mjs "$app"
+          bash scripts/native/check-privacy-manifest.sh "$app" Contents/Resources
+          bash scripts/native/macos-launch-check.sh "$app"
 
   # Runs after the GitHub release so a store problem cannot block the other installers.
   macos-testflight:

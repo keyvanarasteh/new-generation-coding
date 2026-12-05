@@ -2,7 +2,10 @@
   "bundle": {
     "macOS": {
       "entitlements": "./Entitlements.appstore.plist",
-      "files": { "embedded.provisionprofile": "target/appstore.provisionprofile" }
+      "files": {
+        "embedded.provisionprofile": "target/appstore.provisionprofile",
+        "Resources/PrivacyInfo.xcprivacy": "PrivacyInfo.xcprivacy"
+      }
     }
   }
 }
