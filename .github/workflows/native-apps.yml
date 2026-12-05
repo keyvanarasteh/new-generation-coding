@@ -294,7 +294,8 @@ jobs:
         run: |
           : "${IOS_CERTIFICATE:?Missing iOS distribution certificate}" "${IOS_CERTIFICATE_PASSWORD:?Missing certificate password}"
           : "${IOS_MOBILE_PROVISION:?Missing App Store provisioning profile}" "${APPLE_DEVELOPMENT_TEAM:?Missing Apple team ID}"
-          npm run tauri -- ios build --ci --target aarch64 --export-method app-store-connect --build-number "$GITHUB_RUN_NUMBER"
+          ios_config=$(jq -cn --arg build "$GITHUB_RUN_NUMBER" '{bundle:{iOS:{bundleVersion:$build}}}')
+          npm run tauri -- ios build --ci --target aarch64 --export-method app-store-connect --config "$ios_config"
           node scripts/native/release.mjs stage-ios
       - uses: actions/upload-artifact@v4
         with:
@@ -391,6 +392,25 @@ jobs:
   testflight:
     if: needs.release.outputs.published == 'true' && vars.PUBLISH_TESTFLIGHT == 'true'
     needs: release
-    uses: ./.github/workflows/testflight.yml
-    with:
-      release_tag: ${{ github.ref_name }}
+    runs-on: macos-15
+    environment: native-release
+    timeout-minutes: 70
+    concurrency:
+      group: testflight-${{ github.ref_name }}
+      queue: max
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/testflight
+        with:
+          release-tag: ${{ github.ref_name }}
+          operation: publish
+          apple-key: ${{ secrets.APPLE_API_KEY }}
+          apple-issuer: ${{ secrets.APPLE_API_ISSUER }}
+          apple-private-key: ${{ secrets.APPLE_API_KEY_P8 }}
+          app-id: ${{ vars.TESTFLIGHT_APP_ID }}
+          groups: ${{ vars.TESTFLIGHT_GROUPS }}
+          notes: ${{ vars.TESTFLIGHT_NOTES_JSON }}
+          external-review: ${{ vars.TESTFLIGHT_SUBMIT_EXTERNAL_REVIEW == 'true' }}

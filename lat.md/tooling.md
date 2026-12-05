@@ -10,4 +10,4 @@ Keep each pull request focused, record what you verified, and follow the build a
 
 - The [native workflow](../.github/workflows/native-apps.yml) builds installers and mobile artifacts on hosted runners. A version tag publishes signed artifacts and a verified asset manifest together. See the [native release guide](../docs/native-apps.md) for signing and store setup.
 
-- The [TestFlight workflow](../.github/workflows/testflight.yml) uses the native release environment to verify and upload the signed IPA, check Apple processing, and distribute an exact build to its configured beta groups. See the [TestFlight release guide](../docs/testflight.md) for status and handoff retries.
+- The native workflow checks that the signed IPA contains the exact GitHub workflow run number before staging it. The [TestFlight workflow](../.github/workflows/testflight.yml) uses the native release environment to verify and upload the IPA, check Apple processing, and distribute an exact build to its configured beta groups. See the [TestFlight release guide](../docs/testflight.md) for status and handoff retries.

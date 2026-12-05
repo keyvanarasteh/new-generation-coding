@@ -4,6 +4,7 @@ import { createReadStream } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { buildNumberPattern, verifyIosPackage } from './ios-package.mjs';
 import {
   betaDetails, betaGroups, courseApp, createAppStoreClient, distributeBuild, selectBuild,
   selectGroups, versionBuilds, waitForBuild,
@@ -11,7 +12,6 @@ import {
 
 const actions = new Set(['status', 'validate', 'upload', 'distribute', 'publish']);
 const versionPattern = /^\d+\.\d+\.\d+$/;
-const buildNumberPattern = /^\d+(?:\.\d+){0,2}$/;
 const duplicate = /DUPLICATE_BINARY_UPLOAD|redundant binary upload|(?:build number|bundle version).*already (?:exists|been uploaded)|(?:already uploaded).*build number/i;
 
 function execute(command, args, options = {}) {
@@ -28,24 +28,6 @@ async function checkChecksum(path, checksums) {
   const hash = createHash('sha256');
   for await (const chunk of createReadStream(path)) hash.update(chunk);
   if (hash.digest('hex') !== matching[0][1]) throw new Error('The IPA does not match the release checksum.');
-}
-
-function ipaIdentity(path) {
-  const listing = execute('unzip', ['-Z1', path], { encoding: 'utf8' });
-  if (listing.status !== 0) throw new Error('Unable to list the signed IPA.');
-  const info = listing.stdout.split(/\r?\n/).filter((entry) => /^Payload\/[^/]+\.app\/Info\.plist$/.test(entry));
-  if (info.length !== 1) throw new Error('Expected exactly one top-level app in the IPA.');
-  const plist = execute('unzip', ['-p', path, info[0]]);
-  if (plist.status !== 0) throw new Error('Unable to read the IPA Info.plist.');
-  const normalized = execute('plutil', ['-convert', 'json', '-o', '-', '-'], { input: plist.stdout, encoding: 'utf8' });
-  if (normalized.status !== 0) throw new Error('Unable to parse the IPA Info.plist.');
-  const attributes = JSON.parse(normalized.stdout);
-  return {
-    bundleId: attributes.CFBundleIdentifier,
-    version: attributes.CFBundleShortVersionString,
-    buildNumber: attributes.CFBundleVersion,
-    platform: attributes.CFBundleSupportedPlatforms?.[0] ?? attributes.DTPlatformName,
-  };
 }
 
 async function delivery(operation, path, credentials) {
@@ -119,13 +101,7 @@ try {
     if (!values.ipa || !values.checksums) throw new Error('Provide the published IPA and SHA256SUMS.txt.');
     path = resolve(values.ipa);
     await checkChecksum(path, values.checksums);
-    const identity = ipaIdentity(path);
-    if (identity.bundleId !== config.identifier || identity.version !== version ||
-        !buildNumberPattern.test(identity.buildNumber ?? '') || !/^iphoneos$/i.test(identity.platform ?? '') ||
-        (buildNumber && buildNumber !== identity.buildNumber)) {
-      throw new Error('The IPA bundle identifier, version, build number, or platform does not match this release.');
-    }
-    buildNumber = identity.buildNumber;
+    buildNumber = verifyIosPackage(path, { bundleId: config.identifier, version, buildNumber });
   }
   report.bundleId = config.identifier;
   report.buildNumber = buildNumber;
