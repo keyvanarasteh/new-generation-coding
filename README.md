@@ -1,52 +1,114 @@
+<div align="center">
+
 # New Generation Coding
 
-A 2026 guide for people learning to code from scratch. Start with a problem you can explain in everyday language. Draw the logic as a flowchart, work through a few examples by hand, and use a large language model (LLM) or coding agent to implement and test the solution.
+<a href="https://keyvanarasteh.github.io/new-generation-coding/">
+  <img src="docs/media/course-home.png" alt="New Generation Coding homepage with the learning path and an interactive flowchart preview" width="100%">
+</a>
 
-**Our promise is a workflow you can apply in any programming language.** The problem, decisions, and expected results carry over. For the implementation, use your chosen language’s official documentation, tools, and tests.
+**A free, open-source course for first-time programmers.** Learn to explain a problem, draw and trace its logic, and verify the implementation in any language.
 
-## DevOps-style planned coding
+[Open the course in English](https://keyvanarasteh.github.io/new-generation-coding/) · [Türkçe](https://keyvanarasteh.github.io/new-generation-coding/tr/) · [فارسی](https://keyvanarasteh.github.io/new-generation-coding/fa/)
 
-Vibe coding can leave requirements implicit and bugs unchecked. This guide makes the work reviewable by giving the learner and the AI agent the same plan, concrete examples, and tests they can run.
+[![GitHub Pages](https://github.com/keyvanarasteh/new-generation-coding/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/keyvanarasteh/new-generation-coding/actions/workflows/deploy-pages.yml) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-23694e)](LICENSE)
 
-1. **Define the problem.** Write down the inputs, expected outputs, and constraints.
-2. **Draw the logic.** Show the sequence of actions and where decisions send the program.
-3. **Work through examples.** Cover a typical input, a boundary, and an unexpected input when the problem defines how to handle it.
-4. **Implement in small changes.** Give the agent the plan and expected results. Ask it to check the language’s documentation and explain its approach before editing.
-5. **Verify and commit.** Run the tests, inspect the actual output and code changes, and commit once the result matches the plan.
+**105 micro-guides** · **14 micro-exams** · **3 languages** · **Installable for offline study**
 
-The course follows a study-room booking rule from problem statement and flowchart through implementation, tests, and a reviewed Git commit. The same checks run in Python, JavaScript, and Go. Separate practice projects cover library checkout and classroom quiz scoring.
+</div>
 
-## The site
+## Start learning
 
-[Open the course on GitHub Pages](https://keyvanarasteh.github.io/new-generation-coding/)
+| Start here | What you’ll do |
+| --- | --- |
+| [Trace your first decision](https://keyvanarasteh.github.io/new-generation-coding/learn/first-decision/) | Predict whether a score passes and step through the flowchart, including the exact threshold. |
+| [Follow the guided booking sequence](https://keyvanarasteh.github.io/new-generation-coding/#curriculum) | Take a room-booking rule from a plain-language requirement to a diagram, tests, and a focused code review. |
+| [Try a micro-exam](https://keyvanarasteh.github.io/new-generation-coding/micro-exams/) | Choose a midpoint or final check for any module and follow the worked answers back to the relevant lessons. |
+| [Build a capstone](https://keyvanarasteh.github.io/new-generation-coding/learn/port-capstone-project-to-second-language/) | Port a finished project to a second language and compare both implementations against the same fixtures. |
 
-The static Astro site serves English at `/`, Turkish at `/tr/`, and Persian at `/fa/`. The interface and lesson are translated in each language. Persian uses a right-to-left layout and self-hosted Vazirmatn. The site uses semantic HTML, native controls, keyboard focus indicators, and a text equivalent for the diagram. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Vazirmatn v33.003](https://github.com/rastikerdar/vazirmatn/releases/tag/v33.003)
+## Inside the course
 
-### Curriculum and progress
+| [Interactive flowchart](https://keyvanarasteh.github.io/new-generation-coding/learn/first-decision/) | [Debugging a loop](https://keyvanarasteh.github.io/new-generation-coding/learn/diagnose-off-by-one-loop-error/) |
+| --- | --- |
+| [![Flowchart showing the selected path for a score of 60](docs/media/flowchart-trace.png)](https://keyvanarasteh.github.io/new-generation-coding/learn/first-decision/) | [![Dark-mode lesson tracing the index and score at each step of a buggy loop](docs/media/loop-debugger.png)](https://keyvanarasteh.github.io/new-generation-coding/learn/diagnose-off-by-one-loop-error/) |
+| Run a boundary case through the decision. | See which index the loop skips and inspect the focused code diff. |
 
-The course has 105 micro-guides and 14 micro-exams across problem solving, flowcharts and logic, programming foundations, language workshops, DevOps-style planned coding with AI, testing and delivery, and practice projects. Each guide has its own address. Learners can compare outcomes, classify cards, order steps, or trace a process before revealing the explanation. Motion honors the browser’s reduced-motion preference.
+| [Micro-exams](https://keyvanarasteh.github.io/new-generation-coding/micro-exams/) | [Persian mobile navigation](https://keyvanarasteh.github.io/new-generation-coding/fa/learn/first-decision/) |
+| --- | --- |
+| [![Problem-solving exam with selected answers and a worked explanation](docs/media/micro-exam.png)](https://keyvanarasteh.github.io/new-generation-coding/micro-exams/) | <a href="https://keyvanarasteh.github.io/new-generation-coding/fa/learn/first-decision/"><img src="docs/media/persian-mobile.png" alt="Right-to-left Persian curriculum drawer on a phone" width="180"></a> |
+| Check an answer and open the guide that explains it. | Open the right-to-left curriculum drawer and find your current lesson. |
 
-Start with the first lesson from the homepage, search lesson and topic titles, or open a topic card to browse its lessons. Once you mark a lesson done, **Continue learning** links to the first unfinished lesson in curriculum order. The guided booking sequence expands from the curriculum. In a lesson, use the links below the title to jump to the scenario, activity, or learner task. On phones, the bottom bar keeps Home, Curriculum, and Settings within reach. Marking a lesson as done updates the curriculum progress meter. Open **Curriculum** from a lesson on a phone or tablet, or use the sidebar on a wide display. Progress is stored in the current browser and restored on later visits, including when switching between English, Turkish, and Persian. Clearing site data resets progress. The new problem-solving and flowchart guides end with short retrieval checks. Open **Micro-exams** from the curriculum to try the two problem-solving assessments with explanations and review links. Scores stay within the page.
+## How you learn
 
-The classification tree lives in `src/content/curriculum.ts` and supports up to six category levels. To add a micro-guide, choose a stable ID, write the three localized versions in the matching file under `src/content/guides/`, and place the ID in the tree. The build validates that each guide appears exactly once and that its activity has corresponding examples in all three languages. Lesson links and completion records use the ID, so you can move a guide to another category without breaking links or progress.
+1. **Define the problem.** Write down the inputs, outputs, constraints, and what counts as success.
+2. **Draw the logic.** Show the sequence, decisions, and loops in a flowchart.
+3. **Predict the result.** Walk through a typical case, a boundary, and an invalid input by hand.
+4. **Implement a small change.** Use your language’s tools and documentation. If you use an AI agent, give it the same plan and acceptance cases.
+5. **Verify and commit.** Run the tests, inspect the output and diff, and commit an explainable change.
 
-### Teaching format
+Each guide teaches one skill through a scenario, a prediction, a worked example, and a small task with a checkable result. The curriculum moves from problem solving and flowcharts through programming foundations, language workshops, planned coding with AI, testing and delivery, and practice projects. Python, JavaScript, and Go workshops share fixtures for selected contracts.
 
-Each guide explains why the skill matters, introduces an everyday scenario, invites a prediction, and demonstrates the result. The learner then gets a small task, a common mistake, and a check for the artifact they should produce. The three project briefs include basic, intermediate, and stretch variants, plus criteria for logic, verification, and review.
+### Study at your own pace
 
-Classification and purpose live in `src/content/curriculum.ts`. Each guide’s scenario and activity live in `src/content/guides/`. `src/content/practice.ts` gives every lesson a localized task and an expected result to check. The guide and its task share the same stable lesson ID.
+- Search the curriculum or resume at your first unfinished lesson. Progress stays in your browser and carries across the three languages.
+- Compare outcomes, sort cards, place steps in order, and trace changes in state. Keyboard controls, reduced motion, and text explanations are available.
+- Install the course from **Install and offline access** in the footer. Once the site reports that the lessons are ready, the three curricula, activities, exams, and downloadable fixture files are available offline.
+- Choose System, Light, or Dark in **Settings → Appearance**. Persian uses right-to-left layout and self-hosted Vazirmatn.
+
+## Run locally
+
+Requires Node.js 22.23.4 or later and npm 9.6.5 or later.
+
+```sh
+npm ci
+npm run dev
+```
+
+For a production preview under the GitHub Pages base path:
+
+```sh
+SITE_BASE=/new-generation-coding/ npm run build
+npm run preview
+```
+
+## Repository guide
+
+| Path | What you’ll find |
+| --- | --- |
+| [`src/content/curriculum.ts`](src/content/curriculum.ts) | The seven modules, stable lesson IDs, and prerequisite order. |
+| [`src/content/guides/`](src/content/guides/) and [`src/content/expansion/`](src/content/expansion/) | Localized guide activities, practice tasks, retrieval checks, and separate question and answer-key data. |
+| [`src/components/`](src/components/) | Shared Astro layouts, diagrams, curriculum navigation, and assessments. |
+| [`examples/`](examples/) | Shared cases and reference implementations in JavaScript, Python, and Go. |
+| [`lat.md/`](lat.md/lat.md) | Teaching, accessibility, build, and delivery standards. |
+
+## Verify a release
+
+The [shared booking contract](examples/booking/cases.json) supplies the same three cases to the Python, JavaScript, and Go examples. The example checks also verify that the intentionally faulty comparison fails only the zero-seat case. The [expanded fixtures](examples/expanded/cases.json) contain 112 cases across 23 contracts. JavaScript and Python run every case. Go also runs the single-seat booking, group booking, and list-count contracts against the same expanded file. The JavaScript suite verifies that the cases catch 23 deliberately faulty implementations. Lessons link to their fixture JSON files for offline practice. Run the examples with Node.js, Python 3, and Go installed.
+
+```sh
+npm run test:examples
+npx playwright install chromium
+SITE_BASE=/new-generation-coding/ npm run build
+npm test
+```
+
+Browser checks cover all localized lesson routes, several keyboard and visual activities, mobile Persian layout, reduced motion, the text fallback, project briefs, and saved completion.
+
+<details>
+<summary><b>Authoring, pilot, privacy, and publishing notes</b></summary>
+
+### Author a guide
+
+Choose a stable lesson ID, write the three localized versions, and place the ID once in the curriculum tree. Add the practice task and expected result under `src/content/practice.ts` or `src/content/expansion/`. Keep the learner-facing cases aligned across locales. The build validates IDs, prerequisites, and matching examples. Stable IDs preserve links and completion when a guide moves.
+
+### Offline assets
+
+The Astro build generates the legacy ICO, regular and maskable PNG icons, Apple touch icons, and light and dark Apple startup images from `public/favicon.svg`. It also writes a service worker for the completed static release. Apple startup variants are fetched separately from the offline course content. Test the PWA using a production build on HTTPS or localhost. [MDN web app manifests](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest) · [Apple web app launch images](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html)
 
 ### Beginner pilot
 
 Use the **Guided booking sequence** from the curriculum. Ask the learner to explain the room rule, draw a flowchart, predict 0, 1, and 2 free seats, run the before-and-after tests, and review the change before committing it. Then ask them to attempt the booking project on their own.
 
 For each step, record whether the learner completed it unaided, which hint they needed, and where the explanation or visual caused confusion. Collect the diagram, test output, and focused diff with the learner’s agreement. Record observations anonymously and keep individual submissions outside this public repository. Fix repeated points of confusion and repeat the same walkthrough with another beginner.
-
-### Install and read offline
-
-Open **Install and offline access** in the site footer. Use the browser’s install control or Add to Home Screen on Safari. The app opens in the language you installed from. Once the footer reports that lessons are available offline, all three curricula and their lesson activities are available in that browser, including pages you have never opened. Progress remains in browser storage. The header shows when the browser is offline or a release is ready. Use **Reload to update** when you have finished your current activity and are back online.
-
-The Astro build generates the legacy ICO, regular and maskable PNG icons, Apple touch icons, and light and dark Apple startup images from `public/favicon.svg`. It also writes a service worker for the completed static release. Apple startup variants are fetched separately from the offline course content. Test the PWA using a production build on HTTPS or localhost. [MDN web app manifests](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest) · [Apple web app launch images](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html)
 
 ### Feedback, optional diagnostics, and legal notices
 
@@ -68,36 +130,6 @@ For production, set the GitHub Actions repository variable `PAGES_GA4_MEASUREMEN
 
 The workflow runs a separate fixture build with a simulated tag and a test ID. The fixture is excluded from the Pages artifact and makes no requests to Google.
 
-### Verify a release
-
-The [shared booking contract](examples/booking/cases.json) supplies the same three cases to the Python, JavaScript, and Go examples. The example checks also verify that the intentionally faulty comparison fails only the zero-seat case. The [expanded fixtures](examples/expanded/cases.json) contain 112 cases across 23 contracts. JavaScript and Python run every case. Go also runs the single-seat booking, group booking, and list-count contracts against the same expanded file. The JavaScript suite verifies that the cases catch 23 deliberately faulty implementations. Lessons link to their fixture JSON files for offline practice. Run the examples with Node.js, Python 3, and Go installed.
-
-```sh
-npm run test:examples
-npx playwright install chromium
-SITE_BASE=/new-generation-coding/ npm run build
-npm test
-```
-
-Browser checks cover all localized lesson routes, several keyboard and visual activities, mobile Persian layout, reduced motion, the text fallback, the three project briefs, and saved completion.
-
-### Run locally
-
-Requires Node.js 22.23.4 or later and npm 9.6.5 or later.
-
-```sh
-npm ci
-npm run dev
-```
-
-Run `npm run build` to generate the static site in `dist/`. Run `npm run preview` to serve that build locally. For a host that serves the site under a subpath, set `SITE_BASE` at build time.
-
-```sh
-SITE_BASE=/new-generation-coding/ npm run build
-```
-
-Localized copy lives in `src/content/en.ts`, `src/content/tr.ts`, and `src/content/fa.ts`. Shared markup lives in `src/components/`.
-
 ### Deploy to GitHub Pages
 
 Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. This is already configured for this repository. The workflow verifies pull requests and verifies, builds, and publishes `dist/` on pushes to `main`. It reads the public URL and base path from the repository’s Pages settings. [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
@@ -110,6 +142,8 @@ scripts/deploy-page.sh
 ```
 
 Follow deployments in the [GitHub Actions workflow](https://github.com/keyvanarasteh/new-generation-coding/actions/workflows/deploy-pages.yml).
+
+</details>
 
 ## Contributing
 
