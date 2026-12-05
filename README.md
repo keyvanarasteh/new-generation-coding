@@ -1,19 +1,20 @@
 <div align="center">
-
-# New Generation Coding
-
-<a href="https://keyvanarasteh.github.io/new-generation-coding/">
-  <img src="docs/media/course-home.png" alt="New Generation Coding homepage with the learning path and an interactive flowchart preview" width="100%">
-</a>
-
-**A free, open-source course for first-time programmers.** Learn to explain a problem, draw and trace its logic, and verify the implementation in any language.
-
-[Open the course in English](https://keyvanarasteh.github.io/new-generation-coding/) · [Türkçe](https://keyvanarasteh.github.io/new-generation-coding/tr/) · [فارسی](https://keyvanarasteh.github.io/new-generation-coding/fa/)
-
-[![GitHub Pages](https://github.com/keyvanarasteh/new-generation-coding/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/keyvanarasteh/new-generation-coding/actions/workflows/deploy-pages.yml) [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-23694e)](LICENSE)
-
-**105 micro-guides** · **14 micro-exams** · **3 languages** · **Installable for offline study**
-
+  <h1>New Generation Coding</h1>
+  <p><a href="README.tr.md" lang="tr">Türkçe proje rehberi</a> · <a href="README.fa.md" lang="fa">راهنمای فارسی پروژه</a></p>
+  <a href="https://keyvanarasteh.github.io/new-generation-coding/">
+    <img src="docs/media/course-home.png" alt="New Generation Coding homepage with the learning path and a flowchart preview" width="100%">
+  </a>
+  <p><strong>A free, open-source course for first-time programmers.</strong> Learn to explain a problem, draw and trace its logic, and verify the implementation in any language.</p>
+  <p>
+    <a href="https://keyvanarasteh.github.io/new-generation-coding/">Open the course in English</a> ·
+    <a href="https://keyvanarasteh.github.io/new-generation-coding/tr/" lang="tr">Türkçe</a> ·
+    <a href="https://keyvanarasteh.github.io/new-generation-coding/fa/" lang="fa">فارسی</a>
+  </p>
+  <p>
+    <a href="https://github.com/keyvanarasteh/new-generation-coding/actions/workflows/deploy-pages.yml"><img src="https://github.com/keyvanarasteh/new-generation-coding/actions/workflows/deploy-pages.yml/badge.svg" alt="GitHub Pages build status"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-23694e" alt="Apache 2.0 license"></a>
+  </p>
+  <p><strong>105 micro-guides</strong> · <strong>14 micro-exams</strong> · <strong>3 languages</strong> · <strong>Installable for offline study</strong></p>
 </div>
 
 ## Start learning
@@ -41,7 +42,7 @@
 
 1. **Define the problem.** Write down the inputs, outputs, constraints, and what counts as success.
 2. **Draw the logic.** Show the sequence, decisions, and loops in a flowchart.
-3. **Predict the result.** Walk through a typical case, a boundary, and an invalid input by hand.
+3. **Predict the result.** Walk through a typical case and a boundary by hand. Include an invalid input when the problem defines how to handle it.
 4. **Implement a small change.** Use your language’s tools and documentation. If you use an AI agent, give it the same plan and acceptance cases.
 5. **Verify and commit.** Run the tests, inspect the output and diff, and commit an explainable change.
 
