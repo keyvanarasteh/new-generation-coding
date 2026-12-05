@@ -1,0 +1,16 @@
+name = "ngc-native-analytics"
+main = "index.mjs"
+compatibility_date = "2026-07-01"
+
+[[durable_objects.bindings]]
+name = "VIEW_DELIVERY"
+class_name = "ViewDelivery"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ViewDelivery"]
+
+[[ratelimits]]
+name = "VIEW_RATE_LIMIT"
+namespace_id = "1041"
+simple = { limit = 30, period = 60 }

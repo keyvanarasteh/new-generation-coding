@@ -13,11 +13,12 @@ const copy = nativeCopy[locale];
   <p data-native-unavailable hidden>{copy.unavailable}</p>
   <div class="support-actions">
     <button type="button" data-native-check hidden>{copy.check}</button>
-    <button type="button" data-native-install hidden>{copy.install}</button>
+    <button type="button" data-native-install data-apk-label={copy.apkInstall} hidden>{copy.install}</button>
     <a href={`${courseRepository}/releases`}>{copy.releases}</a>
   </div>
   <p role="status" data-native-status
     data-checking={copy.checking} data-current={copy.current}
-    data-available={copy.available} data-installing={copy.installing} data-failed={copy.failed}>
+    data-available={copy.available} data-installing={copy.installing} data-failed={copy.failed}
+    data-permission={copy.apkPermission} data-confirm={copy.apkConfirm}>
   </p>
 </section>

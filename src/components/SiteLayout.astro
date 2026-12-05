@@ -29,6 +29,7 @@ const languages = Object.keys(locales) as Locale[];
 const localizedUrl = (language: Locale) =>
   Astro.site ? new URL(localePath(language), Astro.site).href : localePath(language);
 const native = import.meta.env.PUBLIC_NATIVE_APP === '1';
+const nativeAnalyticsPath = native && (!path || path.startsWith('learn/')) ? localePath(locale) : undefined;
 const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? localizedUrl(locale) : undefined;
 ---
 <!doctype html>
@@ -44,7 +45,7 @@ const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? local
     <link rel="alternate" hreflang="x-default" href={localizedUrl('en')} />
     <title>{title ? `${title} | ${copy.brand}` : copy.brand}</title>
   </head>
-  <body data-support-scope={`${base}/`} data-support-route={localePath(locale)}>
+  <body data-native-analytics-path={nativeAnalyticsPath} data-support-scope={`${base}/`} data-support-route={localePath(locale)}>
     {!path && <CourseSplash locale={locale} base={base} />}
     <a class="skip-link" href="#main">{copy.skip}</a>
     <header class="site-header">

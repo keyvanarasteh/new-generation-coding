@@ -2235,16 +2235,23 @@ dependencies = [
 
 [[package]]
 name = "new-generation-coding"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
+ "base64 0.22.1",
+ "flate2",
+ "minisign-verify",
+ "semver",
  "serde",
  "serde_json",
+ "sha2",
  "tauri",
  "tauri-build",
  "tauri-plugin-http",
  "tauri-plugin-opener",
  "tauri-plugin-process",
  "tauri-plugin-updater",
+ "tempfile",
+ "tokio",
 ]
 
 [[package]]

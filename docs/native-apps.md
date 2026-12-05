@@ -1,6 +1,6 @@
 # Native course apps
 
-The Tauri 2 apps reuse the static Astro course on macOS, Windows, Linux, iOS, and Android. Each installer includes all three languages, lesson activities, micro-exams, fonts, and JSON fixtures. Progress and appearance stay in the app’s own storage across relaunches and updates. App and website progress are separate. Network access is used for external links, explicit support submissions, and update delivery. Native builds skip the Pages service worker and analytics.
+The Tauri 2 apps reuse the static Astro course on macOS, Windows, Linux, iOS, and Android. Each installer includes all three languages, lesson activities, micro-exams, fonts, and JSON fixtures. Progress and appearance stay in the app’s own storage across relaunches and updates. App and website progress are separate. Network access is used for external links, explicit support submissions, signed updates, and optional app analytics. Native builds use bundled or verified local course assets for offline reading and keep their own storage.
 
 ## Builds and installation
 
@@ -11,10 +11,20 @@ The Tauri 2 apps reuse the static Astro course on macOS, Windows, Linux, iOS, an
 | macOS 12+ | Notarized DMGs for Apple silicon and Intel | Settings → App updates downloads and verifies a release before restarting. |
 | Windows x64 | NSIS installer with a Tauri update signature and optional SignPath Authenticode | Settings → App updates. Windows may show a SmartScreen warning for an installer that lacks Authenticode. |
 | Linux x64 | AppImage and Debian package | Use Settings → App updates in the AppImage. For the Debian package, download and install the newer package. |
-| Android 7+ | Signed universal APK and Play AAB | Play installs updates for store users. APK users install the next APK signed with the same key. |
+| Android 7+ | Signed universal APK and Play AAB | Google Play updates Play installs. Sideloaded copies offer a verified APK and open the system installer after confirmation. |
 | iOS 14+ | Signed App Store Connect IPA | Install and update through TestFlight or the App Store. The IPA is an upload artifact for Apple distribution. |
 
-The desktop app checks GitHub for an available version in the background on startup. Installing a signed update requires the learner to choose **Install and restart**. Prefer the matching architecture and use the same package channel for updates. A developer or CI build without the release key shows updates as unavailable.
+The desktop app checks GitHub on startup, when the connection returns, and periodically while an app window is open. Installing a signed update requires the learner to choose **Install and restart**. Prefer the matching architecture and use the same package channel for updates. A developer or CI build without the release key shows updates as unavailable.
+
+## Refresh offline content
+
+GitHub releases include a signed course index and compressed static content. The app checks for newer compatible content while running and on reconnect. Android also schedules a network-constrained background download with WorkManager. The operating system schedules or suspends background execution on mobile. The app verifies a staged download before using it and activates it on reopen so an open lesson stays stable. A failed refresh leaves the verified local copy available.
+
+## Optional native analytics
+
+Use a separate web stream for the native course if native and Pages reports need independent settings. Deploy the Cloudflare Worker in `analytics-relay/` with `GA4_MEASUREMENT_ID` and the server secret `GA4_API_SECRET`. Set `NGC_NATIVE_ANALYTICS_ENDPOINT` in the GitHub `native-release` environment to the HTTPS URL ending in `/page-views`. Without a configured relay, analytics stay off in the app. Verify the sender with a staging stream before enabling collection.
+
+After an opt-in, the app queues real home and lesson opens for up to 48 hours and retries on reconnect. Withdrawal clears the local queue and random installation identifier. The relay throttles requests and deduplicates event IDs. Content downloads and update checks do not produce page views.
 
 ## Set up GitHub release signing
 
@@ -41,4 +51,4 @@ Set the two `PUBLISH_*` flags as repository variables so GitHub can select the s
 3. The release job verifies the updater signatures with the public key. It uploads the installers, SHA-256 checksums, signatures, and update manifest to a draft before publishing. The native updater reads `latest.json` from the repository's latest release. Keep **Latest** assigned to the newest native release.
 4. Verify installing and upgrading each package on its platform. Open Turkish and Persian lessons offline, exercise a flowchart, and confirm progress survives an update. Test optional support with a mock endpoint in development.
 
-For local development, install the [Tauri platform prerequisites](https://v2.tauri.app/start/prerequisites/), then run `npm ci`, `npm run tauri -- icon public/favicon.svg`, and `npm run tauri -- build`. For a mobile target, run `npm run tauri -- android init` or `npm run tauri -- ios init` before generating icons, then use the matching `android build` or `ios build` command. CI regenerates the platform scaffolds with the pinned Tauri CLI. The Rust and npm lockfiles are tracked.
+For local development, install the [Tauri platform prerequisites](https://v2.tauri.app/start/prerequisites/), then run `npm ci`, `npm run tauri -- icon public/favicon.svg`, and `npm run tauri -- build`. For a mobile target, run `npm run tauri -- android init` or `npm run tauri -- ios init` before generating icons. For Android, run `node scripts/native/prepare-android.mjs` after initialization. Use the matching `android build` or `ios build` command. CI regenerates the platform scaffolds with the pinned Tauri CLI. The Rust and npm lockfiles are tracked.

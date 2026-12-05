@@ -1,0 +1,20 @@
+---
+import type { Locale } from '../content';
+import { analyticsCopy } from '../analytics/copy';
+import { nativeCopy } from '../native/copy';
+import { courseHome } from '../support/links';
+const { locale } = Astro.props as { locale: Locale };
+const copy = analyticsCopy[locale];
+const native = nativeCopy[locale];
+---
+<section class="support-card" data-native-analytics aria-labelledby="native-analytics-title" hidden>
+  <h2 id="native-analytics-title">{copy.heading}</h2>
+  <p>{native.analyticsIntro}</p>
+  <div class="support-actions">
+    <button type="button" data-native-analytics-allow>{copy.allow}</button>
+    <button type="button" class="secondary-button" data-native-analytics-withdraw>{copy.withdraw}</button>
+  </div>
+  <p role="status" data-granted={native.analyticsGranted} data-denied={native.analyticsDenied}
+    data-unavailable={copy.unavailable}></p>
+  <a href={`${courseHome(locale)}legal/privacy/`}>{copy.privacy}</a>
+</section>
