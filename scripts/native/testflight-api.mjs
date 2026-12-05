@@ -91,10 +91,12 @@ export async function courseApp(client, bundleId, expectedAppId) {
   return apps[0];
 }
 
-export function versionBuilds(client, app, version, buildNumber) {
+export const platforms = { ios: 'IOS', macos: 'MAC_OS' };
+
+export function versionBuilds(client, app, version, buildNumber, platform = platforms.ios) {
   return client.list('/v1/builds', {
     'filter[app]': app.id,
-    'filter[preReleaseVersion.platform]': 'IOS',
+    'filter[preReleaseVersion.platform]': platform,
     'filter[preReleaseVersion.version]': version,
     ...(buildNumber ? { 'filter[version]': buildNumber } : {}),
     'fields[builds]': buildFields, sort: '-uploadedDate', limit: 200,
@@ -131,11 +133,11 @@ export function selectBuild(rows, buildNumber) {
 }
 
 export async function waitForBuild(client, app, version, buildNumber, {
-  maxWait = 30 * 60_000, interval = 30_000, now = Date.now, pause = sleep, log = console.log,
+  maxWait = 30 * 60_000, interval = 30_000, now = Date.now, pause = sleep, log = console.log, platform = platforms.ios,
 } = {}) {
   const deadline = now() + maxWait;
   for (;;) {
-    const rows = await versionBuilds(client, app, version, buildNumber);
+    const rows = await versionBuilds(client, app, version, buildNumber, platform);
     const build = selectBuild(rows, buildNumber);
     if (!build && rows.length && rows.every((item) => item.attributes.expired)) {
       throw new Error('The TestFlight builds for this version have expired.');

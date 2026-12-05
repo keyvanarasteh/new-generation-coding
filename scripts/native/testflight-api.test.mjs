@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { generateKeyPairSync, verify } from 'node:crypto';
 import test from 'node:test';
 import {
-  courseApp, createAppStoreClient, distributeBuild, selectBuild, selectGroups, versionBuilds, waitForBuild,
+  courseApp, createAppStoreClient, distributeBuild, platforms, selectBuild, selectGroups, versionBuilds, waitForBuild,
 } from './testflight-api.mjs';
+import { checkMacMetadata } from './macos-package.mjs';
 
 const app = { id: 'app', attributes: { bundleId: 'com.qrofessor.coding' } };
 const build = (processingState = 'VALID', extra = {}) => ({
@@ -134,4 +135,32 @@ test('export-compliance problems stop the handoff before a mutation', async () =
     },
   };
   await assert.rejects(distributeBuild(client, build(), [group('Internal', true)], {}), /export-compliance/);
+});
+
+test('macOS lookups and waits filter by platform so an iOS build cannot be selected', async () => {
+  const queries = [];
+  const client = { list: async (route, query) => { queries.push(query); return [build()]; } };
+  await versionBuilds(client, app, '0.1.4', '31', platforms.macos);
+  await waitForBuild(client, app, '0.1.4', '31', { platform: platforms.macos, log: () => {} });
+  assert.deepEqual(queries.map((query) => query['filter[preReleaseVersion.platform]']), ['MAC_OS', 'MAC_OS']);
+});
+
+test('macOS package metadata must be universal, sandboxed, and match the release', () => {
+  const expected = { bundleId: 'com.qrofessor.coding', version: '0.1.4', buildNumber: '31', teamId: 'TEAM' };
+  const valid = {
+    info: { CFBundleIdentifier: expected.bundleId, CFBundleShortVersionString: '0.1.4', CFBundleVersion: '31', ITSAppUsesNonExemptEncryption: false },
+    entitlements: {
+      'com.apple.security.app-sandbox': true,
+      'com.apple.application-identifier': 'TEAM.com.qrofessor.coding',
+      'com.apple.developer.team-identifier': 'TEAM',
+    },
+    architectures: ['x86_64', 'arm64'],
+  };
+  assert.equal(checkMacMetadata(valid, expected), '31');
+  assert.throws(() => checkMacMetadata(valid, { ...expected, buildNumber: '32' }), /build number/);
+  const undeclared = { ...valid.info, ITSAppUsesNonExemptEncryption: undefined };
+  assert.throws(() => checkMacMetadata({ ...valid, info: undeclared }, expected), /ITSAppUsesNonExemptEncryption/);
+  assert.throws(() => checkMacMetadata({ ...valid, architectures: ['arm64'] }, expected), /both arm64 and x86_64/);
+  assert.throws(() => checkMacMetadata({ ...valid, entitlements: {} }, expected), /App Sandbox/);
+  assert.throws(() => checkMacMetadata(valid, { ...expected, teamId: 'OTHER' }), /Apple team/);
 });

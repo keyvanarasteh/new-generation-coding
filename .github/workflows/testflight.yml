@@ -9,6 +9,12 @@ on:
         options: [status, validate, upload, distribute, publish]
         default: status
         required: true
+      platform:
+        description: Apple platform
+        type: choice
+        options: [ios, macos]
+        default: ios
+        required: true
       release_tag:
         description: Target native release tag. Default is the workflow tag.
         type: string
@@ -33,7 +39,7 @@ jobs:
     environment: native-release
     timeout-minutes: 70
     concurrency:
-      group: testflight-${{ inputs.release_tag || github.ref_name }}
+      group: testflight-${{ inputs.platform }}-${{ inputs.release_tag || github.ref_name }}
       queue: max
     steps:
       - uses: actions/checkout@v6
@@ -45,6 +51,8 @@ jobs:
           release-tag: ${{ inputs.release_tag || github.ref_name }}
           operation: ${{ inputs.operation }}
           build-number: ${{ inputs.build_number }}
+          platform: ${{ inputs.platform }}
+          team-id: ${{ vars.APPLE_TEAM_ID }}
           apple-key: ${{ secrets.APPLE_API_KEY }}
           apple-issuer: ${{ secrets.APPLE_API_ISSUER }}
           apple-private-key: ${{ secrets.APPLE_API_KEY_P8 }}

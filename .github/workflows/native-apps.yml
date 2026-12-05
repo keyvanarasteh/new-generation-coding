@@ -280,6 +280,7 @@ jobs:
             app=$(find src-tauri/gen/apple -type d -name '*.app' ! -path '*.xcarchive/*' -print -quit)
           fi
           test -n "$app"
+          test "$(plutil -extract ITSAppUsesNonExemptEncryption raw "$app/Info.plist")" = false
           mkdir -p native-artifacts
           ditto -c -k --keepParent "$app" native-artifacts/New-Generation-Coding-iOS-Simulator.zip
       - name: Build a signed App Store IPA
@@ -396,7 +397,7 @@ jobs:
     environment: native-release
     timeout-minutes: 70
     concurrency:
-      group: testflight-${{ github.ref_name }}
+      group: testflight-ios-${{ github.ref_name }}
       queue: max
     steps:
       - uses: actions/checkout@v6
@@ -407,6 +408,91 @@ jobs:
         with:
           release-tag: ${{ github.ref_name }}
           operation: publish
+          apple-key: ${{ secrets.APPLE_API_KEY }}
+          apple-issuer: ${{ secrets.APPLE_API_ISSUER }}
+          apple-private-key: ${{ secrets.APPLE_API_KEY_P8 }}
+          app-id: ${{ vars.TESTFLIGHT_APP_ID }}
+          groups: ${{ vars.TESTFLIGHT_GROUPS }}
+          notes: ${{ vars.TESTFLIGHT_NOTES_JSON }}
+          external-review: ${{ vars.TESTFLIGHT_SUBMIT_EXTERNAL_REVIEW == 'true' }}
+
+  # Pull requests and main compile an ad-hoc signed sandbox app to catch packaging errors.
+  macos-appstore-check:
+    if: github.ref_type != 'tag'
+    needs: frontend
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: rustup toolchain install stable --profile minimal
+      - run: rustup target add aarch64-apple-darwin x86_64-apple-darwin --toolchain stable
+      - run: npm ci
+      - run: npm run tauri -- icon public/favicon.svg
+      - name: Build and verify an ad-hoc signed App Store app
+        env:
+          APPLE_SIGNING_IDENTITY: '-'
+          APPLE_TEAM_ID: 85LMQ23WJC
+        run: |
+          mkdir -p src-tauri/target
+          echo 'placeholder' > src-tauri/target/appstore.provisionprofile
+          npm run tauri -- build --ci --target universal-apple-darwin --bundles app --config src-tauri/tauri.appstore.conf.json -- --locked
+          node scripts/native/macos-package.mjs "src-tauri/target/universal-apple-darwin/release/bundle/macos/New Generation Coding.app"
+
+  # Runs after the GitHub release so a store problem cannot block the other installers.
+  macos-testflight:
+    if: needs.release.outputs.published == 'true' && vars.PUBLISH_MACOS_TESTFLIGHT == 'true'
+    needs: release
+    runs-on: macos-15
+    environment: native-release
+    timeout-minutes: 110
+    permissions:
+      contents: write
+    concurrency:
+      group: testflight-macos-${{ github.ref_name }}
+      queue: max
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - name: Reuse an already published package
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          names=$(gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[].name')
+          if grep -qx New-Generation-Coding-macOS-AppStore.pkg <<< "$names"; then
+            echo 'found=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build, sign, verify, and publish the App Store package
+        if: steps.existing.outputs.found != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROFILE: ${{ secrets.MACOS_APP_STORE_PROVISION_PROFILE }}
+          APP_CERTIFICATE: ${{ secrets.MACOS_APP_STORE_APP_CERTIFICATE }}
+          APP_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_APP_STORE_APP_CERTIFICATE_PASSWORD }}
+          INSTALLER_CERTIFICATE: ${{ secrets.MACOS_APP_STORE_INSTALLER_CERTIFICATE }}
+          INSTALLER_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_APP_STORE_INSTALLER_CERTIFICATE_PASSWORD }}
+          APP_IDENTITY: ${{ vars.MACOS_APP_STORE_APP_SIGNING_IDENTITY }}
+          INSTALLER_IDENTITY: ${{ vars.MACOS_APP_STORE_INSTALLER_SIGNING_IDENTITY }}
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          NGC_RELEASE_PUBLIC_KEY: ${{ vars.TAURI_UPDATER_PUBLIC_KEY }}
+          NGC_NATIVE_ANALYTICS_ENDPOINT: ${{ vars.NGC_NATIVE_ANALYTICS_ENDPOINT }}
+        run: bash scripts/native/macos-appstore.sh
+      - uses: ./.github/actions/testflight
+        with:
+          release-tag: ${{ github.ref_name }}
+          operation: publish
+          platform: macos
+          team-id: ${{ vars.APPLE_TEAM_ID }}
           apple-key: ${{ secrets.APPLE_API_KEY }}
           apple-issuer: ${{ secrets.APPLE_API_ISSUER }}
           apple-private-key: ${{ secrets.APPLE_API_KEY_P8 }}
