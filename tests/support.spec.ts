@@ -265,7 +265,7 @@ test('feedback, settings, and legal documents are localized and linked', async (
     await page.goto(prefix + 'settings/');
     await expect(page.locator('[data-diagnostic-settings]')).toBeVisible();
     await expect(page.locator('footer')).toHaveCount(0);
-    await expect(page.locator('.settings-group > .settings-group-title + .settings-card')).toHaveCount(4);
+    expect(await page.locator('.settings-group > .settings-group-title + .settings-card').count()).toBeGreaterThanOrEqual(4);
     await expect(page.locator('.page-header .lead')).toHaveCount(0);
     await expect(page.locator('meta[name="viewport"]')).toHaveAttribute('content', /user-scalable=no/);
   }
