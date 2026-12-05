@@ -177,7 +177,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '17'
       - uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools'
@@ -191,16 +191,13 @@ jobs:
           sdkmanager 'ndk;28.2.13676358'
       - run: npm ci
       - run: npm run tauri -- android init --ci
-      - name: Resolve Android build tooling from Maven Central
+      - name: Pin the Android toolchain
+        working-directory: src-tauri/gen/android
         run: |
-          cat > src-tauri/gen/android/buildSrc/settings.gradle.kts <<'EOF'
-          pluginManagement {
-              repositories {
-                  mavenCentral()
-                  gradlePluginPortal()
-              }
-          }
-          EOF
+          # Keep the Gradle/AGP pair from the last verified qLar Android release.
+          sed -i -E 's/gradle-[0-9]+[.][0-9]+[.][0-9]+-bin[.]zip/gradle-9.6.1-bin.zip/' gradle/wrapper/gradle-wrapper.properties
+          printf '\ndistributionSha256Sum=9c0f7faeeb306cb14e4279a3e084ca6b596894089a0638e68a07c945a32c9e14\n' >> gradle/wrapper/gradle-wrapper.properties
+          sed -i -E 's/com[.]android[.]tools[.]build:gradle:[0-9]+[.][0-9]+[.][0-9]+/com.android.tools.build:gradle:9.3.1/g' build.gradle.kts buildSrc/build.gradle.kts
       - name: Install the platform required by the pinned Tauri template
         run: |
           sdk=$(sed -nE 's/^[[:space:]]*compileSdk = ([0-9]+).*$/\1/p' src-tauri/gen/android/app/build.gradle.kts)
