@@ -127,10 +127,9 @@ try {
     }
     buildNumber = identity.buildNumber;
   }
-  const app = await courseApp(client, config.identifier, process.env.TESTFLIGHT_APP_ID?.trim());
   report.bundleId = config.identifier;
   report.buildNumber = buildNumber;
-  const groups = await betaGroups(client, app);
+  const app = await courseApp(client, config.identifier, process.env.TESTFLIGHT_APP_ID?.trim());
   const builds = () => versionBuilds(client, app, version, buildNumber);
   const shouldDistribute = action === 'publish' || action === 'distribute';
 
@@ -138,14 +137,10 @@ try {
     const rows = await builds();
     report.builds = rows.map(({ id, attributes }) => ({ id, ...attributes }));
     if (rows.length === 1) report.beta = await betaDetails(client, rows[0]);
-    report.groups = groups.map(({ attributes }) => attributes);
+    report.groups = (await betaGroups(client, app)).map(({ attributes }) => attributes);
   } else if (action === 'validate') {
     report.delivery = await delivery(action, path, credentials);
   } else {
-    const selected = shouldDistribute ? selectGroups(
-      groups, (process.env.TESTFLIGHT_GROUPS ?? '').split(','), process.env.TESTFLIGHT_SUBMIT_EXTERNAL_REVIEW === 'true',
-    ) : [];
-    const notes = shouldDistribute ? notesFor(version) : {};
     if (action !== 'distribute') {
       const existing = selectBuild(await builds(), buildNumber);
       if (existing?.attributes.expired || ['FAILED', 'INVALID'].includes(existing?.attributes.processingState)) {
@@ -156,9 +151,13 @@ try {
       await checkpoint();
     }
     if (shouldDistribute) {
+      const selected = selectGroups(
+        await betaGroups(client, app), (process.env.TESTFLIGHT_GROUPS ?? '').split(','),
+        process.env.TESTFLIGHT_SUBMIT_EXTERNAL_REVIEW === 'true',
+      );
       const build = await waitForBuild(client, app, version, buildNumber, { maxWait: wait * 60_000 });
       report.build = { id: build.id, ...build.attributes };
-      report.distribution = await distributeBuild(client, build, selected, notes);
+      report.distribution = await distributeBuild(client, build, selected, notesFor(version));
     }
   }
 } catch (error) {
