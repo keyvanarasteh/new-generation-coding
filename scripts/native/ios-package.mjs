@@ -1,13 +1,16 @@
 import { execFileSync } from 'node:child_process';
 
 export const buildNumberPattern = /^\d+(?:\.\d+){0,2}$/;
+const maxBuffer = 8 * 1024 * 1024;
 
 export function verifyIosPackage(path, { bundleId, version, buildNumber }) {
-  const entries = execFileSync('unzip', ['-Z1', path], { encoding: 'utf8' });
+  const entries = execFileSync('unzip', ['-Z1', path], { encoding: 'utf8', maxBuffer });
   const info = entries.split(/\r?\n/).filter((entry) => /^Payload\/[^/]+\.app\/Info\.plist$/.test(entry));
   if (info.length !== 1) throw new Error('Expected exactly one top-level app in the IPA.');
-  const plist = execFileSync('unzip', ['-p', path, info[0]]);
-  const normalized = execFileSync('plutil', ['-convert', 'json', '-o', '-', '-'], { input: plist, encoding: 'utf8' });
+  const plist = execFileSync('unzip', ['-p', path, info[0]], { maxBuffer });
+  const normalized = execFileSync('plutil', ['-convert', 'json', '-o', '-', '-'], {
+    input: plist, encoding: 'utf8', maxBuffer,
+  });
   const attributes = JSON.parse(normalized);
   if (attributes.CFBundleIdentifier !== bundleId || attributes.CFBundleShortVersionString !== version ||
       !buildNumberPattern.test(attributes.CFBundleVersion ?? '') ||
