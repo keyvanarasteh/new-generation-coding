@@ -1,6 +1,6 @@
 # TestFlight release operations
 
-The [TestFlight distribution workflow](../.github/workflows/testflight.yml) uses the signed App Store Connect IPA published by the native release workflow. GitHub Actions builds the IPA with stable Xcode 26, an opaque iOS asset catalog, and a build number from the native workflow run. The publisher checks the GitHub release checksum and the IPA’s bundle ID, marketing version, build number, and platform before sending it to Apple.
+The [TestFlight distribution workflow](../.github/workflows/testflight.yml) uses the signed App Store Connect IPA published by the native release workflow. GitHub Actions builds the IPA with stable Xcode 26 and an opaque iOS asset catalog. The native workflow sets `CFBundleVersion` to its GitHub run number and verifies the signed IPA before staging it. The publisher checks the GitHub release checksum and the IPA’s bundle ID, marketing version, build number, and platform before sending it to Apple.
 
 ## Configuration
 
@@ -19,12 +19,12 @@ Internal groups with access to all builds receive the build through Apple. The w
 
 ## Run or recover a release
 
-Dispatch **TestFlight distribution** in GitHub Actions with a protected native tag that contains the workflow. The **Target native release tag** input can select an earlier release from the same repository. Operations for a release queue behind each other. For example, once the workflow is released in `native-v0.1.2`:
+Dispatch **TestFlight distribution** in GitHub Actions with a protected native tag that contains the workflow. The **Target native release tag** input can select an earlier release from the same repository. Operations for a release queue behind each other. For example, for `native-v0.1.3`:
 
 ```sh
-gh workflow run testflight.yml --ref native-v0.1.2 -f operation=status
-gh workflow run testflight.yml --ref native-v0.1.2 -f operation=publish
-gh workflow run testflight.yml --ref native-v0.1.2 -f operation=distribute -f build_number=31
+gh workflow run testflight.yml --ref native-v0.1.3 -f operation=status
+gh workflow run testflight.yml --ref native-v0.1.3 -f operation=publish
+gh workflow run testflight.yml --ref native-v0.1.3 -f operation=distribute -f build_number=31
 ```
 
 | Operation | Result |

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { copyFileSync, createReadStream, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
+import { verifyIosPackage } from './ios-package.mjs';
 
 const config = JSON.parse(readFileSync('src-tauri/tauri.conf.json', 'utf8'));
 const prefix = 'New-Generation-Coding';
@@ -113,9 +114,14 @@ switch (command) {
     }
     break;
   }
-  case 'stage-ios':
+  case 'stage-ios': {
     copyOne(files('src-tauri/gen/apple'), '.ipa', 'iOS.ipa');
+    const build = verifyIosPackage(join('native-artifacts', `${prefix}-iOS.ipa`), {
+      bundleId: config.identifier, version: config.version, buildNumber: process.env.GITHUB_RUN_NUMBER,
+    });
+    console.log(`Verified iOS ${config.version} build ${build}.`);
     break;
+  }
   case 'manifest': {
     const { GITHUB_SERVER_URL: server, GITHUB_REPOSITORY: repository } = process.env;
     const platforms = {};

@@ -1,6 +1,6 @@
 [package]
 name = "new-generation-coding"
-version = "0.1.2"
+version = "0.1.3"
 description = "An offline-first course for first-time programmers"
 license = "Apache-2.0"
 edition = "2021"
