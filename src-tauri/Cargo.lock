@@ -2238,6 +2238,7 @@ name = "new-generation-coding"
 version = "0.1.1"
 dependencies = [
  "serde",
+ "serde_json",
  "tauri",
  "tauri-build",
  "tauri-plugin-http",
