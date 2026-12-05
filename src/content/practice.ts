@@ -1,11 +1,13 @@
 import type { LessonId } from './curriculum';
 import type { Locale } from '.';
+import { expandedPractice } from './expansion/practice';
 
 type NoteText = readonly [commonMistake: string, task: string, expectedEvidence: string];
 
 const note = (en: NoteText, tr: NoteText, fa: NoteText): Record<Locale, NoteText> => ({ en, tr, fa });
 
 export const practice = {
+  ...expandedPractice,
   'describe-the-problem': note(
     ['Starting with a tool or screen before stating the rule.', 'Write a one-sentence rule for borrowing a library book.', 'Your sentence names the reader, the action, and the condition for borrowing.'],
     ['Kuralı yazmadan araç ya da ekran seçmek.', 'Kütüphaneden kitap ödünç almak için tek cümlelik bir kural yaz.', 'Cümlende okur, eylem ve ödünç alma koşulu var.'],

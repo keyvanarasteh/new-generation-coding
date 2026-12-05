@@ -17,7 +17,10 @@ const labels = activityCopy[locale];
 const visual = visualCopy[locale];
 const isLoop = lesson === 'repeat-until-done';
 const isNested = lesson === 'trace-nested-decision';
-const isStateTrace = lesson === 'watch-variable-change' || lesson === 'walk-through-list' || lesson === 'function-input-result';
+const isStateTrace = [
+  'watch-variable-change', 'walk-through-list', 'function-input-result',
+  'trace-state-before-and-after', 'count-passes-with-loop-table', 'stop-loop-early-on-match',
+].some((id) => id === lesson);
 const evidence = ['checkable-agent-task', 'read-the-diff', 'first-function-python', 'first-function-javascript', 'first-function-go', 'same-inputs-two-languages'].some((id) => id === lesson);
 const number = new Intl.NumberFormat(locale);
 const [, , scenario, prompt, examples, explanation] = guide.text[locale];

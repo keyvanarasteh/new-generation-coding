@@ -4,10 +4,10 @@ test('all localized lessons and alternate routes have tasks and activities', asy
   test.setTimeout(60_000);
   for (const [locale, prefix, direction] of [['en', '', 'ltr'], ['tr', 'tr/', 'ltr'], ['fa', 'fa/', 'rtl']]) {
     await page.goto(prefix || './');
-    await expect(page.locator('#curriculum progress')).toHaveAttribute('max', '33');
+    await expect(page.locator('#curriculum progress')).toHaveAttribute('max', '57');
     await expect(page.locator('.pilot-path a')).toHaveCount(7);
     const links = await page.locator('.lesson-row a').evaluateAll((nodes) => nodes.map((node) => (node as HTMLAnchorElement).href));
-    expect(new Set(links).size).toBe(33);
+    expect(new Set(links).size).toBe(57);
 
     for (let offset = 0; offset < links.length; offset += 8) {
       await Promise.all(links.slice(offset, offset + 8).map(async (href) => {
@@ -239,7 +239,7 @@ test('the homepage offers the first unfinished lesson in the selected language',
   const home = await context.newPage();
   await home.goto('fa/');
   const resume = home.getByRole('link', { name: /ادامهٔ یادگیری/ });
-  await expect(resume).toHaveAttribute('href', /fa\/learn\/name-inputs-outputs\/$/);
+  await expect(resume).toHaveAttribute('href', /fa\/learn\/spot-missing-rule\/$/);
   await page.getByRole('checkbox').uncheck();
   await expect(resume).toBeHidden();
   await expect(home.getByRole('link', { name: 'شروع یادگیری' })).toBeVisible();
@@ -275,4 +275,63 @@ test('phone navigation is reachable and leaves the footer and lesson anchors uno
   })).toBe(true);
   await page.setViewportSize({ width: 1024, height: 720 });
   await expect(bar).toBeHidden();
+});
+
+test('new guides show the matching activity and a separate retrieval score', async ({ page }) => {
+  await page.goto('learn/guard-against-blocked-step/');
+  await page.locator('[data-compare]').nth(1).click();
+  await expect(page.locator('[data-case-row][data-selected]')).toContainText('no slip printed');
+
+  await page.goto('learn/count-passes-with-loop-table/');
+  await expect(page.locator('[data-step-state]').first()).toContainText('5 papers');
+  await page.getByRole('button', { name: 'Next step' }).click();
+  await expect(page.locator('[data-step-state]').nth(1)).toContainText('3 remain');
+
+  await page.goto('learn/spot-missing-rule/');
+  const check = page.locator('[data-assessment]');
+  await expect(check.locator('[data-assessment-answer]')).not.toHaveAttribute('open');
+  await check.locator('input[value="b"]').check();
+  await check.getByRole('button', { name: 'Check answers' }).click();
+  await expect(check.locator('[data-assessment-score]')).toHaveText('1 of 1 points.');
+  await expect(check.locator('[data-assessment-answer]')).toHaveAttribute('open');
+  await expect(page.locator('input[data-lesson]')).not.toBeChecked();
+});
+
+test('Persian micro-exams grade native radio choices and link to lesson review', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.goto('fa/');
+  await page.getByRole('link', { name: 'آزمون‌های کوتاه' }).click();
+  await expect(page).toHaveURL(/fa\/micro-exams\/$/);
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  const exam = page.locator('[data-assessment]').first();
+  const questions = exam.locator('[data-assessment-question]');
+  let total = 0;
+  for (const question of await questions.all()) {
+    const correct = await question.getAttribute('data-correct-option');
+    total += Number(await question.getAttribute('data-points'));
+    await question.locator(`input[value="${correct}"]`).check();
+  }
+  await exam.getByRole('button', { name: 'بررسی پاسخ‌ها' }).click();
+  const score = new Intl.NumberFormat('fa').format(total);
+  await expect(exam.locator('[data-assessment-score]')).toHaveText(`${score} از ${score} امتیاز.`);
+  await expect(exam.locator('[data-assessment-answer]').first().getByRole('link')).toHaveAttribute('href', /fa\/learn\/spot-missing-rule\/$/);
+  await questions.first().locator('input[value="opt-a"]').check();
+  await expect(exam.locator('[data-assessment-score]')).toBeEmpty();
+  await expect(questions.first().locator('details')).not.toHaveAttribute('open');
+});
+
+test('Turkish micro-exam worked answers are readable without scripts', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  try {
+    const page = await context.newPage();
+    await page.goto('tr/micro-exams/');
+    await expect(page.getByRole('heading', { name: 'Mini sınavlar' })).toBeVisible();
+    const question = page.locator('[data-assessment-question]').first();
+    await question.getByText('Yanıtı ve gerekçesini göster', { exact: true }).press('Enter');
+    await expect(question.getByText('Doğru yanıt', { exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Yanıtları kontrol et' })).toHaveCount(0);
+  } finally {
+    await context.close();
+  }
 });

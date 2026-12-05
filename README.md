@@ -24,9 +24,9 @@ The static Astro site serves English at `/`, Turkish at `/tr/`, and Persian at `
 
 ### Curriculum and progress
 
-The course has 33 micro-guides across problem solving, flowcharts and logic, programming foundations, language workshops, DevOps-style planned coding with AI, testing and delivery, and practice projects. Each guide has its own address. Learners can compare outcomes, classify cards, order steps, or trace a process before revealing the explanation. Motion honors the browser’s reduced-motion preference.
+The course has 57 micro-guides across problem solving, flowcharts and logic, programming foundations, language workshops, DevOps-style planned coding with AI, testing and delivery, and practice projects. Each guide has its own address. Learners can compare outcomes, classify cards, order steps, or trace a process before revealing the explanation. Motion honors the browser’s reduced-motion preference.
 
-Start with the first lesson from the homepage, search lesson and topic titles, or open a topic card to browse its lessons. Once you mark a lesson done, **Continue learning** links to the first unfinished lesson in curriculum order. The guided booking sequence expands from the curriculum. In a lesson, use the links below the title to jump to the scenario, activity, or learner task. On phones, the bottom bar keeps Home, Curriculum, and Settings within reach. Marking a lesson as done updates the curriculum progress meter. Open **Curriculum** from a lesson on a phone or tablet, or use the sidebar on a wide display. Progress is stored in the current browser and restored on later visits, including when switching between English, Turkish, and Persian. Clearing site data resets progress.
+Start with the first lesson from the homepage, search lesson and topic titles, or open a topic card to browse its lessons. Once you mark a lesson done, **Continue learning** links to the first unfinished lesson in curriculum order. The guided booking sequence expands from the curriculum. In a lesson, use the links below the title to jump to the scenario, activity, or learner task. On phones, the bottom bar keeps Home, Curriculum, and Settings within reach. Marking a lesson as done updates the curriculum progress meter. Open **Curriculum** from a lesson on a phone or tablet, or use the sidebar on a wide display. Progress is stored in the current browser and restored on later visits, including when switching between English, Turkish, and Persian. Clearing site data resets progress. The new problem-solving and flowchart guides end with short retrieval checks. Open **Micro-exams** from the curriculum to try the two problem-solving assessments with explanations and review links. Scores stay within the page.
 
 The classification tree lives in `src/content/curriculum.ts` and supports up to six category levels. To add a micro-guide, choose a stable ID, write the three localized versions in the matching file under `src/content/guides/`, and place the ID in the tree. The build validates that each guide appears exactly once and that its activity has corresponding examples in all three languages. Lesson links and completion records use the ID, so you can move a guide to another category without breaking links or progress.
 
@@ -70,7 +70,7 @@ The workflow runs a separate fixture build with a simulated tag and a test ID. T
 
 ### Verify a release
 
-The [shared booking contract](examples/booking/cases.json) supplies the same three cases to the Python, JavaScript, and Go examples. The example checks also verify that the intentionally faulty comparison fails only the zero-seat case. Run the examples with Node.js, Python 3, and Go installed.
+The [shared booking contract](examples/booking/cases.json) supplies the same three cases to the Python, JavaScript, and Go examples. The example checks also verify that the intentionally faulty comparison fails only the zero-seat case. The [expanded JavaScript contracts](examples/expanded/cases.json) verify the new threshold, sequencing, loop, and input-validation examples. Run the examples with Node.js, Python 3, and Go installed.
 
 ```sh
 npm run test:examples

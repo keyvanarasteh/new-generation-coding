@@ -12,7 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "playwright test",
-    "test:examples": "node scripts/check-booking-demo.mjs && node --test examples/booking/booking.test.mjs && python3 examples/booking/booking.py && go run examples/booking/booking.go"
+    "test:examples": "node scripts/check-booking-demo.mjs && node --test examples/booking/booking.test.mjs examples/expanded/contracts.test.mjs && python3 examples/booking/booking.py && go run examples/booking/booking.go"
   },
   "dependencies": {
     "astro": "7.4.14"

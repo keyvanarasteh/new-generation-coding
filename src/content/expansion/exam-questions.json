@@ -1,0 +1,449 @@
+[
+  {
+    "examId": "exam-m1-mid",
+    "moduleId": "problem-solving",
+    "placement": "midpoint",
+    "title": {
+      "en": "Problem Solving — Midpoint Micro-Exam",
+      "tr": "Problem Çözme — Ara Mikro Sınav",
+      "fa": "حل مسئله — آزمون میانی"
+    },
+    "coveredGuideIds": [
+      "describe-the-problem",
+      "spot-missing-rule",
+      "separate-rule-from-ui",
+      "name-inputs-outputs",
+      "state-assumptions-constraints",
+      "define-valid-input-range",
+      "handle-missing-or-invalid-input",
+      "distinguish-data-and-state"
+    ],
+    "questions": [
+      {
+        "questionId": "m1-mid-q1",
+        "guideIds": [
+          "describe-the-problem",
+          "spot-missing-rule"
+        ],
+        "type": "case-selection",
+        "points": 2,
+        "scenario": {
+          "en": "A community center wants a bicycle loan checker for weekend visitors.",
+          "tr": "Bir toplum merkezi hafta sonu ziyaretçileri için bisiklet ödünç denetleyicisi istiyor.",
+          "fa": "یک مرکز محلی برای بازدیدکنندگان آخر هفته بررسی‌کنندهٔ امانت دوچرخه می‌خواهد."
+        },
+        "prompt": {
+          "en": "Which statement gives two teammates the same checkable rule to implement?",
+          "tr": "Hangi cümle iki ekip arkadaşına aynı kontrol edilebilir kuralı verir?",
+          "fa": "کدام جمله قاعده‌ای یکسان و قابل بررسی به دو هم‌تیمی می‌دهد؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Build a friendly bicycle rental portal for weekend guests",
+              "tr": "Hafta sonu misafirleri için kullanıcı dostu bir bisiklet portalı yap",
+              "fa": "یک سامانهٔ دوستانهٔ کرایهٔ دوچرخه برای مهمانان آخر هفته بساز"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Approve a visitor bicycle loan only when freeBikes > 0 and the visitor holds a valid photo ID",
+              "tr": "Ziyaretçi bisiklet ödüncünü yalnızca freeBikes > 0 ise ve geçerli kimlik varsa onayla",
+              "fa": "امانت دوچرخه را فقط وقتی تأیید کن که freeBikes > 0 باشد و بازدیدکننده کارت شناسایی معتبر داشته باشد"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Show bicycle photos in a three-column grid on the home page",
+              "tr": "Ana sayfada bisiklet fotoğraflarını üç sütunlu ızgarada göster",
+              "fa": "عکس دوچرخه‌ها را در سه ستون در صفحهٔ اصلی نمایش بده"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m1-mid-q2",
+        "guideIds": [
+          "name-inputs-outputs",
+          "distinguish-data-and-state"
+        ],
+        "type": "classification",
+        "points": 2,
+        "scenario": {
+          "en": "A campus print kiosk receives a student ID and page count, checks the student’s remaining print quota, and returns Approved or Declined.",
+          "tr": "Kampüs yazıcı noktası öğrenci numarası ile sayfa sayısını alır, öğrencinin kalan baskı kotasını okur ve Onaylandı ya da Reddedildi döndürür.",
+          "fa": "کیوسک چاپ دانشگاه شمارهٔ دانشجویی و تعداد صفحه را می‌گیرد، سهمیهٔ باقی‌ماندهٔ دانشجو را می‌خواند و تأیید یا رد برمی‌گرداند."
+        },
+        "prompt": {
+          "en": "Which classification is completely accurate?",
+          "tr": "Hangi sınıflandırma bütünüyle doğrudur?",
+          "fa": "کدام دسته‌بندی کاملاً درست است؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Request input: page count · Stored state: remaining quota · Output: Approved or Declined",
+              "tr": "İstek girdisi: sayfa sayısı · Kayıtlı durum: kalan kota · Çıktı: Onaylandı veya Reddedildi",
+              "fa": "ورودی درخواست: تعداد صفحه · وضعیت ذخیره‌شده: سهمیهٔ باقی‌مانده · خروجی: تأیید یا رد"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Request input: Approved or Declined · Output: page count and remaining quota",
+              "tr": "İstek girdisi: Onaylandı veya Reddedildi · Çıktı: sayfa sayısı ve kalan kota",
+              "fa": "ورودی درخواست: تأیید یا رد · خروجی: تعداد صفحه و سهمیهٔ باقی‌مانده"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Stored state: page count · Output: student ID",
+              "tr": "Kayıtlı durum: sayfa sayısı · Çıktı: öğrenci numarası",
+              "fa": "وضعیت ذخیره‌شده: تعداد صفحه · خروجی: شمارهٔ دانشجویی"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m1-mid-q3",
+        "guideIds": [
+          "define-valid-input-range",
+          "handle-missing-or-invalid-input"
+        ],
+        "type": "prediction",
+        "points": 3,
+        "scenario": {
+          "en": "A parking meter accepts whole minutes from 0 to 120 inclusive. Policy: values outside 0..120 return INVALID_MINUTES; valid values >= 15 issue a ticket, and 0..14 return TOO_SHORT.",
+          "tr": "Otopark sayacı 0 ile 120 dahil tam dakikaları kabul eder. Politika: 0..120 dışı INVALID_MINUTES döndürür; >= 15 bilet verir, 0..14 ise TOO_SHORT döndürür.",
+          "fa": "پارکومتر دقیقه‌های صحیح از ۰ تا ۱۲۰ (شامل هر دو) را می‌پذیرد. سیاست: خارج از 0..120 خطای INVALID_MINUTES می‌دهد؛ مقدار >= ۱۵ بلیت صادر می‌کند و ۰ تا ۱۴ مقدار TOO_SHORT می‌دهد."
+        },
+        "prompt": {
+          "en": "What are the exact expected outcomes for minutes = 0 and minutes = -5?",
+          "tr": "minutes = 0 ve minutes = -5 için kesin beklenen sonuçlar nelerdir?",
+          "fa": "خروجی‌های دقیق مورد انتظار برای minutes = 0 و minutes = -5 چیست؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "0 → TOO_SHORT (valid domain), -5 → INVALID_MINUTES (out of range)",
+              "tr": "0 → TOO_SHORT (geçerli aralık), -5 → INVALID_MINUTES (aralık dışı)",
+              "fa": "۰ ← TOO_SHORT (در بازهٔ معتبر)، ۵- ← INVALID_MINUTES (خارج از بازه)"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Both 0 and -5 return TOO_SHORT",
+              "tr": "Hem 0 hem -5 TOO_SHORT döndürür",
+              "fa": "هر دو ۰ و ۵- مقدار TOO_SHORT برمی‌گردانند"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Both 0 and -5 return INVALID_MINUTES",
+              "tr": "Hem 0 hem -5 INVALID_MINUTES döndürür",
+              "fa": "هر دو ۰ و ۵- خطای INVALID_MINUTES برمی‌گردانند"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m1-mid-q4",
+        "guideIds": [
+          "separate-rule-from-ui",
+          "state-assumptions-constraints"
+        ],
+        "type": "classification",
+        "points": 3,
+        "scenario": {
+          "en": "A museum audio-guide desk wants to hand out devices only when stock > 0, limit devices to 1 per ticket, and display the remaining count in bold dark green.",
+          "tr": "Müze sesli rehber masası yalnız stok > 0 iken cihaz vermek, bilet başına en fazla 1 cihaz sınırlamak ve kalan sayıyı koyu yeşil kalın göstermek istiyor.",
+          "fa": "میز راهنمای صوتی موزه فقط وقتی موجودی > ۰ است دستگاه می‌دهد، سقف هر بلیت ۱ دستگاه است و تعداد باقی‌مانده را با سبز پررنگ نشان می‌دهد."
+        },
+        "prompt": {
+          "en": "Which item belongs to Screen Design rather than the Core Rule / Contract?",
+          "tr": "Hangi öğe Temel Kural yerine Ekran Tasarımına aittir?",
+          "fa": "کدام مورد به طراحی صفحه تعلق دارد نه قاعدهٔ اصلی قرارداد؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Display the remaining count in bold dark green",
+              "tr": "Kalan sayıyı koyu yeşil kalın göstermek",
+              "fa": "نمایش تعداد باقی‌مانده با سبز پررنگ"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Require stock > 0 before approving a handover",
+              "tr": "Teslimatı onaylamadan önce stok > 0 koşulunu aramak",
+              "fa": "الزام موجودی > ۰ پیش از تأیید تحویل"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Limit active audio guides to at most 1 per ticket",
+              "tr": "Bilet başına aktif sesli rehberi en fazla 1 ile sınırlamak",
+              "fa": "محدود کردن دستگاه فعال به حداکثر ۱ عدد برای هر بلیت"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "examId": "exam-m1-final",
+    "moduleId": "problem-solving",
+    "placement": "final",
+    "title": {
+      "en": "Problem Solving — Final Micro-Exam",
+      "tr": "Problem Çözme — Modül Sonu Mikro Sınavı",
+      "fa": "حل مسئله — آزمون پایانی فصل"
+    },
+    "coveredGuideIds": [
+      "check-by-hand",
+      "pair-positive-negative-examples",
+      "trace-state-before-and-after",
+      "write-boundary-example-by-hand",
+      "acceptance-check",
+      "check-conflicting-rules",
+      "turn-edge-case-into-check",
+      "review-spec-for-ambiguity"
+    ],
+    "questions": [
+      {
+        "questionId": "m1-fin-q1",
+        "guideIds": [
+          "pair-positive-negative-examples"
+        ],
+        "type": "case-selection",
+        "points": 2,
+        "scenario": {
+          "en": "A science lab loans a microscope only when the kit is inspected (inspected = true) AND the student completed safety training (trained = true).",
+          "tr": "Fen laboratuvarı mikroskobu yalnızca cihaz kontrolden geçtiyse (inspected = true) VE öğrenci güvenlik eğitimini tamamladıysa (trained = true) ödünç verir.",
+          "fa": "آزمایشگاه میکروسکوپ را فقط وقتی امانت می‌دهد که دستگاه بررسی شده باشد (inspected = true) و دانشجو آموزش ایمنی را گذرانده باشد (trained = true)."
+        },
+        "prompt": {
+          "en": "Which pair cleanly isolates the safety-training rule without confounding variables?",
+          "tr": "Hangi çift başka değişkenleri karıştırmadan yalnızca güvenlik eğitimi kuralını yalıtır?",
+          "fa": "کدام جفت بدون تغییر متغیرهای دیگر، فقط قاعدهٔ آموزش ایمنی را جدا می‌کند؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "(inspected=true, trained=true) → true  vs.  (inspected=false, trained=false) → false",
+              "tr": "(inspected=true, trained=true) → true  ile  (inspected=false, trained=false) → false",
+              "fa": "(inspected=true, trained=true) ← true در برابر (inspected=false, trained=false) ← false"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "(inspected=true, trained=true) → true  vs.  (inspected=true, trained=false) → false",
+              "tr": "(inspected=true, trained=true) → true  ile  (inspected=true, trained=false) → false",
+              "fa": "(inspected=true, trained=true) ← true در برابر (inspected=true, trained=false) ← false"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "(inspected=false, trained=true) → false  vs.  (inspected=false, trained=false) → false",
+              "tr": "(inspected=false, trained=true) → false  ile  (inspected=false, trained=false) → false",
+              "fa": "(inspected=false, trained=true) ← false در برابر (inspected=false, trained=false) ← false"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m1-fin-q2",
+        "guideIds": [
+          "trace-state-before-and-after",
+          "check-by-hand"
+        ],
+        "type": "branch-trace",
+        "points": 2,
+        "scenario": {
+          "en": "A locker bank starts with freeLockers = 1. Request A arrives and succeeds. Request B arrives immediately after. Then Request A’s student returns their key.",
+          "tr": "Dolap sırası freeLockers = 1 ile başlıyor. A isteği kabul ediliyor. Hemen ardından B isteği geliyor. Sonra A öğrencisi anahtarı iade ediyor.",
+          "fa": "ردیف کمدها با freeLockers = 1 شروع می‌شود. درخواست الف پذیرفته می‌شود. بلافاصله درخواست ب می‌رسد. سپس دانشجوی الف کلید را برمی‌گرداند."
+        },
+        "prompt": {
+          "en": "What sequence of freeLockers values occurs after Request A, Request B, and the key return?",
+          "tr": "A isteği, B isteği ve anahtar iadesi sonrasında freeLockers sırasıyla hangi değerleri alır?",
+          "fa": "مقدار freeLockers به ترتیب پس از درخواست الف، درخواست ب و بازگشت کلید چیست؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "0, 0, 1 (Request B is declined and leaves state unchanged)",
+              "tr": "0, 0, 1 (B isteği reddedilir ve durumu değiştirmez)",
+              "fa": "۰، ۰، ۱ (درخواست ب رد می‌شود و وضعیت را تغییر نمی‌دهد)"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "0, -1, 0",
+              "tr": "0, -1, 0",
+              "fa": "۰، ۱-، ۰"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "1, 0, 1",
+              "tr": "1, 0, 1",
+              "fa": "۱، ۰، ۱"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m1-fin-q3",
+        "guideIds": [
+          "write-boundary-example-by-hand",
+          "acceptance-check"
+        ],
+        "type": "prediction",
+        "points": 2,
+        "scenario": {
+          "en": "A school bus pass is discounted for riders aged 12 or younger (age <= 12).",
+          "tr": "Okul otobüsü kartı 12 yaş ve altındaki yolcular için indirimlidir (age <= 12).",
+          "fa": "کارت اتوبوس مدرسه برای مسافران ۱۲ سال یا کمتر (age <= 12) شامل تخفیف است."
+        },
+        "prompt": {
+          "en": "Which single test case catches a programmer who accidentally wrote age < 12 instead of age <= 12?",
+          "tr": "age <= 12 yerine yanlışlıkla age < 12 yazan bir programcıyı hangi tek test durumu yakalar?",
+          "fa": "کدام آزمون واحد برنامه‌نویسی را که به‌اشتباه به‌جای age <= 12 عبارت age < 12 نوشته پیدا می‌کند؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "age = 11 → expected discounted (true)",
+              "tr": "age = 11 → beklenen indirimli (true)",
+              "fa": "age = 11 ← انتظار تخفیف (true)"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "age = 12 → expected discounted (true)",
+              "tr": "age = 12 → beklenen indirimli (true)",
+              "fa": "age = 12 ← انتظار تخفیف (true)"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "age = 13 → expected regular fare (false)",
+              "tr": "age = 13 → beklenen normal ücret (false)",
+              "fa": "age = 13 ← انتظار نرخ عادی (false)"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m1-fin-q4",
+        "guideIds": [
+          "turn-edge-case-into-check"
+        ],
+        "type": "step-order",
+        "points": 2,
+        "scenario": {
+          "en": "You discover an edge case where a user submits an empty string \"\" as a room code.",
+          "tr": "Bir kullanıcının oda kodu olarak boş metin \"\" gönderebildiği bir uç durum fark ediyorsun.",
+          "fa": "متوجه حالت خاصی می‌شوی که کاربر رشتهٔ خالی \"\" را به‌عنوان کد اتاق ارسال می‌کند."
+        },
+        "prompt": {
+          "en": "Which step order correctly turns this edge case into an executable acceptance check?",
+          "tr": "Bu uç durumu yürütülebilir bir kabul kontrolüne dönüştüren doğru adım sırası hangisidir?",
+          "fa": "کدام ترتیب گام‌ها این حالت خاص را به‌درستی به معیار پذیرش تبدیل می‌کند؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "1. Name exact input (\"\") → 2. Declare invalid-input policy → 3. Record pass/fail check in contract",
+              "tr": "1. Somut girdiyi (\"\") yaz → 2. Geçersiz girdi politikasını belirle → 3. Sözleşmeye geçti/kaldı kontrolü ekle",
+              "fa": "۱. ورودی دقیق (\"\") را نام ببر ← ۲. سیاست ورودی نامعتبر را اعلام کن ← ۳. معیار قبول/رد را در قرارداد ثبت کن"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "1. Ship code first → 2. Guess the policy later → 3. Skip writing a check",
+              "tr": "1. Önce kodu yayınla → 2. Politikayı sonra tahmin et → 3. Kontrol yazmayı atla",
+              "fa": "۱. اول کد را منتشر کن ← ۲. بعداً سیاست را حدس بزن ← ۳. معیار ننویس"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "1. Record expected output → 2. Ask teammates later what the input should be",
+              "tr": "1. Beklenen çıktıyı yaz → 2. Girdinin ne olacağını sonra sor",
+              "fa": "۱. خروجی را ثبت کن ← ۲. بعداً دربارهٔ ورودی بپرس"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m1-fin-q5",
+        "guideIds": [
+          "check-conflicting-rules",
+          "review-spec-for-ambiguity"
+        ],
+        "type": "case-selection",
+        "points": 2,
+        "scenario": {
+          "en": "A dorm laundry spec states: \"Residents may book a washer whenever one is free\" and \"Washers are closed after 22:00.\"",
+          "tr": "Yurt çamaşırhane şartnamesi şöyle diyor: \"Sakinler boş makine varsa rezervasyon yapabilir\" ve \"Makineler 22.00’den sonra kapalıdır.\"",
+          "fa": "مشخصات رخت‌شوی‌خانهٔ خوابگاه می‌گوید: «ساکنان هر وقت ماشین خالی بود می‌توانند رزرو کنند» و «ماشین‌ها پس از ساعت ۲۲ بسته‌اند.»"
+        },
+        "prompt": {
+          "en": "What must be added to eliminate ambiguity for a free washer requested at 22:15?",
+          "tr": "Saat 22.15’te boş bir makine istendiğinde belirsizliği gidermek için ne eklenmelidir?",
+          "fa": "برای رفع ابهام درخواست ماشین خالی در ساعت ۲۲:۱۵ چه باید افزوده شود؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Explicit precedence stating closing-hours decline overrides machine availability, plus the 22:15 → Decline check",
+              "tr": "Kapanış saati reddin makine uygunluğuna öncelikli olduğunu belirten kural ve 22.15 → Ret kontrolü",
+              "fa": "اولویت صریح اینکه بسته بودن پس از ۲۲ بر خالی بودن ماشین اولویت دارد، همراه آزمون ۲۲:۱۵ ← رد"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "A note saying the program should make a sensible choice late at night",
+              "tr": "Programın gece geç saatte mantıklı bir seçim yapacağını söyleyen bir not",
+              "fa": "یادداشتی که بگوید برنامه در شب انتخاب معقولی بکند"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Removing the closing-time rule from tests without changing the spec",
+              "tr": "Şartnameyi değiştirmeden kapanış saati kuralını testlerden çıkarmak",
+              "fa": "حذف قاعدهٔ ساعت بسته شدن از آزمون‌ها بدون اصلاح مشخصات"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

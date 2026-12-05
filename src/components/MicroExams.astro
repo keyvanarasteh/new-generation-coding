@@ -1,0 +1,20 @@
+---
+import type { Locale } from '../content';
+import { assessmentCopy } from '../content/expansion/assessment-model';
+import { exams } from '../content/expansion/exams';
+import Assessment from './Assessment.astro';
+import SiteLayout from './SiteLayout.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = assessmentCopy[locale];
+---
+<SiteLayout locale={locale} path="micro-exams/" title={copy.exams} description={copy.intro}>
+  <main id="main" class="frame support-page" tabindex="-1">
+    <h1>{copy.exams}</h1>
+    <p class="lead">{copy.intro}</p>
+    {exams.map((exam) => <Assessment assessment={exam} locale={locale} title={exam.title[locale]} />)}
+  </main>
+</SiteLayout>

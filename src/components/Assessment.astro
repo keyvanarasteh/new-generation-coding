@@ -1,0 +1,75 @@
+---
+import type { Locale } from '../content';
+import { lessonIds, lessonPath, lessonTitle } from '../content/curriculum';
+import { assessmentCopy, type Assessment } from '../content/expansion/assessment-model';
+
+interface Props {
+  assessment: Assessment;
+  locale: Locale;
+  title: string;
+  currentLesson?: string;
+}
+
+const { assessment, locale, title, currentLesson } = Astro.props;
+const copy = assessmentCopy[locale];
+const number = new Intl.NumberFormat(locale);
+const titleId = `assessment-${assessment.id}`;
+---
+<section class="lesson-task assessment" aria-labelledby={titleId}>
+  <h2 id={titleId}>{title}</h2>
+  <form data-assessment data-score-message={copy.score}>
+    {assessment.questions.map((question) => {
+      const answer = assessment.answers.find((item) => item.questionId === question.questionId);
+      const correctOption = question.options.find((option) => option.optionId === answer?.acceptedOptionId);
+      if (!answer || !correctOption || answer.points !== question.points) {
+        throw new Error(`Invalid answer for ${question.questionId}`);
+      }
+      const review = lessonIds.find((lesson) => lesson === answer.remediationGuideId && lesson !== currentLesson);
+      return (
+        <fieldset class="assessment-question" data-assessment-question={question.questionId}
+          data-correct-option={answer.acceptedOptionId} data-points={question.points}>
+          <legend>{question.prompt[locale]}</legend>
+          {question.scenario && <p>{question.scenario[locale]}</p>}
+          {question.options.map((option) => (
+            <label class="assessment-option">
+              <input type="radio" name={question.questionId} value={option.optionId} required />
+              <span dir="auto">{option.label[locale]}</span>
+            </label>
+          ))}
+          <details data-assessment-answer>
+            <summary>{copy.reveal}</summary>
+            <p><strong>{copy.correct}</strong> <span dir="auto">{correctOption.label[locale]}</span></p>
+            <p dir="auto">{answer.reasoning[locale]}</p>
+            {review && <a class="text-link" href={lessonPath(locale, review)}>{copy.review} — {lessonTitle(locale, review)}</a>}
+          </details>
+        </fieldset>
+      );
+    })}
+    <button type="submit" class="contents-button" data-assessment-submit hidden disabled>{copy.grade}</button>
+    <p role="status" data-assessment-score></p>
+  </form>
+</section>
+
+<script>import '../scripts/assessment';</script>
+
+<style>
+  .assessment-question { min-inline-size: 0; padding: 0; margin: 1rem 0 0; border: 0; }
+  .assessment-question + .assessment-question { margin-block-start: 1.4rem; }
+  legend { margin-block-end: .45rem; padding: 0; font-weight: 700; }
+  .assessment-option {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    min-block-size: 2.75rem;
+    padding: .35rem .6rem;
+    margin-block: .25rem;
+    border: 1px solid var(--line);
+    border-radius: .55rem;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  .assessment-option:has(:checked) { border-color: var(--accent); background: var(--soft); }
+  .assessment-option input { accent-color: var(--accent); flex: none; }
+  .assessment .contents-button { margin-block-start: .8rem; }
+  [data-assessment-score]:not(:empty) { margin-block-start: .5rem; font-weight: 700; }
+</style>
