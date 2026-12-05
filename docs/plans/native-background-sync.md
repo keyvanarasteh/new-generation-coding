@@ -6,12 +6,12 @@ This follow-up starts after the initial Tauri release. Use the existing localize
 
 - [x] Extend the desktop updater to check on startup, reconnect, and a bounded interval while the app is running. Reuse Tauri’s signed updater and let learners choose when to install and restart.
 - [x] Generate and sign the Android update manifest with the version, package identifier, release APK URL, size, and SHA-256.
-- [ ] Verify the manifest with the course updater key on device. Download only course release assets and check the checksum, package ID, signing certificate, and increasing version code before handing the APK to the Android installer. Keep Play installs on their store channel.
-- [ ] Publish a signed course content manifest separately from app installers. Version the content format and reject releases that require a newer app. Refresh the cache on reconnect and on a bounded schedule while the app runs. Use the operating system’s background scheduling APIs for supported suspended-app refresh, subject to its execution and network policies.
-- [ ] Validate the manifest, resource paths, hashes, and limits before activating a new cached version. Keep the last verified cache and the installer’s bundled course available if a fetch fails, the device runs out of space, or a process stops during an update.
-- [ ] Keep lesson completion, language, and appearance independent of cached content versions. Refresh open content at a normal navigation boundary so an in-progress activity stays usable.
-- [ ] Add localized refresh and update states, keyboard-accessible controls, and privacy notice updates in English, Turkish, and Persian.
-- [ ] Measure real home and lesson opens only after opt-in. If offline delivery is implemented, queue a bounded number of genuine views, flush each event once when connected, and discard the queue when consent is withdrawn. Use a controlled sender that keeps any analytics secret on the server. Exclude prefetch, cache refresh, and automated checks from measurement.
+- [x] Verify the manifest with the course updater key on device. Download only course release assets and check the checksum, package ID, signing certificate, and increasing version code before handing the APK to the Android installer. Keep Play installs on their store channel.
+- [x] Publish a signed course content manifest separately from app installers. Version the content format and reject releases that require a newer app. Refresh the cache on reconnect and on a bounded schedule while the app runs. Use Android WorkManager for network-constrained staging. On iOS, continue refresh when the app next runs.
+- [x] Validate the manifest, resource paths, hashes, and limits before activating a new cached version. Keep the last verified cache and the installer’s bundled course available if a fetch fails, the device runs out of space, or a process stops during an update.
+- [x] Keep lesson completion, language, and appearance independent of cached content versions. Switch the verified cache on reopen so an in-progress activity stays usable.
+- [x] Add localized refresh and update states, keyboard-accessible controls, and privacy notice updates in English, Turkish, and Persian.
+- [x] Measure real home and lesson opens only after opt-in. If offline delivery is implemented, queue a bounded number of genuine views, flush each event once when connected, and discard the queue when consent is withdrawn. Use a controlled sender that keeps any analytics secret on the server. Exclude prefetch, cache refresh, and automated checks from measurement.
 
 ## Acceptance cases
 

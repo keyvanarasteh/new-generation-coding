@@ -9,3 +9,5 @@ Keep the course readable on small and large screens. Let the learner reach their
 - Preserve the [install and offline behavior](../src/pwa/worker.js), locale-aware PWA routes, and the learner's choice of when to reload after an update. Show connection and update status in the header, and keep installation help in the footer. Verify the production build at the Pages base path. See [[tooling]].
 
 - Native builds embed the whole course, store progress in the app webview, and use the localized [app update settings](../src/components/NativeSettings.astro). The desktop updater requests explicit installation. Mobile update delivery follows the install channel.
+
+- Native offline content refresh validates the signed index and every asset before staging a version for the next app launch. Android can download a pending update through WorkManager and validates it before activation. Both native app update channels preserve learner confirmation.

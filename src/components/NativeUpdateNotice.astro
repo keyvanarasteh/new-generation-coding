@@ -10,6 +10,13 @@ const copy = nativeCopy[locale];
     {copy.available} <a href={`${home}settings/#app-updates`}>{copy.review}</a>
   </p>
 </div>
+<div class="frame" data-course-refresh hidden>
+  <div class="support-note">
+    <p role="status">{copy.courseReady}</p>
+    <button type="button" class="secondary-button" hidden>{copy.restartCourse}</button>
+  </div>
+</div>
 <script>
   import '../native/updates';
+  import '../native/analytics';
 </script>

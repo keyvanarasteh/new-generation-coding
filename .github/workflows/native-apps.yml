@@ -28,12 +28,21 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node scripts/native/release.mjs version
+      - run: node --test analytics-relay/index.test.mjs
       - name: Verify release tag is on main
         if: github.ref_type == 'tag'
         run: |
           git fetch --unshallow origin main
           git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD
       - run: npm run build:native
+      - name: Package offline content
+        run: node scripts/native/content-pack.mjs dist-native cached-course
+      - uses: actions/upload-artifact@v4
+        if: github.ref_type == 'tag'
+        with:
+          name: course-cache-input
+          path: cached-course/
+          if-no-files-found: error
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test --config playwright.native.config.mjs
 
@@ -100,6 +109,8 @@ jobs:
         shell: bash
         env:
           TAURI_UPDATER_PUBLIC_KEY: ${{ vars.TAURI_UPDATER_PUBLIC_KEY }}
+          NGC_RELEASE_PUBLIC_KEY: ${{ vars.TAURI_UPDATER_PUBLIC_KEY }}
+          NGC_NATIVE_ANALYTICS_ENDPOINT: ${{ vars.NGC_NATIVE_ANALYTICS_ENDPOINT }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
           APPLE_CERTIFICATE: ${{ runner.os == 'macOS' && secrets.APPLE_CERTIFICATE || '' }}
@@ -191,6 +202,7 @@ jobs:
           sdkmanager 'ndk;28.2.13676358'
       - run: npm ci
       - run: npm run tauri -- android init --ci
+      - run: node scripts/native/prepare-android.mjs
       - name: Pin the Android toolchain
         working-directory: src-tauri/gen/android
         run: |
@@ -213,9 +225,13 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          NGC_RELEASE_PUBLIC_KEY: ${{ vars.TAURI_UPDATER_PUBLIC_KEY }}
+          NGC_NATIVE_ANALYTICS_ENDPOINT: ${{ vars.NGC_NATIVE_ANALYTICS_ENDPOINT }}
         run: |
           node scripts/native/android-signing.mjs
-          npm run tauri -- android build --ci --apk --aab
+          npm run tauri -- android build --ci --aab
+          node scripts/native/prepare-android.mjs sideload
+          NGC_APK_UPDATER=1 npm run tauri -- android build --ci --apk
       - run: node scripts/native/release.mjs stage-android
       - name: Sign Android update metadata
         if: github.ref_type == 'tag'
@@ -271,6 +287,8 @@ jobs:
           IOS_CERTIFICATE: ${{ secrets.IOS_CERTIFICATE }}
           IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
           IOS_MOBILE_PROVISION: ${{ secrets.IOS_MOBILE_PROVISION }}
+          NGC_RELEASE_PUBLIC_KEY: ${{ vars.TAURI_UPDATER_PUBLIC_KEY }}
+          NGC_NATIVE_ANALYTICS_ENDPOINT: ${{ vars.NGC_NATIVE_ANALYTICS_ENDPOINT }}
           APPLE_DEVELOPMENT_TEAM: ${{ vars.APPLE_TEAM_ID }}
         run: |
           : "${IOS_CERTIFICATE:?Missing iOS distribution certificate}" "${IOS_CERTIFICATE_PASSWORD:?Missing certificate password}"
@@ -306,6 +324,18 @@ jobs:
           pattern: native-*
           path: release-assets
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: course-cache-input
+          path: release-assets
+      - run: npm ci
+      - name: Sign the offline content index
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          version=$(jq -er .version src-tauri/tauri.conf.json)
+          npm run tauri -- signer sign --app-version "$version" release-assets/course-content-index.json
       - run: node scripts/native/release.mjs manifest unused release-assets
       - name: Verify the updater signatures and record installer checksums
         env:

@@ -1,8 +1,29 @@
 import { invoke, isTauri } from '@tauri-apps/api/core';
-import { check, type Update } from '@tauri-apps/plugin-updater';
+import { check } from '@tauri-apps/plugin-updater';
 import { relaunch } from '@tauri-apps/plugin-process';
 
-type NativeInfo = { version: string; platform: string; updater: boolean };
+type NativeInfo = { version: string; platform: string; updater: boolean; apk_updater?: boolean; content_sync?: boolean };
+type NativeUpdate = { close: () => Promise<void>; install: () => Promise<string> };
+
+async function availableUpdate(apk: boolean): Promise<NativeUpdate | null> {
+  if (apk) {
+    const version = await invoke<string | null>('apk_update_check');
+    return version ? {
+      close: async () => {},
+      install: () => invoke<string>('apk_update_install', { version }),
+    } : null;
+  }
+  const update = await check({ timeout: 10_000 });
+  if (!update) return null;
+  return {
+    close: () => update.close(),
+    install: async () => {
+      await update.downloadAndInstall();
+      await relaunch();
+      return 'installing';
+    },
+  };
+}
 type UpdateState = { attempted: number; checked: number; available: boolean };
 
 const updateInterval = 6 * 60 * 60 * 1000;
@@ -18,11 +39,13 @@ async function initialize() {
   if (!isTauri()) return;
 
   const info = await invoke<NativeInfo>('native_info');
+  if (info.content_sync) initializeCourseRefresh(info.platform);
   const notice = document.querySelector<HTMLElement>('[data-native-notice]');
   const settings = document.querySelector<HTMLElement>('[data-native-settings]');
+  const canUpdate = info.updater || Boolean(info.apk_updater);
   const key = `ngc-native-update:${info.version}`;
   let state: UpdateState = { attempted: 0, checked: 0, available: false };
-  if (info.updater) {
+  if (canUpdate) {
     try {
       const previous = JSON.parse(sessionStorage.getItem(key) ?? 'null');
       if (typeof previous?.attempted === 'number' && typeof previous?.checked === 'number'
@@ -42,9 +65,9 @@ async function initialize() {
     if (notice) notice.hidden = !state.available;
   }
 
-  if (notice) notice.hidden = !info.updater || !state.available;
+  if (notice) notice.hidden = !canUpdate || !state.available;
   let busy = false;
-  let pending: Update | null = null;
+  let pending: NativeUpdate | null = null;
 
   async function refresh(manual: boolean, reconnect = false) {
     if (busy) return;
@@ -64,7 +87,7 @@ async function initialize() {
     if (manual && button) button.disabled = true;
     if (manual) show('checking');
     try {
-      const update = await check({ timeout: 10_000 });
+      const update = await availableUpdate(Boolean(info.apk_updater));
       const previous = pending;
       pending = settings ? update : null;
       store({ checked: Date.now(), available: Boolean(update) });
@@ -85,10 +108,10 @@ async function initialize() {
     version.querySelector('bdi')!.textContent = info.version;
     version.hidden = false;
     const mobile = info.platform === 'ios' || info.platform === 'android';
-    settings.querySelector<HTMLElement>('[data-native-mobile]')!.hidden = !mobile;
-    settings.querySelector<HTMLElement>('[data-native-unavailable]')!.hidden = mobile || info.updater;
+    settings.querySelector<HTMLElement>('[data-native-mobile]')!.hidden = !mobile || Boolean(info.apk_updater);
+    settings.querySelector<HTMLElement>('[data-native-unavailable]')!.hidden = mobile || canUpdate;
   }
-  if (!info.updater) return;
+  if (!canUpdate) return;
 
   if (settings) {
     const checkButton = settings.querySelector<HTMLButtonElement>('[data-native-check]')!;
@@ -96,6 +119,7 @@ async function initialize() {
     const status = settings.querySelector<HTMLElement>('[data-native-status]')!;
 
     checkButton.hidden = false;
+    if (info.apk_updater) installButton.textContent = installButton.dataset.apkLabel ?? installButton.textContent;
     checkButton.addEventListener('click', () => void refresh(true));
     installButton.addEventListener('click', async () => {
       if (!pending || busy) return;
@@ -104,10 +128,12 @@ async function initialize() {
       installButton.disabled = true;
       status.textContent = status.dataset.installing ?? '';
       try {
-        await pending.downloadAndInstall();
-        await relaunch();
+        const result = await pending.install();
+        if (result === 'needs-permission') status.textContent = status.dataset.permission ?? '';
+        else if (info.apk_updater) status.textContent = status.dataset.confirm ?? '';
       } catch {
         status.textContent = status.dataset.failed ?? '';
+      } finally {
         busy = false;
         checkButton.disabled = false;
         installButton.disabled = false;
@@ -124,6 +150,24 @@ async function initialize() {
 
   if (settings && state.available && navigator.onLine) await refresh(true);
   else await refresh(false);
+}
+
+function initializeCourseRefresh(platform: string) {
+  const notice = document.querySelector<HTMLElement>('[data-course-refresh]');
+  const restart = notice?.querySelector<HTMLButtonElement>('button');
+  if (!notice || !restart) return;
+  restart.hidden = platform === 'android' || platform === 'ios';
+  restart.addEventListener('click', () => void invoke('course_cache_restart'));
+  const sync = async (reconnect = false) => {
+    try {
+      if (await invoke<boolean>('course_cache_refresh', { reconnect })) notice.hidden = false;
+    } catch {
+      // The verified local copy stays available on a failed refresh.
+    }
+  };
+  void sync();
+  addEventListener('online', () => void sync(true));
+  setInterval(() => void sync(), retryInterval);
 }
 
 void initialize().catch(() => {

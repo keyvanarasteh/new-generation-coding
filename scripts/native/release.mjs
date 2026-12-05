@@ -129,7 +129,8 @@ switch (command) {
     const expected = [...Object.values(desktop).flatMap((items) => items.map(([, name]) => name)),
       'Android.apk', 'Android.aab', 'iOS.ipa'];
     const stagedAssets = new Set(files(folder).map((file) => basename(file)));
-    const required = [...expected.map((name) => `${prefix}-${name}`), 'android-update.json', 'android-update.json.sig'];
+    const required = [...expected.map((name) => `${prefix}-${name}`), 'android-update.json', 'android-update.json.sig',
+      'course-content.json.gz', 'course-content-index.json', 'course-content-index.json.sig'];
     for (const name of required) {
       if (!stagedAssets.has(name)) {
         throw new Error(`Missing release asset ${name}.`);
