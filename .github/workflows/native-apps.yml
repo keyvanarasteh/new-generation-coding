@@ -276,7 +276,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: github.event_name == 'push' && github.ref_type == 'tag'
+    if: github.ref_type == 'tag'
     needs: [desktop, android, ios]
     runs-on: ubuntu-24.04
     environment: native-release

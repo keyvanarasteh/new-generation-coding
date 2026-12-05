@@ -37,7 +37,7 @@ Set the two `PUBLISH_*` flags as repository variables so GitHub can select the s
 ## Ship a version
 
 1. Update the version in `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`, refresh `src-tauri/Cargo.lock`, and merge after CI passes. Increase the stable SemVer for each release.
-2. Push a tag matching that version from the verified main commit, such as `native-v0.1.0`. The tag runs the signed builds and optional store uploads.
+2. Push a tag matching that version from the verified main commit, such as `native-v0.1.1`. The tag runs the signed builds and optional store uploads. If the push event was skipped, dispatch the Native apps workflow against that same tag to run the release pipeline.
 3. The release job verifies the updater signatures with the public key. It uploads the installers, SHA-256 checksums, signatures, and update manifest to a draft before publishing. The native updater reads `latest.json` from the repository's latest release. Keep **Latest** assigned to the newest native release.
 4. Verify installing and upgrading each package on its platform. Open Turkish and Persian lessons offline, exercise a flowchart, and confirm progress survives an update. Test optional support with a mock endpoint in development.
 
