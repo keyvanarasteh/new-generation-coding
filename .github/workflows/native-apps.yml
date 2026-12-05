@@ -249,7 +249,8 @@ jobs:
 
   ios:
     needs: frontend
-    runs-on: macos-15
+    # App Store uploads must use the iOS 27 SDK from April 2027.
+    runs-on: xcode-27
     environment: ${{ github.ref_type == 'tag' && 'native-release' || 'native-ci' }}
     timeout-minutes: 75
     steps:
@@ -260,11 +261,10 @@ jobs:
           cache: npm
       - run: rustup toolchain install stable --profile minimal
       - run: rustup target add aarch64-apple-ios aarch64-apple-ios-sim --toolchain stable
-      - name: Select Xcode 26
+      - name: Require Xcode 27 and Apple TLS only
         run: |
-          xcode=$(find /Applications -maxdepth 1 -name 'Xcode_26*.app' -print | sort -V | tail -n 1)
-          test -n "$xcode"
-          sudo xcode-select --switch "$xcode/Contents/Developer"
+          xcodebuild -version | tee /dev/stderr | grep -q '^Xcode 27'
+          bash scripts/native/check-apple-tls.sh aarch64-apple-ios
       - run: |
           command -v xcodegen || brew install xcodegen
           npm ci
@@ -430,6 +430,7 @@ jobs:
           cache: npm
       - run: rustup toolchain install stable --profile minimal
       - run: rustup target add aarch64-apple-darwin x86_64-apple-darwin --toolchain stable
+      - run: bash scripts/native/check-apple-tls.sh aarch64-apple-darwin x86_64-apple-darwin
       - run: npm ci
       - run: npm run tauri -- icon public/favicon.svg
       - name: Build and verify an ad-hoc signed App Store app
