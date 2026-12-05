@@ -1,6 +1,6 @@
 export const theme = {
-  light: '#f5f7f3',
-  dark: '#131a16',
+  light: '#f6f8f5',
+  dark: '#101714',
   brand: '#18392e',
   mark: '#e2f0e5',
 };

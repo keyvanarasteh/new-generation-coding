@@ -89,13 +89,13 @@ test('appearance follows the system unless a course preference is saved', async 
   await page.goto('settings/');
   const choice = page.getByLabel('Color mode');
   await expect(choice).toHaveValue('system');
-  await expect(canvas).toHaveCSS('background-color', 'rgb(19, 26, 22)');
+  await expect(canvas).toHaveCSS('background-color', 'rgb(16, 23, 20)');
 
   const secondTab = await context.newPage();
   await secondTab.goto('tr/settings/');
   await choice.selectOption('light');
-  await expect(canvas).toHaveCSS('background-color', 'rgb(245, 247, 243)');
-  await expect(override).toHaveAttribute('content', '#f5f7f3');
+  await expect(canvas).toHaveCSS('background-color', 'rgb(246, 248, 245)');
+  await expect(override).toHaveAttribute('content', '#f6f8f5');
   await expect(override).not.toHaveAttribute('media');
   await expect(secondTab.getByLabel('Renk modu')).toHaveValue('light');
 
@@ -105,15 +105,15 @@ test('appearance follows the system unless a course preference is saved', async 
   await persianChoice.selectOption('dark');
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('fa/learn/first-decision/');
-  await expect(canvas).toHaveCSS('background-color', 'rgb(19, 26, 22)');
+  await expect(canvas).toHaveCSS('background-color', 'rgb(16, 23, 20)');
 
   await page.goto('fa/settings/');
   await persianChoice.selectOption('system');
-  await expect(canvas).toHaveCSS('background-color', 'rgb(245, 247, 243)');
+  await expect(canvas).toHaveCSS('background-color', 'rgb(246, 248, 245)');
   await expect(override).toHaveAttribute('media', 'not all');
   await expect(secondTab.getByLabel('Renk modu')).toHaveValue('system');
   await page.emulateMedia({ colorScheme: 'dark' });
-  await expect(canvas).toHaveCSS('background-color', 'rgb(19, 26, 22)');
+  await expect(canvas).toHaveCSS('background-color', 'rgb(16, 23, 20)');
 });
 
 test('the site menu opens from the reading edge and links to appearance settings', async ({ page }) => {
@@ -291,6 +291,10 @@ test('shared light and dark theme colors meet contrast targets', async ({ page }
     ['--accent', '--canvas', 4.5], ['--accent', '--soft', 4.5], ['--button-text', '--button', 4.5],
     ['--highlight-ink', '--highlight', 4.5], ['--notice-ink', '--notice-surface', 4.5],
     ['--control-line', '--paper', 3], ['--control-line', '--canvas', 3],
+    ['--ink', '--elevated', 4.5], ['--focus', '--canvas', 3], ['--focus', '--paper', 3],
+    ['--success', '--success-surface', 4.5], ['--success', '--paper', 4.5], ['--ink', '--success-surface', 4.5],
+    ['--error', '--error-surface', 4.5], ['--error', '--paper', 4.5], ['--ink', '--error-surface', 4.5],
+    ['--warning', '--warning-surface', 4.5], ['--info', '--info-surface', 4.5],
   ] as const;
 
   await page.goto('settings/');

@@ -80,7 +80,7 @@ try {
       <figure><a href="${shot.file}"><img src="${shot.file}" loading="lazy" alt="${device.label} ${shot.language} ${shot.name}"></a>
       <figcaption>${shot.language.toUpperCase()} · ${shot.name}</figcaption></figure>`).join('')}</div></section>`).join('');
   writeFileSync(join(output, 'index.html'), `<!doctype html><meta charset="utf-8"><title>UX screenshots</title>
-<style>body{font:15px system-ui;margin:2rem;background:#f5f7f3}h2 small{font-weight:400;color:#555}
+<style>body{font:15px system-ui;margin:2rem;background:#f6f8f5}h2 small{font-weight:400;color:#555}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
 figure{margin:0}img{width:100%;border:1px solid #ccc;border-radius:8px;background:#fff}</style>
 <h1>UX screenshots</h1>${rows}`);

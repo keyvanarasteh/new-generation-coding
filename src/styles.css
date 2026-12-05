@@ -41,27 +41,37 @@
   font-family: var(--font-sans);
   font-size: 100%;
   color-scheme: light dark;
-  --canvas: light-dark(#f5f7f3, #131a16);
-  --paper: light-dark(#fff, #1a241e);
-  --ink: light-dark(#1c352a, #edf5ee);
-  --muted: light-dark(#4f554b, #bac9bf);
-  --accent: light-dark(#245b43, #9ed6b6);
-  --soft: light-dark(#eeece2, #293e32);
-  --line: light-dark(#d6d8cc, #3b5345);
-  --control-line: light-dark(#82877b, #779285);
-  --shadow: light-dark(rgb(30 64 43 / 8%), rgb(0 0 0 / 22%));
+  --canvas: light-dark(#f6f8f5, #101714);
+  --paper: light-dark(#fff, #18211c);
+  --elevated: light-dark(#fff, #1f2a24);
+  --ink: light-dark(#16291f, #e8f1eb);
+  --muted: light-dark(#4b5a51, #a9bab0);
+  --accent: light-dark(#1f6b4a, #8fd4ae);
+  --soft: light-dark(#eaefe8, #24302a);
+  --line: light-dark(#d9ded7, #34443b);
+  --control-line: light-dark(#7d8a81, #6f8579);
+  --focus: light-dark(#1a5fd6, #8ab4f8);
+  --success: light-dark(#1e7a45, #7dd3a0);
+  --success-surface: light-dark(#e3f4e8, #163a26);
+  --error: light-dark(#b3261e, #ffb4ab);
+  --error-surface: light-dark(#fdecea, #4a1a16);
+  --warning: light-dark(#7a4f00, #f2c46d);
+  --warning-surface: light-dark(#fff3d6, #3a2c10);
+  --info: light-dark(#1a5fd6, #8ab4f8);
+  --info-surface: light-dark(#e8f0fe, #1a2b45);
+  --shadow: light-dark(rgb(22 41 31 / 8%), rgb(0 0 0 / 24%));
   --card-radius: 1.1rem;
   --card-shadow: 0 1px 2px var(--shadow), 0 8px 24px var(--shadow);
-  --highlight: light-dark(#f3e4ac, #dcca86);
-  --highlight-ink: #28372a;
-  --notice-surface: light-dark(#fff2d5, #3b2d15);
-  --notice-ink: light-dark(#664514, #f3d294);
+  --highlight: light-dark(#f3e4ac, #e2cf84);
+  --highlight-ink: #1e2a20;
+  --notice-surface: var(--warning-surface);
+  --notice-ink: var(--warning);
   --header-fallback: calc(4.1rem + env(safe-area-inset-top));
   --header-clearance: calc(var(--header-height, var(--header-fallback)) + .65rem);
   --mobile-nav-height: 4rem;
   --bottom-clearance: calc(var(--bottom-bar-height, calc(var(--mobile-nav-height) + env(safe-area-inset-bottom))) + .75rem);
-  --button: light-dark(#18392e, #b6e2c8);
-  --button-text: light-dark(#fff, #17291f);
+  --button: light-dark(#17402f, #a8e0c0);
+  --button-text: light-dark(#fff, #0f2419);
   background: var(--canvas);
   color: var(--ink);
 }
@@ -73,12 +83,22 @@
   :root {
     --canvas: Canvas;
     --paper: Canvas;
+    --elevated: Canvas;
     --ink: CanvasText;
     --muted: CanvasText;
     --accent: LinkText;
     --soft: ButtonFace;
     --line: ButtonBorder;
     --control-line: ButtonBorder;
+    --focus: Highlight;
+    --success: CanvasText;
+    --success-surface: Canvas;
+    --error: CanvasText;
+    --error-surface: Canvas;
+    --warning: CanvasText;
+    --warning-surface: Canvas;
+    --info: LinkText;
+    --info-surface: Canvas;
     --highlight: ButtonFace;
     --highlight-ink: ButtonText;
     --notice-surface: Canvas;
@@ -186,7 +206,7 @@ body { margin: 0; font-size: var(--text-body); line-height: var(--leading-body);
 :is(button, input, select, textarea) { font-family: inherit; letter-spacing: inherit; }
 a { color: inherit; }
 a:focus-visible, summary:focus-visible, [tabindex="-1"]:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 
@@ -472,7 +492,7 @@ blockquote { border-inline-start: .25rem solid var(--accent); }
   .site-header { position: static; }
 }
 
-.flowchart:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.flowchart:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -483,7 +503,7 @@ blockquote { border-inline-start: .25rem solid var(--accent); }
 }
 
 button:focus-visible, input:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -609,7 +629,7 @@ button:focus-visible, input:focus-visible {
   border: 0;
   border-start-end-radius: var(--card-radius);
   border-end-end-radius: var(--card-radius);
-  background: var(--paper);
+  background: var(--elevated);
   color: var(--ink);
   box-shadow: var(--card-shadow);
   overscroll-behavior: contain;
@@ -707,7 +727,7 @@ html:has(.side-drawer[open]) { overflow: hidden; }
 .micro-code figcaption { background: var(--soft); padding: .45rem .8rem; font-weight: var(--weight-strong); }
 .micro-code pre { margin: 0; padding: .7rem .8rem; overflow: auto; background: var(--paper); }
 .micro-code pre:focus-visible, .micro-classification select:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: -3px;
 }
 
@@ -761,6 +781,8 @@ html:has(.side-drawer[open]) { overflow: hidden; }
   overflow-wrap: anywhere;
 }
 .micro-outcome:empty { display: none; }
+.micro-outcome[data-tone="success"] { border-inline-start-color: var(--success); background: var(--success-surface); }
+.micro-outcome[data-tone="error"] { border-inline-start-color: var(--error); background: var(--error-surface); }
 .micro-trace, .micro-selection, .micro-explanation ol {
   padding-inline-start: 1.6rem;
   margin-block: .6rem;
@@ -908,9 +930,10 @@ html:has(.side-drawer[open]) { overflow: hidden; }
 .booking-evidence { margin-block-start: 1.5rem; }
 .booking-flow { background: var(--soft); padding: .6rem .8rem; margin-block-start: .55rem; }
 .evidence-table { overflow-x: auto; }
-.evidence-table:focus-visible { outline: 3px solid var(--accent); }
+.evidence-table:focus-visible { outline: 3px solid var(--focus); }
 [data-test-status] { font-weight: var(--weight-strong); }
-[data-test-status="fail"] { text-decoration: underline dotted; }
+[data-test-status="pass"] { color: var(--success); }
+[data-test-status="fail"] { color: var(--error); text-decoration: underline dotted; }
 
 @media (prefers-reduced-motion: no-preference) {
   .classification-bins li, .diagram-node[data-active], .micro-selection [aria-current="step"], .micro-results [data-selected] {
@@ -995,7 +1018,7 @@ html[dir="rtl"] body {
   color: var(--ink);
   font: inherit;
 }
-.appearance-choice select:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.appearance-choice select:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .support-form:not([hidden]) { display: grid; gap: 1rem; }
 .support-form label { display: grid; gap: .3rem; color: var(--ink); font-weight: var(--weight-strong); }
 .support-form :is(input:not([type="checkbox"]), select, textarea), .support-setting pre {
@@ -1009,7 +1032,7 @@ html[dir="rtl"] body {
 }
 .support-form :is(input:not([type="checkbox"]), select, textarea) { border-color: var(--control-line); }
 .support-form textarea { resize: vertical; }
-.support-form :is(textarea, select):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.support-form :is(textarea, select):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .support-page .support-check { display: flex; gap: .55rem; align-items: start; min-block-size: 2.75rem; }
 .support-check input { margin-block-start: .35rem; accent-color: var(--accent); }
 .support-note, .support-setting { margin-block-start: .85rem; }
