@@ -11,8 +11,9 @@ for screen in $(jq -r '.[].id' scripts/screenshots/screens.json); do
   pid=$!
   sleep 15
   file="$output/mac-$screen.png"
-  screencapture -x -R0,40,1440,900 "$file"
+  screencapture -x -R0,40,1024,640 "$file"
   kill "$pid"
   wait "$pid" 2>/dev/null || true
+  node scripts/screenshots/scale-mac.mjs "$file"
   node scripts/screenshots/manifest.mjs "$file" mac "$(sw_vers -productName) $(sw_vers -productVersion)" "$screen" "$output/manifest-macos.jsonl"
 done
