@@ -72,8 +72,9 @@ const number = new Intl.NumberFormat(locale);
   figcaption {
     padding: .85rem 1.15rem;
     border-block-end: 1px solid var(--line);
-    font-size: .875rem;
-    font-weight: 650;
+    font-size: var(--text-footnote);
+    font-weight: var(--weight-strong);
+    letter-spacing: var(--tracking-footnote);
   }
 
   figcaption span {
@@ -87,7 +88,8 @@ const number = new Intl.NumberFormat(locale);
     padding: 1.4rem .85rem;
     background-image: radial-gradient(var(--line) 1px, transparent 1px);
     background-size: 16px 16px;
-    font-size: .9375rem;
+    font-size: var(--text-subhead);
+    letter-spacing: var(--tracking-subhead);
   }
 
   .node {
@@ -96,7 +98,7 @@ const number = new Intl.NumberFormat(locale);
     background: var(--paper);
     border: 1px solid var(--ink);
     text-align: center;
-    font-weight: 650;
+    font-weight: var(--weight-strong);
     overflow-wrap: anywhere;
   }
 
@@ -116,7 +118,7 @@ const number = new Intl.NumberFormat(locale);
     min-block-size: 5rem;
     padding: 1.1rem 1.9rem;
     text-align: center;
-    font-weight: 700;
+    font-weight: var(--weight-strong);
   }
 
   .decision::before,
@@ -138,8 +140,8 @@ const number = new Intl.NumberFormat(locale);
   .connector {
     color: var(--accent);
     line-height: 1.35;
-    font-size: 1.15rem;
-    font-weight: 650;
+    font-size: var(--text-title-3);
+    font-weight: var(--weight-strong);
   }
 
   .fork {
@@ -181,12 +183,12 @@ const number = new Intl.NumberFormat(locale);
     padding-inline: .3rem;
     background: var(--paper);
     color: var(--accent);
-    font-weight: 700;
+    font-weight: var(--weight-strong);
   }
 
   .trace-controls { padding: 1rem; border-block-start: 1px solid var(--line); }
   fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
-  legend { font-weight: 700; }
+  legend { font-weight: var(--weight-strong); }
   .score-options, .trace-buttons { display: flex; flex-wrap: wrap; gap: .55rem; }
   .score-options label {
     display: inline-flex;
@@ -200,7 +202,9 @@ const number = new Intl.NumberFormat(locale);
   .trace-controls p { margin-block: .5rem .65rem; min-block-size: 1.65em; }
   .trace-controls button {
     font: inherit;
-    font-weight: 650;
+    font-size: var(--text-control);
+    font-weight: var(--weight-control);
+    letter-spacing: var(--tracking-control);
     min-block-size: 2.75rem;
     padding: .35rem .75rem;
     border-radius: .4rem;

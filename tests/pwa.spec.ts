@@ -82,7 +82,7 @@ test('unvisited lessons open offline with activities and localized fallback', as
   await page.goto('fa/learn/test-boundaries/?offline-test=1');
   await expect(page.locator('.site-header [data-connection-status]')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
-  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(19, 26, 22)');
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(16, 23, 20)');
   const font = await page.evaluate(async () => {
     const faces = await document.fonts.load('400 16px Vazirmatn', 'فارسی');
     return faces.some((face) => face.status === 'loaded');
@@ -93,7 +93,8 @@ test('unvisited lessons open offline with activities and localized fallback', as
   await page.getByRole('checkbox').check();
   await page.reload();
   await expect(page.getByRole('checkbox')).toBeChecked();
-  await page.getByRole('link', { name: 'Türkçe' }).click();
+  await page.goto('tr/learn/test-boundaries/?offline-test=1');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
   await expect(page.getByRole('checkbox')).toBeChecked();
   const result = await page.goto('tr/learn/route-not-in-the-release/');
   expect(result?.status()).toBe(503);

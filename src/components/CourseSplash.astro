@@ -54,7 +54,7 @@ const { copy } = locales[locale];
     color: var(--ink);
     pointer-events: none;
   }
-  .course-splash strong { font-size: clamp(1.25rem, 4vw, 1.65rem); }
+  .course-splash strong { font-size: var(--text-title-2); line-height: var(--leading-title-2); font-weight: var(--weight-strong); }
   .course-splash span { color: var(--muted); }
   @media (prefers-reduced-motion: no-preference) {
     .course-splash img { animation: course-appear .22s ease-out both; }

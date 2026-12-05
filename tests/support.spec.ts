@@ -18,6 +18,70 @@ async function respond(route: Route, status: number) {
   });
 }
 
+test.describe('on a Turkish device', () => {
+  test.use({ locale: 'tr-TR' });
+
+  test('the entry page follows the device language until a course language is chosen', async ({ page }) => {
+    await page.goto('./');
+    await expect(page).toHaveURL(/\/tr\/$/);
+    await expect(page.locator('.site-header [hreflang]')).toHaveCount(0);
+
+    await page.goto('learn/first-decision/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+    await page.goto('tr/settings/');
+    const language = page.getByLabel('Kurs dili');
+    await expect(language).toHaveValue('system');
+    await language.selectOption('en');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page).not.toHaveURL(/\/tr\//);
+
+    await page.goto('tr/learn/first-decision/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page).not.toHaveURL(/\/tr\//);
+    await expect(page).toHaveURL(/\/learn\/first-decision\/$/);
+    await page.goto('./');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+    await page.goto('settings/');
+    await expect(page.getByLabel('Course language')).toHaveValue('en');
+    await page.getByLabel('Course language').selectOption('system');
+    await expect(page).toHaveURL(/\/tr\/settings\/$/);
+  });
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('settings links to each course language', async ({ page }) => {
+    await page.goto('fa/settings/');
+    const languages = page.getByRole('navigation', { name: 'زبان' });
+    await expect(languages.getByRole('link')).toHaveCount(3);
+    await languages.getByRole('link', { name: 'Türkçe' }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+    await expect(page).toHaveURL(/\/tr\/settings\/$/);
+  });
+});
+
+for (const [platform, userAgent, body, titleWeight] of [
+  ['ios', 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148', '17px', '700'],
+  ['android', 'Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Mobile Safari/537.36', '16px', '400'],
+] as const) {
+  test.describe(`on ${platform}`, () => {
+    test.use({ userAgent });
+
+    test('pages use the platform type scale', async ({ page }) => {
+      await page.goto('settings/');
+      await expect(page.locator('html')).toHaveAttribute('data-platform', platform);
+      await expect(page.locator('body')).toHaveCSS('font-size', body);
+      await expect(page.locator('h1')).toHaveCSS('font-weight', titleWeight);
+      await page.goto('fa/settings/');
+      await expect(page.locator('body')).toHaveCSS('letter-spacing', 'normal');
+      expect(await page.locator('body').evaluate((element) => getComputedStyle(element).fontFamily)).toMatch(/^Vazirmatn/);
+    });
+  });
+}
+
 test('appearance follows the system unless a course preference is saved', async ({ page, context }) => {
   const canvas = page.locator('html');
   const override = page.locator('[data-theme-override]');
@@ -25,13 +89,13 @@ test('appearance follows the system unless a course preference is saved', async 
   await page.goto('settings/');
   const choice = page.getByLabel('Color mode');
   await expect(choice).toHaveValue('system');
-  await expect(canvas).toHaveCSS('background-color', 'rgb(19, 26, 22)');
+  await expect(canvas).toHaveCSS('background-color', 'rgb(16, 23, 20)');
 
   const secondTab = await context.newPage();
   await secondTab.goto('tr/settings/');
   await choice.selectOption('light');
-  await expect(canvas).toHaveCSS('background-color', 'rgb(245, 247, 243)');
-  await expect(override).toHaveAttribute('content', '#f5f7f3');
+  await expect(canvas).toHaveCSS('background-color', 'rgb(246, 248, 245)');
+  await expect(override).toHaveAttribute('content', '#f6f8f5');
   await expect(override).not.toHaveAttribute('media');
   await expect(secondTab.getByLabel('Renk modu')).toHaveValue('light');
 
@@ -41,15 +105,15 @@ test('appearance follows the system unless a course preference is saved', async 
   await persianChoice.selectOption('dark');
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('fa/learn/first-decision/');
-  await expect(canvas).toHaveCSS('background-color', 'rgb(19, 26, 22)');
+  await expect(canvas).toHaveCSS('background-color', 'rgb(16, 23, 20)');
 
   await page.goto('fa/settings/');
   await persianChoice.selectOption('system');
-  await expect(canvas).toHaveCSS('background-color', 'rgb(245, 247, 243)');
+  await expect(canvas).toHaveCSS('background-color', 'rgb(246, 248, 245)');
   await expect(override).toHaveAttribute('media', 'not all');
   await expect(secondTab.getByLabel('Renk modu')).toHaveValue('system');
   await page.emulateMedia({ colorScheme: 'dark' });
-  await expect(canvas).toHaveCSS('background-color', 'rgb(19, 26, 22)');
+  await expect(canvas).toHaveCSS('background-color', 'rgb(16, 23, 20)');
 });
 
 test('the site menu opens from the reading edge and links to appearance settings', async ({ page }) => {
@@ -102,7 +166,7 @@ test('feedback requires acknowledgment and retains the draft if delivery is limi
   await page.getByRole('button', { name: 'Send feedback' }).click();
   expect(submissions).toHaveLength(0);
 
-  await page.getByLabel('I understand this feedback may be public.').check();
+  await page.getByLabel('I understand this feedback is sent to administrators.').check();
   await page.getByRole('button', { name: 'Send feedback' }).click();
   await expect(page.locator('[data-support-status]')).toContainText('limiting requests');
   await expect(page.getByLabel('Title')).toHaveValue('Translation example');
@@ -227,6 +291,10 @@ test('shared light and dark theme colors meet contrast targets', async ({ page }
     ['--accent', '--canvas', 4.5], ['--accent', '--soft', 4.5], ['--button-text', '--button', 4.5],
     ['--highlight-ink', '--highlight', 4.5], ['--notice-ink', '--notice-surface', 4.5],
     ['--control-line', '--paper', 3], ['--control-line', '--canvas', 3],
+    ['--ink', '--elevated', 4.5], ['--focus', '--canvas', 3], ['--focus', '--paper', 3],
+    ['--success', '--success-surface', 4.5], ['--success', '--paper', 4.5], ['--ink', '--success-surface', 4.5],
+    ['--error', '--error-surface', 4.5], ['--error', '--paper', 4.5], ['--ink', '--error-surface', 4.5],
+    ['--warning', '--warning-surface', 4.5], ['--info', '--info-surface', 4.5],
   ] as const;
 
   await page.goto('settings/');

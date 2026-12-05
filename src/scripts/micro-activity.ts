@@ -17,6 +17,12 @@ for (const activity of document.querySelectorAll<HTMLElement>('[data-activity]')
   activity.hidden = false;
 }
 
+function report(outcome: HTMLElement, text: string, tone?: 'success' | 'error') {
+  outcome.textContent = text;
+  if (tone) outcome.dataset.tone = tone;
+  else delete outcome.dataset.tone;
+}
+
 function setupComparison(activity: HTMLElement, outcome: HTMLElement) {
   const choices = [...activity.querySelectorAll<HTMLButtonElement>('[data-compare]')];
   const capacity = activity.querySelector<HTMLElement>('[data-capacity]');
@@ -26,7 +32,7 @@ function setupComparison(activity: HTMLElement, outcome: HTMLElement) {
   for (const [index, choice] of choices.entries()) {
     choice.addEventListener('click', () => {
       for (const item of choices) item.setAttribute('aria-pressed', String(item === choice));
-      outcome.textContent = choice.dataset.compare!;
+      report(outcome, choice.dataset.compare!);
       for (const [rowIndex, row] of rows.entries()) row.toggleAttribute('data-selected', rowIndex === index);
       rows[index].cells[1].textContent = choice.dataset.compare!;
       if (boundaries) {
@@ -65,7 +71,7 @@ function setupTrace(activity: HTMLElement, outcome: HTMLElement) {
     counter.textContent = labels.dataset.traceStep!
       .replace('{step}', number.format(step + 1))
       .replace('{total}', number.format(examples.length));
-    outcome.textContent = examples[step].dataset.traceExample!;
+    report(outcome, examples[step].dataset.traceExample!);
     if (remaining) remaining.textContent = number.format(Math.max(0, examples.length - 2 - step));
     for (const node of nodes) node.toggleAttribute('data-active', Number(node.dataset.pathNode) === step);
     previous.setAttribute('aria-disabled', String(step === 0));
@@ -95,7 +101,7 @@ function setupOrdering(activity: HTMLElement, outcome: HTMLElement) {
   const reset = activity.querySelector<HTMLButtonElement>('[data-reset-order]')!;
   const selected: HTMLButtonElement[] = [];
   let cursor = 0;
-  outcome.textContent = order.dataset.ready!;
+  report(outcome, order.dataset.ready!);
 
   for (const choice of choices) {
     choice.addEventListener('click', () => {
@@ -108,7 +114,7 @@ function setupOrdering(activity: HTMLElement, outcome: HTMLElement) {
       choice.setAttribute('aria-pressed', 'true');
       if (selected.length === choices.length) {
         const correct = selected.every((button, index) => Number(button.dataset.orderChoice) === index);
-        outcome.textContent = correct ? order.dataset.correct! : order.dataset.retry!;
+        report(outcome, correct ? order.dataset.correct! : order.dataset.retry!, correct ? 'success' : 'error');
         run.setAttribute('aria-disabled', 'false');
       }
     });
@@ -125,13 +131,14 @@ function setupOrdering(activity: HTMLElement, outcome: HTMLElement) {
     item.setAttribute('aria-current', 'step');
     if (predecessor && !selected.slice(0, cursor).includes(predecessor)) {
       item.setAttribute('data-blocked-step', '');
-      outcome.textContent = `${order.dataset.blocked} · ${predecessor.textContent?.trim()}`;
+      report(outcome, `${order.dataset.blocked} · ${predecessor.textContent?.trim()}`, 'error');
       run.setAttribute('aria-disabled', 'true');
       return;
     }
     cursor += 1;
     const finished = cursor === selected.length;
-    outcome.textContent = finished ? `${active.dataset.orderResult} · ${order.dataset.end}` : active.dataset.orderResult!;
+    report(outcome, finished ? `${active.dataset.orderResult} · ${order.dataset.end}` : active.dataset.orderResult!,
+      finished ? 'success' : undefined);
     run.setAttribute('aria-disabled', String(finished));
     run.textContent = order.dataset.next!;
   });
@@ -143,7 +150,7 @@ function setupOrdering(activity: HTMLElement, outcome: HTMLElement) {
     cursor = 0;
     run.setAttribute('aria-disabled', 'true');
     run.textContent = order.dataset.run!;
-    outcome.textContent = order.dataset.ready!;
+    report(outcome, order.dataset.ready!);
     choices[0].focus();
   });
 }
@@ -158,7 +165,7 @@ function setupClassification(activity: HTMLElement, outcome: HTMLElement) {
     const ready = selects.every((select) => select.value);
     check.setAttribute('aria-disabled', String(!ready));
     hint.hidden = ready;
-    outcome.textContent = '';
+    report(outcome, '');
   }
   for (const select of selects) {
     select.addEventListener('change', () => {
@@ -188,7 +195,7 @@ function setupClassification(activity: HTMLElement, outcome: HTMLElement) {
       result.textContent = `${label} · ${select.dataset.explanation}`;
       result.hidden = false;
     }
-    outcome.textContent = correct ? board.dataset.correct! : board.dataset.retry!;
+    report(outcome, correct ? board.dataset.correct! : board.dataset.retry!, correct ? 'success' : 'error');
   });
   sync();
 }
