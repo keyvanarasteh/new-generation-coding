@@ -12,7 +12,7 @@ The Tauri 2 apps reuse the static Astro course on macOS, Windows, Linux, iOS, an
 | Windows x64 | NSIS installer with a Tauri update signature and optional SignPath Authenticode | Settings → App updates. Windows may show a SmartScreen warning for an installer that lacks Authenticode. |
 | Linux x64 | AppImage and Debian package | Use Settings → App updates in the AppImage. For the Debian package, download and install the newer package. |
 | Android 7+ | Signed universal APK and Play AAB | Google Play updates Play installs. Sideloaded copies offer a verified APK and open the system installer after confirmation. |
-| iOS 14+ | Signed App Store Connect IPA | Install and update through TestFlight. See [TestFlight release operations](testflight.md). |
+| iOS 15+ | Signed App Store Connect IPA | Install and update through TestFlight. See [TestFlight release operations](testflight.md). |
 
 The desktop app checks GitHub on startup, when the connection returns, and periodically while an app window is open. Installing a signed update requires the learner to choose **Install and restart**. Prefer the matching architecture and use the same package channel for updates. A developer or CI build without the release key shows updates as unavailable.
 

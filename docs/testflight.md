@@ -2,7 +2,7 @@
 
 The same workflow and App Store Connect client deliver iOS and macOS. Both use bundle ID `com.qrofessor.coding` on the **New Generation Coding** record. iOS is the default platform. See [macOS delivery](#macos-delivery) for the Mac App Store package.
 
-The [TestFlight distribution workflow](../.github/workflows/testflight.yml) uses the signed App Store Connect IPA published by the native release workflow. GitHub Actions builds the IPA with stable Xcode 26 and an opaque iOS asset catalog. The native workflow sets `CFBundleVersion` to its GitHub run number and verifies the signed IPA before staging it. The publisher checks the GitHub release checksum and the IPA’s bundle ID, marketing version, build number, and platform before sending it to Apple.
+The [TestFlight distribution workflow](../.github/workflows/testflight.yml) uses the signed App Store Connect IPA published by the native release workflow. GitHub Actions builds the IPA with Xcode 27 (minimum iOS 15) and an opaque iOS asset catalog. The native workflow sets `CFBundleVersion` to its GitHub run number and verifies the signed IPA before staging it. The publisher checks the GitHub release checksum and the IPA’s bundle ID, marketing version, build number, and platform before sending it to Apple.
 
 ## Configuration
 
@@ -21,7 +21,7 @@ Internal groups with access to all builds receive the build through Apple. The w
 
 ## Export compliance
 
-`src-tauri/Info.plist` (macOS) and `src-tauri/Info.ios.plist` set `ITSAppUsesNonExemptEncryption` to `false`, so new builds do not wait on App Store Connect’s “Missing Compliance” question. The app uses standard HTTPS/TLS and signature verification. Review this answer before adding other encryption. A build uploaded without the key keeps its own state: answer it once under **TestFlight → Manage**, then run `distribute`.
+`src-tauri/Info.plist` (macOS) and `src-tauri/Info.ios.plist` set `ITSAppUsesNonExemptEncryption` to `false`, so new builds do not wait on App Store Connect’s “Missing Compliance” question. On iOS and macOS, HTTPS uses Apple’s operating-system TLS; the app bundles only signature verification and hashing for downloaded updates. [`check-apple-tls.sh`](../scripts/native/check-apple-tls.sh) fails the build if an encryption library such as `rustls` returns. Review this answer before adding encryption. Builds made before this change bundle `rustls`, so do not give them the same answer. A build uploaded without the key keeps its own state under **TestFlight → Manage**.
 
 ## Run or recover a release
 
