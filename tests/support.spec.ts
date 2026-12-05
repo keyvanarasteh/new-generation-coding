@@ -87,31 +87,31 @@ test('appearance follows the system unless a course preference is saved', async 
   const override = page.locator('[data-theme-override]');
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('settings/');
-  const choice = page.getByLabel('Color mode');
-  await expect(choice).toHaveValue('system');
+  const group = page.getByRole('radiogroup', { name: 'Color mode' });
+  await expect(group.getByRole('radio', { name: 'System' })).toBeChecked();
   await expect(canvas).toHaveCSS('background-color', 'rgb(16, 23, 20)');
 
   const secondTab = await context.newPage();
   await secondTab.goto('tr/settings/');
-  await choice.selectOption('light');
+  await group.getByRole('radio', { name: 'Light' }).check();
   await expect(canvas).toHaveCSS('background-color', 'rgb(246, 248, 245)');
   await expect(override).toHaveAttribute('content', '#f6f8f5');
   await expect(override).not.toHaveAttribute('media');
-  await expect(secondTab.getByLabel('Renk modu')).toHaveValue('light');
+  await expect(secondTab.getByRole('radiogroup', { name: 'Renk modu' }).getByRole('radio', { name: 'Açık' })).toBeChecked();
 
   await page.goto('fa/settings/');
-  const persianChoice = page.getByLabel('حالت رنگ');
-  await expect(persianChoice).toHaveValue('light');
-  await persianChoice.selectOption('dark');
+  const persianGroup = page.getByRole('radiogroup', { name: 'حالت رنگ' });
+  await expect(persianGroup.getByRole('radio', { name: 'روشن' })).toBeChecked();
+  await persianGroup.getByRole('radio', { name: 'تیره' }).check();
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('fa/learn/first-decision/');
   await expect(canvas).toHaveCSS('background-color', 'rgb(16, 23, 20)');
 
   await page.goto('fa/settings/');
-  await persianChoice.selectOption('system');
+  await persianGroup.getByRole('radio', { name: 'مطابق دستگاه' }).check();
   await expect(canvas).toHaveCSS('background-color', 'rgb(246, 248, 245)');
   await expect(override).toHaveAttribute('media', 'not all');
-  await expect(secondTab.getByLabel('Renk modu')).toHaveValue('system');
+  await expect(secondTab.getByRole('radiogroup', { name: 'Renk modu' }).getByRole('radio', { name: 'Sistem' })).toBeChecked();
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect(canvas).toHaveCSS('background-color', 'rgb(16, 23, 20)');
 });
@@ -135,7 +135,7 @@ test('the site menu opens from the reading edge and links to appearance settings
   await expect(trigger).toBeFocused();
   await trigger.press('Enter');
   await drawer.getByRole('link', { name: 'تنظیمات' }).click();
-  await expect(page.getByLabel('حالت رنگ')).toBeVisible();
+  await expect(page.getByRole('radiogroup', { name: 'حالت رنگ' })).toBeVisible();
 
   await page.goto('tr/feedback/');
   await page.getByRole('button', { name: 'Menü' }).click();
@@ -264,6 +264,10 @@ test('feedback, settings, and legal documents are localized and linked', async (
     await expect(page.locator('[data-feedback-form]')).toBeVisible();
     await page.goto(prefix + 'settings/');
     await expect(page.locator('[data-diagnostic-settings]')).toBeVisible();
+    await expect(page.locator('footer')).toHaveCount(0);
+    await expect(page.locator('.settings-group > .settings-group-title + .settings-card')).toHaveCount(4);
+    await expect(page.locator('.page-header .lead')).toHaveCount(0);
+    await expect(page.locator('meta[name="viewport"]')).toHaveAttribute('content', /user-scalable=no/);
   }
 });
 
@@ -298,8 +302,8 @@ test('shared light and dark theme colors meet contrast targets', async ({ page }
   ] as const;
 
   await page.goto('settings/');
-  for (const theme of ['light', 'dark']) {
-    await page.getByLabel('Color mode').selectOption(theme);
+  for (const [theme, label] of [['light', 'Light'], ['dark', 'Dark']] as const) {
+    await page.getByRole('radiogroup', { name: 'Color mode' }).getByRole('radio', { name: label }).check();
     const ratios = await page.evaluate((tokens) => {
       const probe = document.createElement('span');
       document.body.append(probe);

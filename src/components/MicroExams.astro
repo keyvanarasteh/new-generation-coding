@@ -13,8 +13,9 @@ const copy = assessmentCopy[locale];
 ---
 <SiteLayout locale={locale} path="micro-exams/" title={copy.exams} description={copy.intro}>
   <main id="main" class="frame support-page" tabindex="-1">
-    <h1>{copy.exams}</h1>
-    <p class="lead">{copy.intro}</p>
+    <header class="page-header">
+      <h1>{copy.exams}</h1>
+    </header>
     <nav aria-label={copy.examModules} class="lesson-jumps">
       {examModules.map(({ id, title }) => <a href={`#${id}`}>{title[locale]}</a>)}
     </nav>

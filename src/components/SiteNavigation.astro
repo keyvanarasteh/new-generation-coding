@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import PwaControls from './PwaControls.astro';
 import { locales, type Locale } from '../content';
 import { supportCopy } from '../support/copy';
 
@@ -7,9 +8,11 @@ interface Props {
   locale: Locale;
   home: string;
   path: string;
+  base: string;
+  native?: boolean;
 }
 
-const { locale, home, path } = Astro.props;
+const { locale, home, path, base, native = false } = Astro.props;
 const support = supportCopy[locale];
 const { copy } = locales[locale];
 ---
@@ -28,8 +31,12 @@ const { copy } = locales[locale];
     <a href={`${home}#curriculum`}><Icon name="book" />{copy.curriculum}</a>
     <a href={`${home}settings/`} aria-current={path === 'settings/' ? 'page' : undefined}><Icon name="settings" />{support.settings}</a>
     <a href={`${home}feedback/`} aria-current={path === 'feedback/' ? 'page' : undefined}><Icon name="message" />{support.feedback}</a>
-    <a href={`${home}legal/`} aria-current={path === 'legal/' ? 'page' : undefined}><Icon name="file" />{support.legal}</a>
+    <a href={`${home}legal/`} aria-current={path.startsWith('legal/') ? 'page' : undefined}><Icon name="file" />{support.legal}</a>
   </nav>
+  <div class="drawer-footer">
+    {!native && import.meta.env.PROD && <PwaControls locale={locale} base={base} />}
+    <small class="drawer-credit">{copy.footer}</small>
+  </div>
 </dialog>
 
 <script>
