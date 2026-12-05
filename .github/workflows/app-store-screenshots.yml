@@ -43,7 +43,7 @@ jobs:
           rustup target add aarch64-apple-ios-sim --toolchain stable
           command -v xcodegen || brew install xcodegen
           npm run tauri -- ios init --ci
-          npm run tauri -- icon public/favicon.svg
+          npm run icons:native
           node scripts/native/ios-icons.mjs
           npm run tauri -- ios build --ci --debug --target aarch64-sim --no-sign --features capture
           app=$(find src-tauri/gen/apple -type d -name '*.app' -path '*arm64-sim*' -print -quit)
@@ -57,7 +57,7 @@ jobs:
         env:
           NGC_STORE_BUILD: '1'
         run: |
-          npm run tauri -- icon public/favicon.svg
+          npm run icons:native
           npm run tauri -- build --ci --bundles app --features capture -- --locked
           scripts/screenshots/capture-macos.sh "src-tauri/target/release/bundle/macos/New Generation Coding.app" screenshots
       - uses: actions/upload-artifact@v4

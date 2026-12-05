@@ -51,7 +51,7 @@ export NGC_STORE_BUILD=1
 rustup toolchain install stable --profile minimal
 rustup target add aarch64-apple-darwin x86_64-apple-darwin --toolchain stable
 npm ci
-npm run tauri -- icon public/favicon.svg
+npm run icons:native
 build_config=$(jq -cn --arg build "$GITHUB_RUN_NUMBER" '{bundle:{macOS:{bundleVersion:$build}}}')
 APPLE_SIGNING_IDENTITY="$APP_IDENTITY" npm run tauri -- build --ci --target universal-apple-darwin --bundles app \
   --config src-tauri/tauri.appstore.conf.json --config "$build_config" -- --locked

@@ -14,6 +14,7 @@
     "test": "playwright test",
     "test:examples": "node scripts/check-booking-demo.mjs && node --test examples/booking/booking.test.mjs examples/expanded/contracts.test.mjs && python3 examples/expanded/contracts.py && python3 examples/booking/booking.py && go run examples/booking/booking.go && go run examples/expanded/contracts.go examples/expanded/cases.json",
     "tauri": "tauri",
+    "icons:native": "node scripts/native/icons.mjs",
     "build:native": "node scripts/native/frontend.mjs",
     "screenshots:ux": "node scripts/screenshots/ux-preview.mjs"
   },
