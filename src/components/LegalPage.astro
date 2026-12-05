@@ -1,4 +1,5 @@
 ---
+import { nativeCopy } from '../native/copy';
 import SiteLayout from './SiteLayout.astro';
 import type { Locale } from '../content';
 import { supportCopy } from '../support/copy';
@@ -52,6 +53,12 @@ const references = {
             <p>{body}</p>
           </section>
         ))}
+        {document === 'privacy' && import.meta.env.PUBLIC_NATIVE_APP === '1' && (
+          <section>
+            <h2>{nativeCopy[locale].title}</h2>
+            <p>{nativeCopy[locale].privacy}</p>
+          </section>
+        )}
         <ul class="support-links">
           {(document === 'privacy' || document === 'browser-storage') && <li><a href={`${home}settings/`}>{copy.settings}</a></li>}
           {(document === 'privacy' || document === 'acceptable-use' || document === 'accessibility') &&

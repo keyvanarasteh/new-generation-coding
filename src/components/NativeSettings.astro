@@ -1,0 +1,23 @@
+---
+import type { Locale } from '../content';
+import { nativeCopy } from '../native/copy';
+import { courseRepository } from '../support/links';
+
+const { locale } = Astro.props as { locale: Locale };
+const copy = nativeCopy[locale];
+---
+<section class="support-card" id="app-updates" data-native-settings aria-labelledby="native-update-title">
+  <h2 id="native-update-title">{copy.title}</h2>
+  <p data-native-version hidden>{copy.version} <bdi></bdi></p>
+  <p data-native-mobile hidden>{copy.mobile}</p>
+  <p data-native-unavailable hidden>{copy.unavailable}</p>
+  <div class="support-actions">
+    <button type="button" data-native-check hidden>{copy.check}</button>
+    <button type="button" data-native-install hidden>{copy.install}</button>
+    <a href={`${courseRepository}/releases`}>{copy.releases}</a>
+  </div>
+  <p role="status" data-native-status
+    data-checking={copy.checking} data-current={copy.current}
+    data-available={copy.available} data-installing={copy.installing} data-failed={copy.failed}>
+  </p>
+</section>

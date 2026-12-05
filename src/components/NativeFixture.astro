@@ -1,0 +1,30 @@
+---
+import type { Locale } from '../content';
+import { nativeCopy } from '../native/copy';
+const { locale, href, name } = Astro.props as { locale: Locale; href: string; name: string };
+const id = href.split('/').pop();
+const copy = nativeCopy[locale];
+---
+<details data-native-fixture data-fixture-url={href}>
+  <summary><bdi>{name}</bdi> (JSON)</summary>
+  <label for={`fixture-${id}`}>{copy.fixture}</label>
+  <textarea id={`fixture-${id}`} dir="ltr" readonly rows="10" cols="32" style="max-inline-size: 100%"></textarea>
+  <div class="support-actions">
+    <button type="button" class="secondary-button" data-select-json>{copy.select}</button>
+    <a href={href} download><bdi>{id}</bdi></a>
+  </div>
+</details>
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('[data-native-fixture]').forEach((details) => {
+    const field = details.querySelector('textarea')!;
+    details.addEventListener('toggle', async () => {
+      if (!details.open || field.value) return;
+      const response = await fetch(details.dataset.fixtureUrl!);
+      if (response.ok) field.value = await response.text();
+    });
+    details.querySelector('[data-select-json]')!.addEventListener('click', () => {
+      field.focus();
+      field.select();
+    });
+  });
+</script>

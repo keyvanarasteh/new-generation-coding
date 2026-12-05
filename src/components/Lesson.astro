@@ -6,6 +6,7 @@ import { fixturesForLesson } from '../content/expansion/fixtures';
 import { prerequisites } from '../content/expansion/prerequisites';
 import { retrievalChecks } from '../content/expansion/retrieval';
 import { taskCopy } from '../content/projects';
+import NativeFixture from './NativeFixture.astro';
 import SiteLayout from './SiteLayout.astro';
 import FirstDecision from './lessons/FirstDecision.astro';
 import MicroGuide from './lessons/MicroGuide.astro';
@@ -69,7 +70,11 @@ const next = lessonIds[position + 1];
             <summary>{labels.fixtures}</summary>
             <ul>
               {fixtures.map((suite) => (
-                <li><a href={`${base}/fixtures/${suite.fixtureId}.json`} download><bdi>{suite.contractName}</bdi> (JSON)</a></li>
+                <li>
+                  {import.meta.env.PUBLIC_NATIVE_APP === '1'
+                    ? <NativeFixture locale={locale} href={`${base}/fixtures/${suite.fixtureId}.json`} name={suite.contractName} />
+                    : <a href={`${base}/fixtures/${suite.fixtureId}.json`} download><bdi>{suite.contractName}</bdi> (JSON)</a>}
+                </li>
               ))}
             </ul>
           </details>

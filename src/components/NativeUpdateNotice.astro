@@ -1,0 +1,15 @@
+---
+import type { Locale } from '../content';
+import { nativeCopy } from '../native/copy';
+
+const { locale, home } = Astro.props as { locale: Locale; home: string };
+const copy = nativeCopy[locale];
+---
+<div class="frame" data-native-notice hidden>
+  <p class="support-note" role="status">
+    {copy.available} <a href={`${home}settings/#app-updates`}>{copy.review}</a>
+  </p>
+</div>
+<script>
+  import '../native/updates';
+</script>
