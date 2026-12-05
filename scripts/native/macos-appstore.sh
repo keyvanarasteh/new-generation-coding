@@ -47,6 +47,7 @@ security cms -D -i src-tauri/target/appstore.provisionprofile > "$work/profile.p
 profile_app=$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:com.apple.application-identifier' "$work/profile.plist")
 test "$profile_app" = "$APPLE_TEAM_ID.com.qrofessor.coding" || { echo "Provisioning profile is for another app." >&2; exit 1; }
 
+export NGC_STORE_BUILD=1
 rustup toolchain install stable --profile minimal
 rustup target add aarch64-apple-darwin x86_64-apple-darwin --toolchain stable
 npm ci

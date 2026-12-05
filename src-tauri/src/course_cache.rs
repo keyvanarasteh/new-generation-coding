@@ -18,6 +18,9 @@ use tauri::{
     App, AppHandle, Assets, Manager, State, Wry,
 };
 
+/// Apple store builds run only the content App Review saw: no downloaded course packs.
+const STORE_BUILD: bool = cfg!(target_os = "ios") || option_env!("NGC_STORE_BUILD").is_some();
+
 const INDEX: &str = "course-content-index.json";
 const ARCHIVE: &str = "course-content.json.gz";
 const MAX_ARCHIVE: usize = 40 * 1024 * 1024;
@@ -95,8 +98,10 @@ impl Assets<Wry> for CourseAssets {
         let installed = &app.package_info().version;
         #[cfg(target_os = "android")]
         let _ = promote_background(&path, installed);
-        if let Ok(pack) = load(&path, installed) {
-            let _ = self.cached.set(pack);
+        if !STORE_BUILD {
+            if let Ok(pack) = load(&path, installed) {
+                let _ = self.cached.set(pack);
+            }
         }
         let active = self
             .cached
@@ -108,7 +113,7 @@ impl Assets<Wry> for CourseAssets {
             active,
             check: Default::default(),
         });
-        if signed_updates::enabled() {
+        if enabled() {
             let handle = app.handle().clone();
             tauri::async_runtime::spawn(async move {
                 let mut ticker = tokio::time::interval(Duration::from_secs(300));
@@ -162,7 +167,7 @@ pub fn course_cache_restart(app: AppHandle) -> Result<(), String> {
 }
 
 pub fn enabled() -> bool {
-    signed_updates::enabled()
+    !STORE_BUILD && signed_updates::enabled()
 }
 
 #[tauri::command]

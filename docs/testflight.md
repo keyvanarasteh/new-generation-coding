@@ -56,6 +56,8 @@ Set the repository variable `PUBLISH_MACOS_TESTFLIGHT=true` to enable it. After 
 | Secrets `MACOS_APP_STORE_INSTALLER_CERTIFICATE`, `MACOS_APP_STORE_INSTALLER_CERTIFICATE_PASSWORD` | Base64 Mac Installer Distribution PKCS#12 and its export password. |
 | Variables `MACOS_APP_STORE_APP_SIGNING_IDENTITY`, `MACOS_APP_STORE_INSTALLER_SIGNING_IDENTITY` | Full Keychain names of the two identities. |
 
+Both Apple store packages include [`PrivacyInfo.xcprivacy`](../src-tauri/PrivacyInfo.xcprivacy). [`check-privacy-manifest.sh`](../scripts/native/check-privacy-manifest.sh) fails CI when the binary imports a required-reason API that the manifest does not declare. Pull requests also launch a sandboxed copy of the Mac store app to catch startup crashes.
+
 It also reuses `APPLE_TEAM_ID` and the three App Store Connect key secrets. To store the five secrets:
 
 1. In [Apple Developer profiles](https://developer.apple.com/account/resources/profiles/list), download **New Generation Coding macOS App Store** to a folder outside the repository.

@@ -20,6 +20,8 @@ The desktop app checks GitHub on startup, when the connection returns, and perio
 
 GitHub releases include a signed course index and compressed static content. The app checks for newer compatible content while running and on reconnect. Android also schedules a network-constrained background download with WorkManager. The operating system schedules or suspends background execution on mobile. The app verifies a staged download before using it and activates it on reopen so an open lesson stays stable. A failed refresh leaves the verified local copy available.
 
+Apple store builds (every iOS build, and macOS built with `NGC_STORE_BUILD=1`) neither download nor load these packs. They run only the content inside the reviewed app, and a new lesson reaches them through a new build.
+
 ## Optional native analytics
 
 Use a separate web stream for the native course if native and Pages reports need independent settings. Deploy the Cloudflare Worker in `analytics-relay/` with `GA4_MEASUREMENT_ID` and the server secret `GA4_API_SECRET`. Set `NGC_NATIVE_ANALYTICS_ENDPOINT` in the GitHub `native-release` environment to the HTTPS URL ending in `/page-views`. Without a configured relay, analytics stay off in the app. Verify the sender with a staging stream before enabling collection.
