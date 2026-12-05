@@ -588,6 +588,25 @@ html:has(.side-drawer[open]) { overflow: hidden; }
   outline-offset: -3px;
 }
 
+.capacity-boundaries:not([hidden]) {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  margin-block: 1rem 0;
+  padding: 0;
+}
+.capacity-boundaries li {
+  border: 2px solid var(--line);
+  background: var(--canvas);
+  padding: .25rem .65rem;
+}
+.capacity-boundaries li[data-fits="true"] { background: var(--soft); }
+.capacity-boundaries li[data-selected] {
+  position: relative;
+  border-color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+}
 .micro-activity { margin-block-start: 1rem; }
 .micro-choices, .micro-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .micro-actions { margin-block-start: .65rem; }

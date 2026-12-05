@@ -4,10 +4,10 @@ test('all localized lessons and alternate routes have tasks and activities', asy
   test.setTimeout(60_000);
   for (const [locale, prefix, direction] of [['en', '', 'ltr'], ['tr', 'tr/', 'ltr'], ['fa', 'fa/', 'rtl']]) {
     await page.goto(prefix || './');
-    await expect(page.locator('#curriculum progress')).toHaveAttribute('max', '57');
+    await expect(page.locator('#curriculum progress')).toHaveAttribute('max', '105');
     await expect(page.locator('.pilot-path a')).toHaveCount(7);
     const links = await page.locator('.lesson-row a').evaluateAll((nodes) => nodes.map((node) => (node as HTMLAnchorElement).href));
-    expect(new Set(links).size).toBe(57);
+    expect(new Set(links).size).toBe(105);
 
     for (let offset = 0; offset < links.length; offset += 8) {
       await Promise.all(links.slice(offset, offset + 8).map(async (href) => {
@@ -211,7 +211,7 @@ test('lesson jumps clear the sticky header and previous and next links remain us
   expect(taskBounds.y).toBeGreaterThanOrEqual(headerBounds.y + headerBounds.height);
   await expect(page.getByRole('button', { name: 'منو' })).toBeInViewport();
   await page.locator('.lesson-navigation a').last().click();
-  await expect(page).toHaveURL(/learn\/build-library-checkout-checker\/$/);
+  await expect(page).toHaveURL(/learn\/extend-booking-checker-capacity-and-invalid-guard\/$/);
 });
 
 test('localized curriculum search opens matches and restores topics when cleared', async ({ page }) => {
@@ -334,4 +334,50 @@ test('Turkish micro-exam worked answers are readable without scripts', async ({ 
   } finally {
     await context.close();
   }
+});
+
+test('new activities use their own categories, range, and trace state', async ({ page }) => {
+  await page.goto('learn/compare-list-vs-map-lookup/');
+  const selects = page.locator('[data-classify] select');
+  await expect(selects.first().locator('option').nth(1)).toHaveText('Ordered list');
+  await selects.nth(0).selectOption({ label: 'Ordered list' });
+  await selects.nth(1).selectOption({ label: 'Key-value map' });
+  await selects.nth(2).selectOption({ label: 'Ordered list' });
+  await page.getByRole('button', { name: 'Check your choices' }).click();
+  await expect(page.locator('[data-bin="output"] li')).toHaveCount(1);
+
+  await page.goto('learn/test-upper-and-lower-capacity-limits/');
+  await page.getByRole('button', { name: 'groupSize = 13 (MAX_CAPACITY + 1)', exact: true }).click();
+  await expect(page.locator('[data-boundaries] [data-selected]')).toHaveText('13');
+  await expect(page.locator('[data-boundaries] [data-fits="true"]')).toHaveText(['1', '12']);
+  await expect(page.locator('[data-outcome]')).toContainText('false');
+
+  await page.goto('learn/diagnose-off-by-one-loop-error/');
+  await page.getByRole('button', { name: 'Next step' }).press('Enter');
+  await expect(page.locator('[aria-current="step"] [data-step-state]')).toContainText('score becomes 2');
+  await page.getByRole('button', { name: 'Next step' }).press('Enter');
+  await expect(page.locator('[aria-current="step"] [data-step-state]')).toContainText('Index 2');
+});
+
+test('late-module Persian exams and downloadable fixture cases use the Pages base path', async ({ page, request }) => {
+  await page.goto('fa/micro-exams/');
+  await expect(page.locator('[data-assessment]')).toHaveCount(14);
+  await page.locator('a[href="#practice-projects"]').press('Enter');
+  const projects = page.locator('#practice-projects');
+  await projects.locator('summary').first().press('Enter');
+  const exam = projects.locator('[data-assessment]').last();
+  await expect(exam).toBeVisible();
+  await expect(exam.locator('[data-assessment-question]')).toHaveCount(4);
+
+  await page.goto('fa/learn/build-attendance-eligibility-checker/');
+  await page.getByText('دریافت حالت‌های آزمون مشترک', { exact: true }).press('Enter');
+  const link = page.locator('a[download][href$="/fixture-attendance-eligibility.json"]');
+  await expect(link).toBeVisible();
+  const url = new URL((await link.getAttribute('href'))!, page.url());
+  const response = await request.get(url.toString());
+  expect(response.ok()).toBe(true);
+  expect(await response.json()).toMatchObject({
+    fixtureId: 'fixture-attendance-eligibility',
+    lessonIds: expect.arrayContaining(['build-attendance-eligibility-checker']),
+  });
 });

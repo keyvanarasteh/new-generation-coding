@@ -74,6 +74,7 @@ async function releaseFiles(root, prefix = '') {
     } else if (entry.isFile() && (
       relative.endsWith('index.html') || relative.endsWith('.webmanifest') ||
       relative.startsWith('_astro/') || relative.startsWith('pwa/') ||
+      (relative.startsWith('fixtures/') && relative.endsWith('.json')) ||
       ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'license.txt', 'vazirmatn-ofl.txt'].includes(relative)
     )) {
       selected.push(relative);

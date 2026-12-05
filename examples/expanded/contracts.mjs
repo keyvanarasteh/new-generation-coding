@@ -12,6 +12,16 @@ function requireInput(valid, code) {
   if (!valid) throw new TypeError(code);
 }
 
+function canBookGroup(freeSeats, requested, hasPermission) {
+  requireInput(nonNegativeInteger(freeSeats) && Number.isInteger(requested) &&
+    requested >= 1 && typeof hasPermission === 'boolean', 'INVALID_GROUP_BOOKING');
+  return hasPermission && requested <= freeSeats;
+}
+
+function isMap(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
 export const contracts = {
   'fixture-booking-capacity'({ freeSeats }) {
     requireInput(nonNegativeInteger(freeSeats), 'INVALID_FREE_SEATS');
@@ -89,5 +99,79 @@ export const contracts = {
       if (answers[index] === expected) score += 1;
     }
     return score;
+  },
+
+  'fixture-booking-with-permission'({ freeSeats, hasPermission }) {
+    requireInput(nonNegativeInteger(freeSeats) && typeof hasPermission === 'boolean', 'INVALID_BOOKING_INPUT');
+    return canBook(freeSeats) && hasPermission;
+  },
+
+  'fixture-threshold-comparison'({ trainingHours }) {
+    requireInput(nonNegativeInteger(trainingHours), 'INVALID_HOURS');
+    return trainingHours >= 4;
+  },
+
+  'fixture-grade-tier-order'({ score }) {
+    requireInput(validScore(score), 'INVALID_SCORE');
+    if (score >= 85) return 'Distinction';
+    if (score >= 60) return 'Pass';
+    return 'Try again';
+  },
+
+  'fixture-list-filter-count'({ scores }) {
+    requireInput(Array.isArray(scores) && scores.every(validScore), 'INVALID_SCORES_LIST');
+    return scores.filter((score) => score >= 60).length;
+  },
+
+  'fixture-map-lookup-default'({ roomMap, roomId }) {
+    requireInput(isMap(roomMap) && typeof roomId === 'string' && roomId.trim(), 'INVALID_ROOM_ID');
+    return Object.hasOwn(roomMap, roomId) ? roomMap[roomId] : 'UNKNOWN_ROOM';
+  },
+
+  'fixture-list-count-cross-lang'({ seatCounts }) {
+    requireInput(Array.isArray(seatCounts) && seatCounts.every(nonNegativeInteger), 'INVALID_SEAT_LIST');
+    return seatCounts.filter(canBook).length;
+  },
+
+  'fixture-multi-lang-booking-port'({ freeSeats, requested, hasPermission }) {
+    return canBookGroup(freeSeats, requested, hasPermission);
+  },
+
+  'fixture-capacity-bounds'({ groupSize }) {
+    requireInput(nonNegativeInteger(groupSize), 'INVALID_GROUP_SIZE');
+    return groupSize >= 1 && groupSize <= 12;
+  },
+
+  'fixture-empty-single-list'({ seatList }) {
+    requireInput(Array.isArray(seatList) && seatList.every(nonNegativeInteger), 'INVALID_SEAT_LIST');
+    if (!seatList.length) return 'NO_ROOMS';
+    return seatList.reduce((maximum, seats) => Math.max(maximum, seats));
+  },
+
+  'fixture-extended-group-booking'({ freeSeats, requestedSeats, hasPermission }) {
+    return canBookGroup(freeSeats, requestedSeats, hasPermission);
+  },
+
+  'fixture-lab-equipment-loan'({ stockMap, itemCode, hasSafetyClearance }) {
+    requireInput(isMap(stockMap) && typeof itemCode === 'string' &&
+      itemCode.trim() && typeof hasSafetyClearance === 'boolean', 'INVALID_LOAN_INPUT');
+    const available = Object.hasOwn(stockMap, itemCode) ? stockMap[itemCode] : 0;
+    requireInput(nonNegativeInteger(available), 'INVALID_LOAN_INPUT');
+    return hasSafetyClearance && available > 0;
+  },
+
+  'fixture-waitlist-promoter'({ waitlist, openSeats }) {
+    requireInput(Array.isArray(waitlist) && nonNegativeInteger(openSeats) &&
+      waitlist.every((entry) => isMap(entry) && typeof entry.name === 'string' &&
+        typeof entry.eligible === 'boolean'), 'INVALID_WAITLIST_INPUT');
+    return waitlist.filter((entry) => entry.eligible).slice(0, openSeats).map((entry) => entry.name);
+  },
+
+  'fixture-attendance-eligibility'({ attended, totalSessions }) {
+    requireInput(nonNegativeInteger(attended) && Number.isInteger(totalSessions) &&
+      totalSessions >= 1 && attended <= totalSessions, 'INVALID_ATTENDANCE');
+    if (attended * 100 >= 80 * totalSessions) return 'ELIGIBLE';
+    if (attended * 100 >= 60 * totalSessions) return 'WARNING';
+    return 'INELIGIBLE';
   },
 };

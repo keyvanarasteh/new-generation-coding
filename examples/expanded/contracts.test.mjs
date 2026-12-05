@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { contracts } from './contracts.mjs';
+import { faultyContracts } from './faulty-contracts.mjs';
 
 const suites = JSON.parse(readFileSync(new URL('./cases.json', import.meta.url), 'utf8'));
 
@@ -21,6 +22,21 @@ for (const suite of suites) {
       } else {
         assert.deepEqual(execute(), item.expected);
       }
+    });
+  }
+}
+
+
+for (const [fixtureId, variants] of Object.entries(faultyContracts)) {
+  const suite = suites.find((item) => item.fixtureId === fixtureId);
+  for (const [bug, evaluate] of Object.entries(variants)) {
+    test(`${fixtureId} detects ${bug}`, () => {
+      assert.ok(suite.cases.some((item) => {
+        const actual = evaluate(item.input);
+        return item.expectedError
+          ? actual.error !== item.expectedError
+          : actual.error !== undefined || JSON.stringify(actual.value) !== JSON.stringify(item.expected);
+      }), 'The fixture suite needs a case that fails this implementation.');
     });
   }
 }

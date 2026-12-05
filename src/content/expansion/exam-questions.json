@@ -445,5 +445,2417 @@
         ]
       }
     ]
+  },
+  {
+    "examId": "exam-m2-mid",
+    "moduleId": "flowcharts-logic",
+    "placement": "midpoint",
+    "title": {
+      "en": "Flowcharts and Logic — Midpoint Micro-Exam",
+      "tr": "Akış Şemaları ve Mantık — Ara Mikro Sınav",
+      "fa": "فلوچارت و منطق — آزمون میانی"
+    },
+    "coveredGuideIds": [
+      "put-steps-in-order",
+      "find-missing-step-in-sequence",
+      "guard-against-blocked-step",
+      "first-decision",
+      "choose-inclusive-or-strict-threshold",
+      "invert-rule-with-not",
+      "combine-and-or",
+      "order-multi-branch-decisions"
+    ],
+    "questions": [
+      {
+        "questionId": "m2-mid-q1",
+        "guideIds": [
+          "put-steps-in-order",
+          "find-missing-step-in-sequence"
+        ],
+        "type": "step-order",
+        "points": 2,
+        "scenario": {
+          "en": "A locker kiosk unlocks a temporary gym locker using a scanned campus badge.",
+          "tr": "Bir spor salonu dolap kiosku, okutulan kampüs kartıyla geçici dolap açar.",
+          "fa": "کیوسک کمد باشگاه با اسکن کارت دانشگاهی یک کمد موقت را باز می‌کند."
+        },
+        "prompt": {
+          "en": "Which step order avoids unlocking the locker before checking whether the badge is active?",
+          "tr": "Hangi adım sırası kartın etkinliğini kontrol etmeden dolabı açmayı önler?",
+          "fa": "کدام ترتیب گام‌ها از باز شدن کمد پیش از بررسی فعال بودن کارت جلوگیری می‌کند؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "1. Read badge ID → 2. Check badge status → 3. If active, unlock locker; else decline",
+              "tr": "1. Kart numarasını oku → 2. Kart durumunu kontrol et → 3. Etkinse kilidi aç; değilse reddet",
+              "fa": "۱. خواندن شناسهٔ کارت ← ۲. بررسی وضعیت کارت ← ۳. در صورت فعال بودن باز کردن کمد؛ وگرنه رد"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "1. Unlock locker → 2. Read badge ID → 3. Check badge status",
+              "tr": "1. Kilidi aç → 2. Kart numarasını oku → 3. Kart durumunu kontrol et",
+              "fa": "۱. باز کردن کمد ← ۲. خواندن شناسهٔ کارت ← ۳. بررسی وضعیت کارت"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "1. Check badge status → 2. Read badge ID → 3. Return unlocked",
+              "tr": "1. Kart durumunu kontrol et → 2. Kart numarasını oku → 3. Açıldı döndür",
+              "fa": "۱. بررسی وضعیت کارت ← ۲. خواندن شناسهٔ کارت ← ۳. بازگرداندن باز شد"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m2-mid-q2",
+        "guideIds": [
+          "choose-inclusive-or-strict-threshold",
+          "first-decision"
+        ],
+        "type": "prediction",
+        "points": 3,
+        "scenario": {
+          "en": "A museum grants free youth entry to visitors under 18 years old (strictly less than 18).",
+          "tr": "Bir müze 18 yaşın altındaki (18 hariç) ziyaretçilere ücretsiz genç girişi veriyor.",
+          "fa": "موزه‌ای به بازدیدکنندگان زیر ۱۸ سال (اکیداً کمتر از ۱۸) ورود رایگان می‌دهد."
+        },
+        "prompt": {
+          "en": "Which condition and age-18 outcome match this policy?",
+          "tr": "Hangi koşul ve 18 yaş sonucu bu politikayla eşleşir?",
+          "fa": "کدام شرط و نتیجه برای سن ۱۸ با این سیاست سازگار است؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "age <= 18 → age 18 gets free entry",
+              "tr": "age <= 18 → 18 yaş ücretsiz girer",
+              "fa": "age <= 18 ← سن ۱۸ ورود رایگان می‌گیرد"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "age < 18 → age 18 pays regular admission",
+              "tr": "age < 18 → 18 yaş normal bilet alır",
+              "fa": "age < 18 ← سن ۱۸ بلیت عادی می‌پردازد"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "age > 18 → age 17 pays regular admission",
+              "tr": "age > 18 → 17 yaş normal bilet alır",
+              "fa": "age > 18 ← سن ۱۷ بلیت عادی می‌پردازد"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m2-mid-q3",
+        "guideIds": [
+          "invert-rule-with-not",
+          "combine-and-or"
+        ],
+        "type": "prediction",
+        "points": 2,
+        "scenario": {
+          "en": "An elevator opens on the roof deck only when `isStaff && !isWindAlert`.",
+          "tr": "Asansör çatı katında yalnızca `isStaff && !isWindAlert` olduğunda açılır.",
+          "fa": "آسانسور تنها زمانی در بام باز می‌شود که `isStaff && !isWindAlert` برقرار باشد."
+        },
+        "prompt": {
+          "en": "What does the rule evaluate to when `isStaff = true` and `isWindAlert = true`?",
+          "tr": "`isStaff = true` ve `isWindAlert = true` iken kural ne sonuç verir?",
+          "fa": "وقتی `isStaff = true` و `isWindAlert = true` است، نتیجهٔ شرط چیست؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "false — `!isWindAlert` becomes false, so AND fails",
+              "tr": "false — `!isWindAlert` false olur, dolayısıyla AND başarısız olur",
+              "fa": "false — مقدار `!isWindAlert` نادرست می‌شود و AND رد می‌شود"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "true — staff status always overrides the wind alert",
+              "tr": "true — personel durumu rüzgâr uyarısını her zaman geçersiz kılar",
+              "fa": "true — کارکنان همیشه بر هشدار باد اولویت دارند"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "true — NOT flips `isStaff` instead of `isWindAlert`",
+              "tr": "true — NOT, `isWindAlert` yerine `isStaff` değerini çevirir",
+              "fa": "true — عملگر NOT به‌جای `isWindAlert`، مقدار `isStaff` را برمی‌گرداند"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m2-mid-q4",
+        "guideIds": [
+          "order-multi-branch-decisions",
+          "guard-against-blocked-step"
+        ],
+        "type": "branch-trace",
+        "points": 3,
+        "scenario": {
+          "en": "Shipping tiers: `>= 100` → Express Free, `>= 50` → Standard Free, `< 50` → Paid. Someone wrote `if (total >= 50) return \"Standard Free\"; else if (total >= 100) return \"Express Free\";`.",
+          "tr": "Kargo katmanları: `>= 100` → Hızlı Ücretsiz, `>= 50` → Standart Ücretsiz, `< 50` → Ücretli. Biri `if (total >= 50) return \"Standart Ücretsiz\"; else if (total >= 100) return \"Hızlı Ücretsiz\";` yazdı.",
+          "fa": "رده‌های ارسال: `>= 100` ← رایگان سریع، `>= 50` ← رایگان عادی، `< 50` ← پولی. کسی نوشته: `if (total >= 50) return \"Standard Free\"; else if (total >= 100) return \"Express Free\";`."
+        },
+        "prompt": {
+          "en": "What happens for `total = 120`, and how should the chain be fixed?",
+          "tr": "`total = 120` için ne olur ve zincir nasıl düzeltilmelidir?",
+          "fa": "برای `total = 120` چه رخ می‌دهد و زنجیره چگونه باید اصلاح شود؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "It wrongly returns \"Standard Free\"; check `total >= 100` first, then `total >= 50`",
+              "tr": "Yanlışlıkla \"Standart Ücretsiz\" döner; önce `total >= 100`, sonra `total >= 50` kontrol edilmelidir",
+              "fa": "به‌اشتباه \"Standard Free\" برمی‌گرداند؛ باید اول `total >= 100` و بعد `total >= 50` بررسی شود"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "It returns \"Express Free\" because the runtime picks the larger threshold automatically",
+              "tr": "Çalışma zamanı daha büyük eşiği seçtiği için \"Hızlı Ücretsiz\" döner",
+              "fa": "مقدار \"Express Free\" برمی‌گرداند چون برنامه خودکار آستانهٔ بزرگ‌تر را انتخاب می‌کند"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "It returns \"Paid\" because 120 matches two branches",
+              "tr": "120 iki dala uyduğu için \"Ücretli\" döner",
+              "fa": "چون ۱۲۰ با دو شاخه می‌خواند مقدار \"Paid\" برمی‌گرداند"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "examId": "exam-m2-final",
+    "moduleId": "flowcharts-logic",
+    "placement": "final",
+    "title": {
+      "en": "Flowcharts and Logic — Final Micro-Exam",
+      "tr": "Akış Şemaları ve Mantık — Modül Sonu Mikro Sınavı",
+      "fa": "فلوچارت و منطق — آزمون پایانی فصل"
+    },
+    "coveredGuideIds": [
+      "trace-nested-decision",
+      "compare-nested-vs-combined-rules",
+      "simplify-redundant-branch",
+      "verify-every-branch-reaches-end",
+      "repeat-until-done",
+      "check-zero-iteration-loop",
+      "spot-infinite-loop-risk",
+      "count-passes-with-loop-table",
+      "stop-loop-early-on-match"
+    ],
+    "questions": [
+      {
+        "questionId": "m2-fin-q1",
+        "guideIds": [
+          "trace-nested-decision",
+          "compare-nested-vs-combined-rules"
+        ],
+        "type": "branch-trace",
+        "points": 2,
+        "scenario": {
+          "en": "A clinic intake flowchart first asks \"Has appointment?\". If Yes, it asks \"Arrived on time?\". Only Yes → Yes assigns a room; every other path asks the patient to check in at reception.",
+          "tr": "Klinik akış şeması önce \"Randevusu var mı?\" diye sorar. Evet ise \"Zamanında geldi mi?\" diye sorar. Yalnız Evet → Evet oda atar; diğer tüm yollar danışmaya yönlendirir.",
+          "fa": "فلوچارت پذیرش کلینیک ابتدا می‌پرسد «نوبت دارد؟». اگر بله، می‌پرسد «به‌موقع رسیده؟». فقط بله ← بله اتاق می‌دهد و سایر مسیرها به پذیرش می‌روند."
+        },
+        "prompt": {
+          "en": "Which single combined rule is equivalent when both rejections produce the exact same action?",
+          "tr": "İki ret yolu da aynı sonucu verdiğinde hangi tek birleşik kural buna denktir?",
+          "fa": "وقتی هر دو مسیر رد دقیقاً یک کار انجام می‌دهند، کدام قاعدهٔ ترکیبی هم‌ارز آن است؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "hasAppointment && arrivedOnTime",
+              "tr": "hasAppointment && arrivedOnTime",
+              "fa": "hasAppointment && arrivedOnTime"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "hasAppointment || arrivedOnTime",
+              "tr": "hasAppointment || arrivedOnTime",
+              "fa": "hasAppointment || arrivedOnTime"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "!hasAppointment && arrivedOnTime",
+              "tr": "!hasAppointment && arrivedOnTime",
+              "fa": "!hasAppointment && arrivedOnTime"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m2-fin-q2",
+        "guideIds": [
+          "simplify-redundant-branch",
+          "verify-every-branch-reaches-end"
+        ],
+        "type": "case-selection",
+        "points": 2,
+        "scenario": {
+          "en": "A ticket validator checks `if (isExpired) return \"Reject\";` and has no `else` branch for valid tickets.",
+          "tr": "Bilet doğrulayıcı `if (isExpired) return \"Reject\";` kontrolü yapıyor ancak geçerli biletler için `else` dalı yok.",
+          "fa": "اعتبارسنج بلیت فقط `if (isExpired) return \"Reject\";` را بررسی می‌کند و برای بلیت معتبر هیچ خروجی ندارد."
+        },
+        "prompt": {
+          "en": "What structural flaw does this flowchart have?",
+          "tr": "Bu akış şemasında hangi yapısal kusur vardır?",
+          "fa": "این فلوچارت چه ایراد ساختاری دارد؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "An open-ended branch: when `isExpired` is false, the flow never returns a defined decision",
+              "tr": "Açık uçlu dal: `isExpired` false olduğunda akış tanımlı bir karara ulaşmaz",
+              "fa": "شاخهٔ بی‌پایان: وقتی `isExpired` نادرست است جریان به تصمیم مشخصی نمی‌رسد"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "An infinite loop on expired tickets",
+              "tr": "Süresi dolmuş biletlerde sonsuz döngü",
+              "fa": "حلقهٔ بی‌نهایت روی بلیت‌های منقضی"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "A redundant condition that checks the same flag twice",
+              "tr": "Aynı bayrağı iki kez kontrol eden gereksiz koşul",
+              "fa": "شرط تکراری که یک پرچم را دو بار می‌سنجد"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m2-fin-q3",
+        "guideIds": [
+          "check-zero-iteration-loop",
+          "count-passes-with-loop-table",
+          "repeat-until-done"
+        ],
+        "type": "prediction",
+        "points": 3,
+        "scenario": {
+          "en": "A print spooler runs `while (pagesLeft > 0) { printOne(); pagesLeft = pagesLeft - 1; }`.",
+          "tr": "Yazıcı kuyruğu `while (pagesLeft > 0) { printOne(); pagesLeft = pagesLeft - 1; }` döngüsünü çalıştırır.",
+          "fa": "صف چاپ حلقهٔ `while (pagesLeft > 0) { printOne(); pagesLeft = pagesLeft - 1; }` را اجرا می‌کند."
+        },
+        "prompt": {
+          "en": "How many times does `printOne()` run when `pagesLeft` starts at `0`, and how many times when it starts at `3`?",
+          "tr": "`pagesLeft` 0 ile başladığında ve 3 ile başladığında `printOne()` kaç kez çalışır?",
+          "fa": "وقتی `pagesLeft` از ۰ شروع شود و وقتی از ۳ شروع شود، `printOne()` چند بار اجرا می‌شود؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "0 passes when starting at 0; 3 passes when starting at 3",
+              "tr": "0 ile başlarsa 0 tur; 3 ile başlarsa 3 tur",
+              "fa": "با شروع ۰ هیچ بار؛ با شروع ۳ دقیقاً ۳ بار"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "1 pass when starting at 0; 4 passes when starting at 3",
+              "tr": "0 ile başlarsa 1 tur; 3 ile başlarsa 4 tur",
+              "fa": "با شروع ۰ یک بار؛ با شروع ۳ چهار بار"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "0 passes for both because the counter decreases",
+              "tr": "Sayaç azaldığı için ikisinde de 0 tur",
+              "fa": "در هر دو ۰ بار چون شمارنده کم می‌شود"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m2-fin-q4",
+        "guideIds": [
+          "spot-infinite-loop-risk",
+          "stop-loop-early-on-match"
+        ],
+        "type": "case-selection",
+        "points": 3,
+        "scenario": {
+          "en": "A student scans a tray of 5 envelopes looking for \"Invoice #42\" with `while (remaining > 0)` but forgets to decrement `remaining` inside the loop.",
+          "tr": "Bir öğrenci 5 zarf içinde \"Fatura #42\" ararken `while (remaining > 0)` yazıp döngü içinde `remaining` değerini azaltmayı unutuyor.",
+          "fa": "دانشجویی میان ۵ پاکت به دنبال «فاکتور ۴۲» با `while (remaining > 0)` می‌گردد اما کم کردن `remaining` را در حلقه فراموش می‌کند."
+        },
+        "prompt": {
+          "en": "What happens if \"Invoice #42\" is NOT in the tray?",
+          "tr": "\"Fatura #42\" zarflar arasında YOKSA ne olur?",
+          "fa": "اگر «فاکتور ۴۲» در پاکت‌ها نباشد چه رخ می‌دهد؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "An infinite loop — `remaining > 0` stays true forever because no state moves toward stopping",
+              "tr": "Sonsuz döngü — durma koşuluna yaklaşan bir güncelleme olmadığı için `remaining > 0` hep doğru kalır",
+              "fa": "حلقهٔ بی‌نهایت — چون هیچ تغییری به سمت توقف رخ نمی‌دهد `remaining > 0` همیشه درست می‌ماند"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "The loop exits automatically after 5 passes",
+              "tr": "Döngü 5 turdan sonra otomatik biter",
+              "fa": "حلقه پس از ۵ دور به‌طور خودکار پایان می‌یابد"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "It stops early on pass 1 and returns found",
+              "tr": "1. turda erken durur ve bulundu döner",
+              "fa": "در دور ۱ زود متوقف می‌شود و پیدا شد برمی‌گرداند"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "examId": "exam-m3-mid",
+    "moduleId": "programming-foundations",
+    "placement": "midpoint",
+    "title": {
+      "en": "Programming Foundations — Midpoint Micro-Exam",
+      "tr": "Programlamanın Temelleri — Ara Mikro Sınav",
+      "fa": "مبانی برنامه‌نویسی — آزمون میانی"
+    },
+    "coveredGuideIds": [
+      "watch-variable-change",
+      "swap-two-variables-safely",
+      "use-named-constants-for-limits",
+      "pick-value-type",
+      "avoid-string-number-mismatch",
+      "distinguish-empty-zero-missing",
+      "walk-through-list",
+      "handle-empty-list-safely"
+    ],
+    "questions": [
+      {
+        "questionId": "m3-mid-q1",
+        "guideIds": [
+          "watch-variable-change",
+          "swap-two-variables-safely"
+        ],
+        "type": "prediction",
+        "points": 2,
+        "scenario": {
+          "en": "Variables start as `left = \"Room A\"` and `right = \"Room B\"`. Code runs `left = right; right = left;`.",
+          "tr": "Değişkenler `left = \"Room A\"` ve `right = \"Room B\"` ile başlıyor. Kod `left = right; right = left;` çalıştırıyor.",
+          "fa": "متغیرها با `left = \"Room A\"` و `right = \"Room B\"` شروع می‌شوند. کد `left = right; right = left;` را اجرا می‌کند."
+        },
+        "prompt": {
+          "en": "What are the final values of `left` and `right`?",
+          "tr": "`left` ve `right` değişkenlerinin son değerleri nedir?",
+          "fa": "مقدار نهایی `left` و `right` چیست؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Both become \"Room B\" because \"Room A\" was overwritten without a temporary variable",
+              "tr": "Geçici değişken olmadan \"Room A\" ezildiği için ikisi de \"Room B\" olur",
+              "fa": "هر دو \"Room B\" می‌شوند چون \"Room A\" بدون متغیر موقت بازنویسی شد"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "`left = \"Room B\"` and `right = \"Room A\"` (clean swap)",
+              "tr": "`left = \"Room B\"` ve `right = \"Room A\"` (temiz takas)",
+              "fa": "`left = \"Room B\"` و `right = \"Room A\"` (جابه‌جایی سالم)"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Both stay unchanged because strings cannot be reassigned",
+              "tr": "Metinler yeniden atanamadığı için ikisi de değişmez",
+              "fa": "هر دو بدون تغییر می‌مانند چون رشته قابل بازنویسی نیست"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m3-mid-q2",
+        "guideIds": [
+          "pick-value-type",
+          "avoid-string-number-mismatch"
+        ],
+        "type": "prediction",
+        "points": 3,
+        "scenario": {
+          "en": "A form input returns `seats = \"12\"` as text, and a buggy checker adds `seats + 1` in JavaScript without converting to an integer.",
+          "tr": "Bir form girdisi `seats = \"12\"` metnini döndürüyor ve hatalı kod JavaScript’te sayıya çevirmeden `seats + 1` yapıyor.",
+          "fa": "یک فیلد فرم مقدار متنی `seats = \"12\"` می‌دهد و کد خطادار در جاوااسکریپت بدون تبدیل عدد `seats + 1` را حساب می‌کند."
+        },
+        "prompt": {
+          "en": "What value does `\"12\" + 1` produce, and how should the checker prevent it?",
+          "tr": "`\"12\" + 1` ne üretir ve denetleyici bunu nasıl önlemelidir?",
+          "fa": "نتیجهٔ `\"12\" + 1` چیست و بررسی‌کننده چگونه باید از آن جلوگیری کند؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "It produces `\"121\"` (string concatenation); validate or parse into an integer before math",
+              "tr": "`\"121\"` (metin birleştirme) üretir; işlemden önce tam sayı olduğunu doğrula veya ayrıştır",
+              "fa": "رشتهٔ `\"121\"` می‌سازد؛ پیش از محاسبه باید نوع عدد صحیح را اعتبارسنجی یا تبدیل کرد"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "It always produces integer `13` across all languages",
+              "tr": "Tüm dillerde her zaman `13` tam sayısını üretir",
+              "fa": "در همهٔ زبان‌ها همیشه عدد صحیح `13` تولید می‌کند"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "It produces boolean `true`",
+              "tr": "Boolean `true` üretir",
+              "fa": "مقدار بولی `true` تولید می‌کند"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m3-mid-q3",
+        "guideIds": [
+          "distinguish-empty-zero-missing",
+          "use-named-constants-for-limits"
+        ],
+        "type": "classification",
+        "points": 2,
+        "scenario": {
+          "en": "A weather sensor logs three readings: Station 1 reports `0` °C, Station 2 reports `\"\"`, Station 3 has `null` (offline).",
+          "tr": "Bir hava sensörü üç kayıt tutuyor: İstasyon 1 `0` °C, İstasyon 2 `\"\"`, İstasyon 3 `null` (çevrimdışı).",
+          "fa": "حسگر هوا سه ثبت دارد: ایستگاه ۱ عدد `0` درجه، ایستگاه ۲ رشتهٔ `\"\"` و ایستگاه ۳ مقدار `null` (آفلاین)."
+        },
+        "prompt": {
+          "en": "Which statement treats these three values accurately?",
+          "tr": "Hangi ifade bu üç değeri doğru biçimde ayırır?",
+          "fa": "کدام جمله این سه مقدار را به‌درستی از هم تفکیک می‌کند؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "`0` is a valid freezing temperature, `\"\"` is empty text, and `null` means missing data",
+              "tr": "`0` geçerli donma sıcaklığıdır, `\"\"` boş metindir, `null` ise eksik veridir",
+              "fa": "`0` دمای معتبر انجماد است، `\"\"` متن خالی و `null` نشانهٔ نبود داده است"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "All three mean the sensor is offline and should be replaced with 0",
+              "tr": "Üçü de sensörün çevrimdışı olduğunu gösterir ve 0 yapılmalıdır",
+              "fa": "هر سه به معنای آفلاین بودن حسگرند و باید ۰ شوند"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "`0` and `null` are identical numbers",
+              "tr": "`0` ve `null` özdeş sayılardır",
+              "fa": "`0` و `null` دو عدد یکسان هستند"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m3-mid-q4",
+        "guideIds": [
+          "walk-through-list",
+          "handle-empty-list-safely"
+        ],
+        "type": "prediction",
+        "points": 3,
+        "scenario": {
+          "en": "A helper counts how many badges in `badges = []` are active by initializing `count = 0` and looping over each item.",
+          "tr": "Bir yardımcı fonksiyon `badges = []` listesinde `count = 0` ile başlayıp her öğeyi gezerek etkin kartları sayar.",
+          "fa": "تابعی با `count = 0` روی فهرست `badges = []` حلقه می‌زند تا کارت‌های فعال را بشمارد."
+        },
+        "prompt": {
+          "en": "What should this function return for `[]`, and why is `badges[0]` unsafe without a length check?",
+          "tr": "Bu fonksiyon `[]` için ne döndürmelidir ve uzunluk kontrolü olmadan `badges[0]` neden güvensizdir?",
+          "fa": "این تابع برای `[]` چه باید برگرداند و چرا خواندن مستقیم `badges[0]` بدون بررسی طول ناامن است؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "It cleanly returns `0`; reading `badges[0]` directly crashes or returns undefined on an empty list",
+              "tr": "Temizce `0` döner; boş listede doğrudan `badges[0]` okumak çöker veya undefined döndürür",
+              "fa": "به‌درستی `0` برمی‌گرداند؛ خواندن مستقیم `badges[0]` روی فهرست خالی باعث خطا یا undefined می‌شود"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "It returns `-1` because no loop ran",
+              "tr": "Döngü çalışmadığı için `-1` döner",
+              "fa": "چون حلقه اجرا نشد `-1` برمی‌گرداند"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "It returns `1` because an empty list counts as one slot",
+              "tr": "Boş liste bir yuva sayıldığı için `1` döner",
+              "fa": "چون فهرست خالی یک خانه حساب می‌شود `1` برمی‌گرداند"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "examId": "exam-m3-final",
+    "moduleId": "programming-foundations",
+    "placement": "final",
+    "title": {
+      "en": "Programming Foundations — Final Micro-Exam",
+      "tr": "Programlamanın Temelleri — Modül Sonu Mikro Sınavı",
+      "fa": "مبانی برنامه‌نویسی — آزمون پایانی فصل"
+    },
+    "coveredGuideIds": [
+      "filter-matching-items-from-list",
+      "count-and-accumulate-across-list",
+      "look-up-by-key",
+      "handle-missing-key-with-default",
+      "compare-list-vs-map-lookup",
+      "function-input-result",
+      "separate-calculation-from-display",
+      "pass-multiple-inputs-to-function",
+      "keep-functions-pure-and-predictable"
+    ],
+    "questions": [
+      {
+        "questionId": "m3-fin-q1",
+        "guideIds": [
+          "filter-matching-items-from-list",
+          "count-and-accumulate-across-list"
+        ],
+        "type": "prediction",
+        "points": 2,
+        "scenario": {
+          "en": "Scores list is `[45, 70, 60, 88]`. A filter keeps scores `>= 60`, and a counter counts passing scores.",
+          "tr": "Puan listesi `[45, 70, 60, 88]`. Filtre `>= 60` puanları tutar, sayaç geçenleri sayar.",
+          "fa": "فهرست نمره‌ها `[45, 70, 60, 88]` است. پالایش نمره‌های `>= 60` را نگه می‌دارد و شمارنده تعداد قبول‌شده‌ها را می‌شمارد."
+        },
+        "prompt": {
+          "en": "What are the filtered list and the passing count?",
+          "tr": "Filtrelenmiş liste ve geçen sayısı nedir?",
+          "fa": "فهرست پالایش‌شده و شمارش قبول‌شده‌ها کدامند؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Filtered list: `[70, 60, 88]` · Count: `3`",
+              "tr": "Filtrelenmiş liste: `[70, 60, 88]` · Sayı: `3`",
+              "fa": "فهرست پالایش‌شده: `[70, 60, 88]` · شمارش: `3`"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Filtered list: `[70, 88]` · Count: `2`",
+              "tr": "Filtrelenmiş liste: `[70, 88]` · Sayı: `2`",
+              "fa": "فهرست پالایش‌شده: `[70, 88]` · شمارش: `2`"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Filtered list: `[45]` · Count: `1`",
+              "tr": "Filtrelenmiş liste: `[45]` · Sayı: `1`",
+              "fa": "فهرست پالایش‌شده: `[45]` · شمارش: `1`"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m3-fin-q2",
+        "guideIds": [
+          "look-up-by-key",
+          "handle-missing-key-with-default",
+          "compare-list-vs-map-lookup"
+        ],
+        "type": "case-selection",
+        "points": 3,
+        "scenario": {
+          "en": "A campus directory maps 400 room codes (`\"B-204\"`) to seat counts. Unknown room codes should return `0` seats instead of throwing a lookup error.",
+          "tr": "Kampüs rehberi 400 oda kodunu (`\"B-204\"`) koltuk sayılarına eşler. Bilinmeyen oda kodları hata fırlatmak yerine `0` koltuk döndürmelidir.",
+          "fa": "فهرست دانشگاه ۴۰۰ کد اتاق (`\"B-204\"`) را به تعداد صندلی نگاشت می‌کند. کدهای ناشناخته باید به‌جای خطا عدد `0` برگردانند."
+        },
+        "prompt": {
+          "en": "Which data structure and lookup pattern fits best?",
+          "tr": "Hangi veri yapısı ve arama deseni en uygunudur?",
+          "fa": "کدام ساختار داده و الگوی جست‌وجو بهترین انتخاب است؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Key-value map with safe default lookup (e.g., `rooms.get(code, 0)` / `rooms[code] ?? 0`)",
+              "tr": "Varsayılan değerli anahtar-değer haritası (örn. `rooms.get(code, 0)` / `rooms[code] ?? 0`)",
+              "fa": "نگاشت کلید-مقدار با جست‌وجوی پیش‌فرض امن (مانند `rooms.get(code, 0)` یا `rooms[code] ?? 0`)"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Two separate parallel lists scanned manually without missing-key checks",
+              "tr": "Eksik anahtar kontrolü olmayan iki ayrı liste",
+              "fa": "دو فهرست جداگانه بدون بررسی کلید ناموجود"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "A single integer variable holding all 400 rooms",
+              "tr": "400 odayı tek bir tam sayı değişkeninde tutmak",
+              "fa": "یک متغیر عدد صحیح برای هر ۴۰۰ اتاق"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m3-fin-q3",
+        "guideIds": [
+          "function-input-result",
+          "separate-calculation-from-display"
+        ],
+        "type": "case-selection",
+        "points": 2,
+        "scenario": {
+          "en": "Two teammates wrote `checkPass(score)`. Version A prints `\"Pass\"` directly to the console and returns nothing. Version B returns boolean `true` or `false`.",
+          "tr": "İki ekip arkadaşı `checkPass(score)` yazdı. Sürüm A ekrana `\"Pass\"` yazdırıp değer döndürmüyor. Sürüm B `true` veya `false` döndürüyor.",
+          "fa": "دو هم‌تیمی `checkPass(score)` را نوشتند. نسخهٔ الف فقط `\"Pass\"` چاپ می‌کند و چیزی برنمی‌گرداند. نسخهٔ ب مقدار بولی `true` یا `false` برمی‌گرداند."
+        },
+        "prompt": {
+          "en": "Why is Version B much easier to test and reuse across interfaces?",
+          "tr": "Sürüm B’nin test edilmesi ve farklı arayüzlerde kullanılması neden çok daha kolaydır?",
+          "fa": "چرا آزمودن و استفادهٔ مجدد از نسخهٔ ب در رابط‌های مختلف بسیار آسان‌تر است؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Returning a typed value separates calculation from display so unit tests can assert the return value directly",
+              "tr": "Değer döndürmek hesaplamayı görüntülemeden ayırır; birim testler dönüş değerini doğrudan doğrulayabilir",
+              "fa": "بازگرداندن مقدار، محاسبه را از نمایش جدا می‌کند تا آزمون‌ها خروجی را مستقیم بسنجند"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Because Version A cannot print strings",
+              "tr": "Sürüm A metin yazdıramadığı için",
+              "fa": "چون نسخهٔ الف نمی‌تواند رشته چاپ کند"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Because Version B skips checking the score",
+              "tr": "Sürüm B puanı kontrol etmediği için",
+              "fa": "چون نسخهٔ ب نمره را بررسی نمی‌کند"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m3-fin-q4",
+        "guideIds": [
+          "pass-multiple-inputs-to-function",
+          "keep-functions-pure-and-predictable"
+        ],
+        "type": "case-selection",
+        "points": 3,
+        "scenario": {
+          "en": "Function `promote(waitlist, seats)` calls `waitlist.shift()` inside the function, erasing items from the caller’s original array.",
+          "tr": "`promote(waitlist, seats)` fonksiyonu içeride `waitlist.shift()` çağırıp çağıranın özgün dizisinden öğe siliyor.",
+          "fa": "تابع `promote(waitlist, seats)` درون خود `waitlist.shift()` صدا می‌زند و آرایهٔ اصلی فراخواننده را پاک می‌کند."
+        },
+        "prompt": {
+          "en": "How do you make `promote` pure and predictable?",
+          "tr": "`promote` fonksiyonunu nasıl saf ve öngörülebilir hâle getirirsin?",
+          "fa": "چگونه `promote` را خالص و قابل پیش‌بینی می‌کنی؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Build and return a brand-new promoted list without mutating the input `waitlist`",
+              "tr": "Girdi `waitlist` dizisini değiştirmeden yepyeni bir yükseltilenler listesi oluşturup döndür",
+              "fa": "بدون تغییر `waitlist` ورودی، یک فهرست تازه بساز و برگردان"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Read `seats` from a hidden global variable instead of passing it as a parameter",
+              "tr": "`seats` değerini parametre yerine gizli bir global değişkenden oku",
+              "fa": "مقدار `seats` را به‌جای پارامتر از یک متغیر سراسری پنهان بخوان"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Reverse the caller’s array twice so it mutates secretly",
+              "tr": "Çağıranın dizisini iki kez ters çevir",
+              "fa": "آرایهٔ ورودی را دو بار برعکس کن"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "examId": "exam-m4-mid",
+    "moduleId": "from-plan-to-code",
+    "placement": "midpoint",
+    "title": {
+      "en": "From Plan to Code — Midpoint Micro-Exam",
+      "tr": "Plandan Koda — Ara Mikro Sınav",
+      "fa": "از برنامه تا کد — آزمون میانی"
+    },
+    "coveredGuideIds": [
+      "flowchart-to-pseudocode",
+      "write-pseudocode-for-else-if-chain",
+      "write-pseudocode-for-loop-and-counter",
+      "validate-input-before-processing-pseudocode",
+      "first-function-python",
+      "first-function-javascript",
+      "first-function-go",
+      "same-inputs-two-languages"
+    ],
+    "questions": [
+      {
+        "questionId": "m4-mid-q1",
+        "guideIds": [
+          "flowchart-to-pseudocode",
+          "validate-input-before-processing-pseudocode"
+        ],
+        "type": "step-order",
+        "points": 2,
+        "scenario": {
+          "en": "You are writing pseudocode for `canRentBike(freeBikes)` where negative inputs must return `INVALID_BIKES` before checking `freeBikes > 0`.",
+          "tr": "Negatif girdilerin `freeBikes > 0` kontrolünden önce `INVALID_BIKES` döndürdüğü `canRentBike(freeBikes)` sözde kodunu yazıyorsun.",
+          "fa": "شبه‌کد `canRentBike(freeBikes)` را می‌نویسی که پیش از بررسی `freeBikes > 0` برای ورودی منفی `INVALID_BIKES` برمی‌گرداند."
+        },
+        "prompt": {
+          "en": "Which pseudocode order places the guard correctly?",
+          "tr": "Hangi sözde kod sırası korumayı doğru yere koyar?",
+          "fa": "کدام ترتیب شبه‌کد نگهبان ورودی را در جای درست قرار می‌دهد؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "IF freeBikes < 0 THEN return ERROR \"INVALID_BIKES\" · ELSE return freeBikes > 0",
+              "tr": "EĞER freeBikes < 0 İSE HATA \"INVALID_BIKES\" döndür · DEĞİLSE freeBikes > 0 döndür",
+              "fa": "اگر freeBikes < 0 بود خطای \"INVALID_BIKES\" برگردان · وگرنه freeBikes > 0 برگردان"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "return freeBikes > 0 · IF freeBikes < 0 THEN return ERROR \"INVALID_BIKES\"",
+              "tr": "freeBikes > 0 döndür · EĞER freeBikes < 0 İSE HATA \"INVALID_BIKES\" döndür",
+              "fa": "ابتدا freeBikes > 0 برگردان · سپس اگر freeBikes < 0 بود خطا بده"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "IF freeBikes == 0 THEN return ERROR \"INVALID_BIKES\" · ELSE return true",
+              "tr": "EĞER freeBikes == 0 İSE HATA \"INVALID_BIKES\" döndür · DEĞİLSE true döndür",
+              "fa": "اگر freeBikes == 0 بود خطا بده · وگرنه true برگردان"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m4-mid-q2",
+        "guideIds": [
+          "write-pseudocode-for-else-if-chain",
+          "write-pseudocode-for-loop-and-counter"
+        ],
+        "type": "prediction",
+        "points": 3,
+        "scenario": {
+          "en": "Pseudocode: `SET count = 0; FOR EACH seat IN [true, false, true, true]: IF seat == true THEN count = count + 1; RETURN count`.",
+          "tr": "Sözde kod: `count = 0; [true, false, true, true] içindeki HER seat İÇİN: EĞER seat == true İSE count = count + 1; count döndür`.",
+          "fa": "شبه‌کد: `count = 0؛ برای هر seat در [true, false, true, true]: اگر seat == true آنگاه count = count + 1؛ برگردان count`."
+        },
+        "prompt": {
+          "en": "What does this pseudocode return?",
+          "tr": "Bu sözde kod kaç döndürür?",
+          "fa": "خروجی این شبه‌کد چیست؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "3",
+              "tr": "3",
+              "fa": "۳"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "4",
+              "tr": "4",
+              "fa": "۴"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "1",
+              "tr": "1",
+              "fa": "۱"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m4-mid-q3",
+        "guideIds": [
+          "first-function-python",
+          "first-function-javascript",
+          "first-function-go"
+        ],
+        "type": "classification",
+        "points": 2,
+        "scenario": {
+          "en": "Look at these three return signatures for `canBook(freeSeats)`:\n1) `def can_book(free_seats: int) -> bool:`\n2) `function canBook(freeSeats)`\n3) `func canBook(freeSeats int) bool`",
+          "tr": "Üç `canBook` imzasına bak:\n1) `def can_book(free_seats: int) -> bool:`\n2) `function canBook(freeSeats)`\n3) `func canBook(freeSeats int) bool`",
+          "fa": "به سه امضای تابع `canBook` نگاه کن:\n۱) `def can_book(free_seats: int) -> bool:`\n۲) `function canBook(freeSeats)`\n۳) `func canBook(freeSeats int) bool`"
+        },
+        "prompt": {
+          "en": "Which language mapping matches 1, 2, and 3 in order?",
+          "tr": "1, 2 ve 3 sırasıyla hangi dillerle eşleşir?",
+          "fa": "۱، ۲ و ۳ به ترتیب متعلق به کدام زبان‌ها هستند؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "1: Python · 2: JavaScript · 3: Go",
+              "tr": "1: Python · 2: JavaScript · 3: Go",
+              "fa": "۱: پایتون · ۲: جاوااسکریپت · ۳: Go"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "1: Go · 2: Python · 3: JavaScript",
+              "tr": "1: Go · 2: Python · 3: JavaScript",
+              "fa": "۱: Go · ۲: پایتون · ۳: جاوااسکریپت"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "1: JavaScript · 2: Go · 3: Python",
+              "tr": "1: JavaScript · 2: Go · 3: Python",
+              "fa": "۱: جاوااسکریپت · ۲: Go · ۳: پایتون"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m4-mid-q4",
+        "guideIds": [
+          "same-inputs-two-languages"
+        ],
+        "type": "case-selection",
+        "points": 3,
+        "scenario": {
+          "en": "Python returns `False` for `can_book(0)` while JavaScript returns `true` for `canBook(0)`. Both return `true` for `1` and `2`.",
+          "tr": "Python `can_book(0)` için `False`, JavaScript ise `canBook(0)` için `true` döndürüyor. İkisi de `1` ve `2` için `true` dönüyor.",
+          "fa": "پایتون برای `can_book(0)` مقدار `False` و جاوااسکریپت برای `canBook(0)` مقدار `true` برمی‌گرداند. هر دو برای `1` و `2` مقدار `true` می‌دهند."
+        },
+        "prompt": {
+          "en": "What did running the same boundary input in both languages reveal?",
+          "tr": "Aynı sınır girdisini iki dilde birden çalıştırmak neyi ortaya çıkardı?",
+          "fa": "اجرای همان ورودی مرزی در هر دو زبان چه چیزی را آشکار کرد؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Contract drift: JavaScript likely used `freeSeats >= 0` instead of `freeSeats > 0`",
+              "tr": "Sözleşme kayması: JavaScript muhtemelen `freeSeats > 0` yerine `freeSeats >= 0` kullanmış",
+              "fa": "ناهماهنگی قرارداد: جاوااسکریپت احتمالاً به‌جای `freeSeats > 0` از `freeSeats >= 0` استفاده کرده است"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "JavaScript always treats `0 > 0` as `true`",
+              "tr": "JavaScript `0 > 0` ifadesini her zaman `true` sayar",
+              "fa": "جاوااسکریپت همیشه `0 > 0` را `true` در نظر می‌گیرد"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Both implementations are valid because different languages have different rules",
+              "tr": "Farklı dillerin farklı kuralları olduğu için iki uygulama da geçerlidir",
+              "fa": "هر دو درستند چون هر زبان قاعدهٔ خودش را دارد"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "examId": "exam-m4-final",
+    "moduleId": "from-plan-to-code",
+    "placement": "final",
+    "title": {
+      "en": "From Plan to Code — Final Micro-Exam",
+      "tr": "Plandan Koda — Modül Sonu Mikro Sınavı",
+      "fa": "از برنامه تا کد — آزمون پایانی فصل"
+    },
+    "coveredGuideIds": [
+      "boolean-and-or-python-js-go",
+      "write-list-loop-python",
+      "write-list-loop-javascript",
+      "write-list-loop-go",
+      "map-lookup-across-languages",
+      "handle-invalid-input-python",
+      "handle-invalid-input-javascript",
+      "handle-invalid-input-go",
+      "port-rule-across-three-languages"
+    ],
+    "questions": [
+      {
+        "questionId": "m4-fin-q1",
+        "guideIds": [
+          "boolean-and-or-python-js-go"
+        ],
+        "type": "classification",
+        "points": 2,
+        "scenario": {
+          "en": "You need to write the compound rule \"seat is free AND not locked\" in Python, JavaScript, and Go.",
+          "tr": "\"Koltuk boş VE kilitli değil\" bileşik kuralını Python, JavaScript ve Go dillerinde yazman gerekiyor.",
+          "fa": "باید شرط ترکیبی «صندلی خالی است و قفل نیست» را در پایتون، جاوااسکریپت و Go بنویسی."
+        },
+        "prompt": {
+          "en": "Which trio uses the valid boolean operators for all three languages?",
+          "tr": "Hangi üçlü her üç dil için geçerli mantıksal operatörleri kullanır?",
+          "fa": "کدام سه‌گانه عملگرهای بولی درست هر سه زبان را به کار برده است؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Python: `is_free and not is_locked` · JS & Go: `isFree && !isLocked`",
+              "tr": "Python: `is_free and not is_locked` · JS ve Go: `isFree && !isLocked`",
+              "fa": "پایتون: `is_free and not is_locked` · جاوااسکریپت و Go: `isFree && !isLocked`"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Python: `is_free && !is_locked` · JS: `isFree and not isLocked`",
+              "tr": "Python: `is_free && !is_locked` · JS: `isFree and not isLocked`",
+              "fa": "پایتون: `is_free && !is_locked` · جاوااسکریپت: `isFree and not isLocked`"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "All three languages use `AND` and `NOT` in uppercase keywords",
+              "tr": "Üç dilin hepsi büyük harfli `AND` ve `NOT` kullanır",
+              "fa": "هر سه زبان از کلیدواژه‌های `AND` و `NOT` استفاده می‌کنند"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m4-fin-q2",
+        "guideIds": [
+          "write-list-loop-python",
+          "write-list-loop-javascript",
+          "write-list-loop-go"
+        ],
+        "type": "case-selection",
+        "points": 2,
+        "scenario": {
+          "en": "In Go, a learner writes `for i := range items` to sum positive integers in `items = []int{3, -1, 5}`.",
+          "tr": "Go’da bir öğrenci `items = []int{3, -1, 5}` içindeki pozitif tam sayıları toplamak için `for i := range items` yazıyor.",
+          "fa": "در Go، دانشجویی برای جمع عددهای مثبت در `items = []int{3, -1, 5}` می‌نویسد `for i := range items`."
+        },
+        "prompt": {
+          "en": "What is `i` in `for i := range items`, and how should you iterate values cleanly in Go?",
+          "tr": "`for i := range items` ifadesinde `i` nedir ve Go’da değerler üzerinde temiz biçimde nasıl gezilir?",
+          "fa": "در `for i := range items` متغیر `i` چیست و چگونه باید روی مقدارها پیمایش کرد؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "`i` is the index (0, 1, 2); use `for _, value := range items` to read each item directly",
+              "tr": "`i` indekstir (0, 1, 2); her öğeyi doğrudan okumak için `for _, value := range items` kullan",
+              "fa": "`i` اندیس (۰، ۱، ۲) است؛ برای خواندن مستقیم مقدار هر عضو از `for _, value := range items` استفاده کن"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "`i` is always the element value, never the index",
+              "tr": "`i` her zaman öğe değeridir, asla indeks değildir",
+              "fa": "`i` همیشه مقدار عضو است و هرگز اندیس نیست"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "`range` skips index 0 automatically in Go",
+              "tr": "`range` Go’da 0 indeksini otomatik atlar",
+              "fa": "`range` در Go به‌طور خودکار اندیس ۰ را رد می‌کند"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m4-fin-q3",
+        "guideIds": [
+          "map-lookup-across-languages"
+        ],
+        "type": "prediction",
+        "points": 3,
+        "scenario": {
+          "en": "A map `seats = {\"A\": 0}` is queried for key `\"A\"` in JavaScript using `seats[\"A\"] || -1` versus `seats[\"A\"] ?? -1`.",
+          "tr": "`seats = {\"A\": 0}` haritasında `\"A\"` anahtarı JavaScript’te `seats[\"A\"] || -1` ve `seats[\"A\"] ?? -1` ile sorgulanıyor.",
+          "fa": "نگاشت `seats = {\"A\": 0}` در جاوااسکریپت یک بار با `seats[\"A\"] || -1` و یک بار با `seats[\"A\"] ?? -1` خوانده می‌شود."
+        },
+        "prompt": {
+          "en": "Why does `??` work correctly here while `||` introduces a bug?",
+          "tr": "`??` burada neden doğru çalışırken `||` hata üretir?",
+          "fa": "چرا `??` اینجا درست عمل می‌کند ولی `||` خطا می‌سازد؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "`||` treats valid `0` as falsy and returns `-1`; `??` only falls back on `null` or `undefined` and preserves `0`",
+              "tr": "`||` geçerli `0` değerini yanlış sayıp `-1` döner; `??` yalnız `null`/`undefined` için yedek döner ve `0`’ı korur",
+              "fa": "`||` عدد معتبر `0` را نادرست می‌بیند و `-1` می‌دهد؛ `??` فقط روی `null`/`undefined` پیش‌فرض می‌دهد و `0` را نگه می‌دارد"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "`??` converts strings into numbers automatically",
+              "tr": "`??` metinleri otomatik sayıya çevirir",
+              "fa": "`??` رشته‌ها را خودکار به عدد تبدیل می‌کند"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "`||` throws a syntax error on numbers",
+              "tr": "`||` sayılarda sözdizimi hatası verir",
+              "fa": "`||` روی عددها خطای نحوی می‌دهد"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m4-fin-q4",
+        "guideIds": [
+          "handle-invalid-input-python",
+          "handle-invalid-input-javascript",
+          "handle-invalid-input-go",
+          "port-rule-across-three-languages"
+        ],
+        "type": "case-selection",
+        "points": 3,
+        "scenario": {
+          "en": "In Python, `isinstance(True, int)` returns `True` because `bool` is a subclass of `int`.",
+          "tr": "Python’da `bool`, `int` alt sınıfı olduğu için `isinstance(True, int)` ifadesi `True` döner.",
+          "fa": "در پایتون چون `bool` زیرکلاس `int` است، عبارت `isinstance(True, int)` مقدار `True` می‌دهد."
+        },
+        "prompt": {
+          "en": "How should a Python validator guard `free_seats` so passing `True` raises `ValueError(\"INVALID_FREE_SEATS\")` just like JavaScript?",
+          "tr": "Python doğrulayıcısı `True` verildiğinde JavaScript gibi `ValueError(\"INVALID_FREE_SEATS\")` üretmek için `free_seats` değerini nasıl kontrol etmelidir?",
+          "fa": "اعتبارسنج پایتون چگونه باید `free_seats` را بررسی کند تا با دادن `True` مانند جاوااسکریپت خطای `INVALID_FREE_SEATS` بدهد؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Check `isinstance(free_seats, bool) or not isinstance(free_seats, int) or free_seats < 0`",
+              "tr": "`isinstance(free_seats, bool) or not isinstance(free_seats, int) or free_seats < 0` kontrolü yap",
+              "fa": "شرط `isinstance(free_seats, bool) or not isinstance(free_seats, int) or free_seats < 0` را بررسی کن"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Only check `free_seats < 0` because Python blocks booleans in `<` automatically",
+              "tr": "Yalnız `free_seats < 0` kontrol et",
+              "fa": "فقط `free_seats < 0` را بررسی کن"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Convert `free_seats = int(free_seats)` first so `True` silently becomes `1`",
+              "tr": "`True` sessizce `1` olsun diye önce `int(free_seats)` yap",
+              "fa": "ابتدا `int(free_seats)` بزن تا `True` بی‌صدا `1` شود"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "examId": "exam-m5-mid",
+    "moduleId": "devops-ai",
+    "placement": "midpoint",
+    "title": {
+      "en": "DevOps-Style Planned Coding with AI — Midpoint Micro-Exam",
+      "tr": "Yapay Zekâyla DevOps Tarzı Planlı Kodlama — Ara Mikro Sınav",
+      "fa": "کدنویسی برنامه‌ریزی‌شده با هوش مصنوعی به شیوهٔ DevOps — آزمون میانی"
+    },
+    "coveredGuideIds": [
+      "checkable-agent-task",
+      "specify-invalid-input-policy-for-agent",
+      "define-out-of-scope-boundaries",
+      "provide-minimal-reproducible-context",
+      "review-agent-plan",
+      "verify-agent-assumptions-before-edit",
+      "ask-for-small-change"
+    ],
+    "questions": [
+      {
+        "questionId": "m5-mid-q1",
+        "guideIds": [
+          "checkable-agent-task",
+          "specify-invalid-input-policy-for-agent"
+        ],
+        "type": "case-selection",
+        "points": 2,
+        "scenario": {
+          "en": "You are briefing an AI coding agent to add a negative-input guard to `canLoanEquipment` in `src/loan.js`.",
+          "tr": "Bir yapay zekâ kodlama ajanına `src/loan.js` içindeki `canLoanEquipment` fonksiyonuna negatif girdi koruması eklemesini söylüyorsun.",
+          "fa": "می‌خواهی به عامل کدنویسی بگویی نگهبان ورودی منفی را به `canLoanEquipment` در `src/loan.js` اضافه کند."
+        },
+        "prompt": {
+          "en": "Which prompt is checkable and leaves no ambiguity about invalid-input behavior?",
+          "tr": "Hangi istem kontrol edilebilir ve geçersiz girdi davranışında belirsizlik bırakmaz?",
+          "fa": "کدام دستور قابل بررسی است و دربارهٔ رفتار ورودی نامعتبر ابهامی نمی‌گذارد؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Edit only `src/loan.js` and `tests/loan.test.js`: reject empty `itemCode` with `INVALID_LOAN_INPUT`, keep existing tests passing, and run `npm test`",
+              "tr": "Yalnız `src/loan.js` ve `tests/loan.test.js` dosyalarını düzenle: boş `itemCode` için `INVALID_LOAN_INPUT` fırlat, mevcut testleri koru ve `npm test` çalıştır",
+              "fa": "فقط `src/loan.js` و `tests/loan.test.js` را ویرایش کن: برای `itemCode` خالی خطای `INVALID_LOAN_INPUT` بده، آزمون‌های فعلی را حفظ کن و `npm test` اجرا کن"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Make the loan module safer and clean up anything else you think looks messy",
+              "tr": "Ödünç modülünü daha güvenli yap ve dağınık gördüğün diğer her şeyi temizle",
+              "fa": "بخش امانت را امن‌تر کن و هر جای دیگر را هم که لازم دیدی تمیز کن"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Handle bad inputs however you prefer and skip running tests to save time",
+              "tr": "Hatalı girdileri nasıl istersen öyle yönet ve zaman kazanmak için testleri çalıştırma",
+              "fa": "ورودی‌های بد را هر طور صلاح می‌دانی مدیریت کن و برای سرعت آزمون‌ها را اجرا نکن"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m5-mid-q2",
+        "guideIds": [
+          "define-out-of-scope-boundaries",
+          "ask-for-small-change"
+        ],
+        "type": "classification",
+        "points": 2,
+        "scenario": {
+          "en": "Task scope: fix the `>= 60` cutoff in `src/quiz.ts` and add a boundary test for `score = 60`.",
+          "tr": "Görev kapsamı: `src/quiz.ts` içindeki `>= 60` eşiğini düzelt ve `score = 60` sınır testi ekle.",
+          "fa": "محدودهٔ کار: اصلاح مرز `>= 60` در `src/quiz.ts` و افزودن آزمون مرزی `score = 60`."
+        },
+        "prompt": {
+          "en": "Which item in the agent’s proposed plan is out-of-scope creep that you should remove before approving?",
+          "tr": "Ajanın önerdiği plandaki hangi madde onaydan önce çıkarılması gereken kapsam dışı değişikliktir?",
+          "fa": "کدام مورد در برنامهٔ پیشنهادی عامل خارج از محدوده است و باید پیش از تأیید حذف شود؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Rename all CSS theme variables and reformat 14 unrelated UI components",
+              "tr": "Tüm CSS tema değişkenlerini yeniden adlandır ve ilgisiz 14 arayüz bileşenini yeniden biçimlendir",
+              "fa": "تغییر نام همهٔ متغیرهای CSS و قالب‌بندی دوبارهٔ ۱۴ کامپوننت نامرتبط"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Change `score > 60` to `score >= 60` in `src/quiz.ts`",
+              "tr": "`src/quiz.ts` içinde `score > 60` ifadesini `score >= 60` yap",
+              "fa": "تغییر `score > 60` به `score >= 60` در `src/quiz.ts`"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Add a test asserting `didPassQuiz(60) === true` alongside 59 and 61",
+              "tr": "59 ve 61 yanında `didPassQuiz(60) === true` doğrulayan test ekle",
+              "fa": "افزودن آزمون `didPassQuiz(60) === true` کنار ۵۹ و ۶۱"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m5-mid-q3",
+        "guideIds": [
+          "provide-minimal-reproducible-context",
+          "review-agent-plan"
+        ],
+        "type": "step-order",
+        "points": 3,
+        "scenario": {
+          "en": "Before letting an AI agent edit your repository, you prepare context and review its plan.",
+          "tr": "Bir yapay zekâ ajanının deponu düzenlemesine izin vermeden önce bağlamı hazırlayıp planını inceliyorsun.",
+          "fa": "پیش از اجازهٔ ویرایش به عامل هوش مصنوعی، زمینه را آماده و برنامهٔ آن را بررسی می‌کنی."
+        },
+        "prompt": {
+          "en": "Which sequence follows planned AI coding discipline?",
+          "tr": "Hangi sıra planlı yapay zekâ kodlama disiplinine uyar?",
+          "fa": "کدام ترتیب با انضباط کدنویسی برنامه‌ریزی‌شده با هوش مصنوعی سازگار است؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "1. Provide exact rule, target file, and boundary cases → 2. Read the agent’s plan & out-of-scope list → 3. Approve edit",
+              "tr": "1. Tam kuralı, hedef dosyayı ve sınır durumlarını ver → 2. Ajan planını ve kapsam dışını incele → 3. Düzenlemeyi onayla",
+              "fa": "۱. ارائهٔ قاعدهٔ دقیق، فایل هدف و موارد مرزی ← ۲. بررسی برنامه و محدودهٔ عامل ← ۳. تأیید ویرایش"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "1. Let the agent edit all files first → 2. Write the requirements afterward → 3. Skip reviewing the plan",
+              "tr": "1. Önce ajanın tüm dosyaları düzenlemesine izin ver → 2. Gereksinimleri sonra yaz → 3. Planı atla",
+              "fa": "۱. اجازهٔ ویرایش همهٔ فایل‌ها ← ۲. نوشتن نیازمندی‌ها پس از ویرایش ← ۳. نادیده گرفتن برنامه"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "1. Paste unrelated repository logs → 2. Ask for five features in one prompt → 3. Auto-commit",
+              "tr": "1. İlgisiz depo günlüklerini yapıştır → 2. Tek istemde beş özellik iste → 3. Otomatik commit et",
+              "fa": "۱. چسباندن لاگ‌های نامرتبط ← ۲. درخواست پنج ویژگی هم‌زمان ← ۳. کامیت خودکار"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m5-mid-q4",
+        "guideIds": [
+          "verify-agent-assumptions-before-edit"
+        ],
+        "type": "case-selection",
+        "points": 3,
+        "scenario": {
+          "en": "The agent’s plan says: \"If `openSeats` is negative, I will clamp it to `0` and return `[]`.\" Your contract requires returning `INVALID_WAITLIST_INPUT`.",
+          "tr": "Ajan planı şöyle diyor: \"`openSeats` negatifse `0`’a sabitleyip `[]` döndüreceğim.\" Sözleşmen ise `INVALID_WAITLIST_INPUT` istiyor.",
+          "fa": "برنامهٔ عامل می‌گوید: «اگر `openSeats` منفی باشد آن را `0` فرض می‌کنم و `[]` برمی‌گردانم.» اما قرارداد خطای `INVALID_WAITLIST_INPUT` می‌خواهد."
+        },
+        "prompt": {
+          "en": "What should you do right now before authorizing edits?",
+          "tr": "Düzenleme izni vermeden hemen önce ne yapmalısın?",
+          "fa": "پیش از اجازهٔ ویرایش دقیقاً چه باید بکنی؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Correct the hidden assumption in the plan so negative `openSeats` explicitly returns `INVALID_WAITLIST_INPUT`",
+              "tr": "Plandaki gizli varsayımı düzelt; negatif `openSeats` açıkça `INVALID_WAITLIST_INPUT` döndürsün",
+              "fa": "فرض پنهان را در برنامه اصلاح کن تا `openSeats` منفی به‌صراحت `INVALID_WAITLIST_INPUT` برگرداند"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Approve the plan anyway because clamping to `0` looks convenient",
+              "tr": "`0`’a sabitlemek pratik göründüğü için planı yine de onayla",
+              "fa": "برنامه را تأیید کن چون صفر کردن راحت به نظر می‌رسد"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Delete the invalid-input test case from the contract",
+              "tr": "Geçersiz girdi testini sözleşmeden sil",
+              "fa": "مورد آزمون ورودی نامعتبر را از قرارداد پاک کن"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "examId": "exam-m5-final",
+    "moduleId": "devops-ai",
+    "placement": "final",
+    "title": {
+      "en": "DevOps-Style Planned Coding with AI — Final Micro-Exam",
+      "tr": "Yapay Zekâyla DevOps Tarzı Planlı Kodlama — Modül Sonu Mikro Sınavı",
+      "fa": "کدنویسی برنامه‌ریزی‌شده با هوش مصنوعی به شیوهٔ DevOps — آزمون پایانی فصل"
+    },
+    "coveredGuideIds": [
+      "guide-agent-from-failing-test",
+      "reject-and-rescope-broad-diff",
+      "read-the-diff",
+      "spot-silent-test-weakening-in-diff",
+      "check-cross-file-contract-drift",
+      "commit-explainable-change",
+      "write-reversible-commit-history"
+    ],
+    "questions": [
+      {
+        "questionId": "m5-fin-q1",
+        "guideIds": [
+          "guide-agent-from-failing-test"
+        ],
+        "type": "step-order",
+        "points": 2,
+        "scenario": {
+          "en": "A bug report shows `canBookGroup(4, 0, true)` wrongly returns `true` instead of `INVALID_GROUP_BOOKING`.",
+          "tr": "Bir hata raporu `canBookGroup(4, 0, true)` çağrısının `INVALID_GROUP_BOOKING` yerine yanlışlıkla `true` döndürdüğünü gösteriyor.",
+          "fa": "گزارش خطا نشان می‌دهد `canBookGroup(4, 0, true)` به‌جای `INVALID_GROUP_BOOKING` به‌اشتباه `true` برمی‌گرداند."
+        },
+        "prompt": {
+          "en": "Which test-first workflow proves the agent actually fixed the bug?",
+          "tr": "Hangi önce-test iş akışı ajanın hatayı gerçekten düzelttiğini kanıtlar?",
+          "fa": "کدام روند آزمون‌محور ثابت می‌کند عامل واقعاً خطا را برطرف کرده است؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "1. Add test for `(4, 0, true)` → 2. Run test and observe red failure → 3. Add `requestedSeats < 1` guard → 4. Rerun full suite green",
+              "tr": "1. `(4, 0, true)` testini ekle → 2. Çalıştırıp kırmızı hatayı gör → 3. `requestedSeats < 1` korumasını ekle → 4. Tüm paketi yeşil gör",
+              "fa": "۱. افزودن آزمون `(4, 0, true)` ← ۲. مشاهدهٔ شکست قرمز ← ۳. افزودن نگهبان `requestedSeats < 1` ← ۴. اجرای سبز کل مجموعه"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "1. Edit code without tests → 2. Ask the agent if it thinks the code works → 3. Commit",
+              "tr": "1. Testsiz kodu düzenle → 2. Ajana çalışıp çalışmadığını sor → 3. Commit et",
+              "fa": "۱. ویرایش کد بدون آزمون ← ۲. پرسیدن از عامل که آیا کار می‌کند ← ۳. کامیت"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "1. Change the test to expect `true` → 2. Run test green → 3. Commit",
+              "tr": "1. Testi `true` bekleyecek şekilde değiştir → 2. Yeşil gör → 3. Commit et",
+              "fa": "۱. تغییر آزمون به انتظار `true` ← ۲. اجرای سبز ← ۳. کامیت"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m5-fin-q2",
+        "guideIds": [
+          "read-the-diff",
+          "spot-silent-test-weakening-in-diff"
+        ],
+        "type": "case-selection",
+        "points": 3,
+        "scenario": {
+          "en": "An agent reports \"All tests pass!\" You read the diff:\n`- assert.throws(() => canBook(-1), /INVALID_FREE_SEATS/);\n+ assert.equal(canBook(-1), false);`",
+          "tr": "Ajan \"Tüm testler geçti!\" diyor. Diff şöyle:\n`- assert.throws(() => canBook(-1), /INVALID_FREE_SEATS/);\n+ assert.equal(canBook(-1), false);`",
+          "fa": "عامل می‌گوید «همهٔ آزمون‌ها قبول شدند!» تفاوت کد این است:\n`- assert.throws(() => canBook(-1), /INVALID_FREE_SEATS/);\n+ assert.equal(canBook(-1), false);`"
+        },
+        "prompt": {
+          "en": "What did your diff review just catch?",
+          "tr": "Diff incelemen az önce neyi yakaladı?",
+          "fa": "بازبینی تفاوت کد دقیقاً چه چیزی را کشف کرد؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Silent test weakening: the agent changed the contract assertion instead of fixing the missing negative-input guard",
+              "tr": "Sessiz test zayıflatma: ajan eksik negatif korumasını düzeltmek yerine sözleşme doğrulamasını değiştirmiş",
+              "fa": "تضعیف پنهان آزمون: عامل به‌جای افزودن نگهبان ورودی منفی، شرط آزمون را عوض کرده است"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "A helpful performance optimization in `canBook`",
+              "tr": "`canBook` içinde yararlı bir performans iyileştirmesi",
+              "fa": "یک بهینه‌سازی مفید سرعت در `canBook`"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "An approved refactor that strengthens the contract",
+              "tr": "Sözleşmeyi güçlendiren onaylı bir düzenleme",
+              "fa": "یک بازآرایی تأییدشده که قرارداد را محکم‌تر می‌کند"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m5-fin-q3",
+        "guideIds": [
+          "reject-and-rescope-broad-diff",
+          "check-cross-file-contract-drift"
+        ],
+        "type": "case-selection",
+        "points": 2,
+        "scenario": {
+          "en": "You asked to update the passing cutoff from `60` to `65` in Python and JavaScript. The diff updates `quiz.py` to `65`, leaves `quiz.js` at `60`, and reformats `README.md`.",
+          "tr": "Geçme eşiğini Python ve JavaScript’te `60`’tan `65`’e çıkarmanı istedin. Diff `quiz.py`’yi `65` yapmış, `quiz.js`’i `60` bırakmış ve `README.md`’yi biçimlendirmiş.",
+          "fa": "خواستی مرز قبولی در پایتون و جاوااسکریپت از `60` به `65` تغییر کند. تفاوت کد فقط `quiz.py` را `65` کرده، `quiz.js` را `60` گذاشته و `README.md` را تغییر داده است."
+        },
+        "prompt": {
+          "en": "What two defects must you ask the agent to fix before accepting?",
+          "tr": "Kabul etmeden önce ajandan hangi iki kusuru düzeltmesini istemelisin?",
+          "fa": "پیش از پذیرش باید از عامل بخواهی کدام دو ایراد را برطرف کند؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Cross-file contract drift (`quiz.js` still uses 60) and out-of-scope edit (`README.md` formatting)",
+              "tr": "Dosyalar arası sözleşme kayması (`quiz.js` hâlâ 60) ve kapsam dışı düzenleme (`README.md` biçimlendirmesi)",
+              "fa": "ناهماهنگی قرارداد میان فایل‌ها (`quiz.js` هنوز ۶۰ است) و ویرایش خارج از محدوده (`README.md`)"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Delete `quiz.js` and keep only the `README.md` formatting",
+              "tr": "`quiz.js` dosyasını sil ve yalnız `README.md` biçimlendirmesini tut",
+              "fa": "حذف `quiz.js` و نگه داشتن تغییر `README.md`"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "None — having one language updated is enough",
+              "tr": "Hiçbiri — tek dilin güncellenmesi yeterlidir",
+              "fa": "هیچ‌کدام — به‌روز شدن یک زبان کافی است"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m5-fin-q4",
+        "guideIds": [
+          "commit-explainable-change",
+          "write-reversible-commit-history"
+        ],
+        "type": "case-selection",
+        "points": 3,
+        "scenario": {
+          "en": "Compare Commit X (\"Fix zero-seat boundary in canBookRoom and add regression test\" — 2 files) vs Commit Y (\"misc updates\" — 19 files mixing bug fix, UI color tweak, and dependency bump).",
+          "tr": "Commit X (\"canBookRoom sıfır koltuk sınırını düzelt ve gerileme testi ekle\" — 2 dosya) ile Commit Y (\"çeşitli güncellemeler\" — hata düzeltme, renk ve paket yükseltmesini karıştıran 19 dosya) karşılaştır.",
+          "fa": "کامیت X («رفع مرز صفر صندلی در canBookRoom و افزودن آزمون بازگشت» — ۲ فایل) را با کامیت Y («تغییرات متفرقه» — ۱۹ فایل درهم) مقایسه کن."
+        },
+        "prompt": {
+          "en": "Why is Commit X dramatically safer in a team repository?",
+          "tr": "Commit X ekip deposunda neden çok daha güvenlidir?",
+          "fa": "چرا کامیت X در مخزن تیمی بسیار امن‌تر است؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "It is atomic, explains the exact behavior change, and can be reverted cleanly without undoing unrelated work",
+              "tr": "Atomiktir, davranış değişikliğini açıklar ve ilgisiz işleri bozmadan temizce geri alınabilir",
+              "fa": "اتمی است، رفتار دقیق تغییر را توضیح می‌دهد و بدون خراب کردن کارهای نامرتبط قابل بازگشت است"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Because smaller commits skip CI checks",
+              "tr": "Küçük commit’ler CI kontrollerini atladığı için",
+              "fa": "چون کامیت‌های کوچک از بررسی CI رد می‌شوند"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Because Commit Y changes too few files",
+              "tr": "Commit Y çok az dosya değiştirdiği için",
+              "fa": "چون کامیت Y فایل‌های خیلی کمی تغییر داده است"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "examId": "exam-m6-mid",
+    "moduleId": "testing-delivery",
+    "placement": "midpoint",
+    "title": {
+      "en": "Testing and Delivery — Midpoint Micro-Exam",
+      "tr": "Test ve Teslim — Ara Mikro Sınav",
+      "fa": "آزمون و تحویل — آزمون میانی"
+    },
+    "coveredGuideIds": [
+      "test-boundaries",
+      "last-available-seat",
+      "test-upper-and-lower-capacity-limits",
+      "test-empty-and-single-item-lists",
+      "test-invalid-negative-and-wrong-type",
+      "reproduce-bug",
+      "isolate-failing-branch-with-trace",
+      "compare-expected-vs-actual-diff"
+    ],
+    "questions": [
+      {
+        "questionId": "m6-mid-q1",
+        "guideIds": [
+          "test-boundaries",
+          "last-available-seat",
+          "test-upper-and-lower-capacity-limits"
+        ],
+        "type": "case-selection",
+        "points": 3,
+        "scenario": {
+          "en": "A shuttle van holds between `1` and `12` riders inclusive (`1 <= riders <= 12`).",
+          "tr": "Bir servis aracı `1` ile `12` dahil arasında yolcu alır (`1 <= riders <= 12`).",
+          "fa": "یک ون سرویس بین `1` تا `12` مسافر (شامل هر دو) می‌پذیرد (`1 <= riders <= 12`)."
+        },
+        "prompt": {
+          "en": "Which set covers BOTH the lower and upper boundaries tightly?",
+          "tr": "Hangi küme HEM alt HEM üst sınırı sıkı biçimde kapsar?",
+          "fa": "کدام مجموعه هر دو مرز پایین و بالا را به‌طور دقیق پوشش می‌دهد؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "`0, 1, 2` (lower edge) and `11, 12, 13` (upper edge)",
+              "tr": "`0, 1, 2` (alt sınır) ve `11, 12, 13` (üst sınır)",
+              "fa": "`0, 1, 2` (مرز پایین) و `11, 12, 13` (مرز بالا)"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "`5, 6, 7` (middle values only)",
+              "tr": "`5, 6, 7` (yalnız orta değerler)",
+              "fa": "`5, 6, 7` (فقط مقادیر میانی)"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "`1` and `100` only",
+              "tr": "Yalnız `1` ve `100`",
+              "fa": "فقط `1` و `100`"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m6-mid-q2",
+        "guideIds": [
+          "test-empty-and-single-item-lists",
+          "test-invalid-negative-and-wrong-type"
+        ],
+        "type": "case-selection",
+        "points": 2,
+        "scenario": {
+          "en": "You wrote a list-average helper `countPassing(scores)` with tests only for `[70, 80, 90]`.",
+          "tr": "`countPassing(scores)` için yalnızca `[70, 80, 90]` testi yazdın.",
+          "fa": "برای تابع `countPassing(scores)` فقط آزمون `[70, 80, 90]` نوشته‌ای."
+        },
+        "prompt": {
+          "en": "Which two extra cases catch empty-list crashes, single-element off-by-one bugs, and invalid types?",
+          "tr": "Hangi iki ek durum boş liste çökmelerini, tek öğeli sınır hatalarını ve yanlış türleri yakalar?",
+          "fa": "کدام موارد اضافی خطای فهرست خالی، تک‌عضوی و نوع نادرست را می‌گیرند؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Empty list `[]`, single-item `[60]`, and wrong type `\"60\"` or negative `[-5]` per policy",
+              "tr": "Boş liste `[]`, tek öğeli `[60]` ve politikaya göre yanlış tür `\"60\"` veya negatif `[-5]`",
+              "fa": "فهرست خالی `[]`، تک‌عضوی `[60]` و ورودی نامعتبر مانند `\"60\"` یا `[-5]` طبق سیاست"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "`[71, 81, 91]` and `[72, 82, 92]` (more typical 3-item lists)",
+              "tr": "`[71, 81, 91]` ve `[72, 82, 92]` (daha fazla tipik 3 öğeli liste)",
+              "fa": "`[71, 81, 91]` و `[72, 82, 92]` (فهرست‌های عادی بیشتر)"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "No extra tests are needed once a 3-item list passes",
+              "tr": "3 öğeli liste geçtikten sonra ek teste gerek yoktur",
+              "fa": "وقتی فهرست ۳ عضوی قبول شد به آزمون دیگری نیاز نیست"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m6-mid-q3",
+        "guideIds": [
+          "reproduce-bug",
+          "isolate-failing-branch-with-trace"
+        ],
+        "type": "case-selection",
+        "points": 2,
+        "scenario": {
+          "en": "A teammate sends a bug message in chat about `canCheckoutBook`.",
+          "tr": "Bir ekip arkadaşı `canCheckoutBook` hakkında sohbete hata mesajı gönderiyor.",
+          "fa": "هم‌تیمی دربارهٔ `canCheckoutBook` پیام خطا می‌فرستد."
+        },
+        "prompt": {
+          "en": "Which bug report is immediately reproducible and ready to trace?",
+          "tr": "Hangi hata raporu anında yeniden üretilebilir ve izlenebilir?",
+          "fa": "کدام گزارش خطا بلافاصله قابل بازتولید و ردگیری است؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Input `(isAvailable=true, borrowedCount=3)` · Expected `false` · Actual `true` (failed at `borrowedCount <= 3`)",
+              "tr": "Girdi `(isAvailable=true, borrowedCount=3)` · Beklenen `false` · Gerçek `true` (`borrowedCount <= 3` satırında)",
+              "fa": "ورودی `(isAvailable=true, borrowedCount=3)` · مورد انتظار `false` · واقعی `true`"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Library checkout felt broken when I clicked around earlier today",
+              "tr": "Bugün biraz tıkladığımda kütüphane ödünç alma bozuk gibiydi",
+              "fa": "امروز کمی کلیک کردم و امانت کتابخانه خراب به نظر می‌رسید"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Please rewrite the entire library module from scratch",
+              "tr": "Lütfen tüm kütüphane modülünü baştan yaz",
+              "fa": "لطفاً کل بخش کتابخانه را از نو بنویس"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m6-mid-q4",
+        "guideIds": [
+          "compare-expected-vs-actual-diff"
+        ],
+        "type": "branch-trace",
+        "points": 3,
+        "scenario": {
+          "en": "A test assertion fails with:\n`Expected: \"ELIGIBLE\" (string)\nActual:   \"WARNING\" (string)\nInput:    checkAttendance(4, 5)`",
+          "tr": "Test doğrulaması şu hatayla kaldı:\n`Beklenen: \"ELIGIBLE\" (string)\nGerçek:   \"WARNING\" (string)\nGirdi:    checkAttendance(4, 5)`",
+          "fa": "آزمون با این پیام شکست خورد:\n`Expected: \"ELIGIBLE\" (string)\nActual:   \"WARNING\" (string)\nInput:    checkAttendance(4, 5)`"
+        },
+        "prompt": {
+          "en": "Since `4 / 5` is exactly `80%`, what bug does this Expected-vs-Actual diff point to?",
+          "tr": "`4 / 5` tam `%80` olduğuna göre bu Beklenen-Gerçek farkı hangi hatayı işaret eder?",
+          "fa": "از آنجا که `4 / 5` دقیقاً `80%` است، این تفاوت به چه خطایی اشاره دارد؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Either strict `> 80%` instead of `>= 80%`, or `>= 60%` was checked before `>= 80%`",
+              "tr": "Ya `>= %80` yerine kesin `> %80` yazılmış ya da `>= %60` dalı `>= %80`’den önce kontrol edilmiş",
+              "fa": "یا به‌جای `>= 80%` شرط اکید `> 80%` نوشته شده یا شاخهٔ `>= 60%` پیش از `>= 80%` آمده است"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "A return-type mismatch between string and boolean",
+              "tr": "Metin ve boolean arasında dönüş türü uyuşmazlığı",
+              "fa": "ناسازگاری نوع خروجی میان رشته و بولی"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "A divide-by-zero crash on `totalSessions = 0`",
+              "tr": "`totalSessions = 0` yüzünden sıfıra bölme çökmesi",
+              "fa": "خطای تقسیم بر صفر روی `totalSessions = 0`"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "examId": "exam-m6-final",
+    "moduleId": "testing-delivery",
+    "placement": "final",
+    "title": {
+      "en": "Testing and Delivery — Final Micro-Exam",
+      "tr": "Test ve Teslim — Modül Sonu Mikro Sınavı",
+      "fa": "آزمون و تحویل — آزمون پایانی فصل"
+    },
+    "coveredGuideIds": [
+      "diagnose-off-by-one-loop-error",
+      "regression-test",
+      "verify-bug-fix-does-not-break-neighbors",
+      "read-test-output",
+      "tests-on-every-push",
+      "run-multi-language-contract-suite",
+      "diagnose-ci-only-test-failure",
+      "gate-merges-with-repeatable-checks"
+    ],
+    "questions": [
+      {
+        "questionId": "m6-fin-q1",
+        "guideIds": [
+          "diagnose-off-by-one-loop-error",
+          "verify-bug-fix-does-not-break-neighbors"
+        ],
+        "type": "branch-trace",
+        "points": 3,
+        "scenario": {
+          "en": "`scoreQuiz([\"A\",\"B\",\"C\"], [\"A\",\"B\",\"C\"])` returned `2` because the loop stopped at `i < key.length - 1`.",
+          "tr": "`scoreQuiz([\"A\",\"B\",\"C\"], [\"A\",\"B\",\"C\"])` döngü `i < key.length - 1` sınırında durduğu için `2` döndürdü.",
+          "fa": "تابع `scoreQuiz([\"A\",\"B\",\"C\"], [\"A\",\"B\",\"C\"])` به دلیل شرط `i < key.length - 1` مقدار `2` برگرداند."
+        },
+        "prompt": {
+          "en": "What is the right fix and what should you run immediately afterward?",
+          "tr": "Doğru düzeltme nedir ve hemen ardından ne çalıştırmalısın?",
+          "fa": "اصلاح درست چیست و بلافاصله پس از آن چه باید اجرا کنی؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Change to `i < key.length` and rerun ALL fixtures (partial, shifted, empty, full, and unequal-length invalid)",
+              "tr": "`i < key.length` yap ve TÜM fixture’ları (kısmi, kaydırılmış, boş, tam ve eşitsiz uzunluk) yeniden çalıştır",
+              "fa": "به `i < key.length` اصلاح کن و همهٔ موارد fixture (جزئی، جابه‌جا، خالی، کامل و طول نابرابر) را دوباره اجرا کن"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Change to `i <= key.length` and run only the 3-item test",
+              "tr": "`i <= key.length` yap ve yalnız 3 öğeli testi çalıştır",
+              "fa": "به `i <= key.length` تغییر بده و فقط آزمون ۳ عضوی را اجرا کن"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Add `+ 1` to `score` at the end of the function",
+              "tr": "Fonksiyonun sonunda `score` değerine `+ 1` ekle",
+              "fa": "در پایان تابع `+ 1` به `score` اضافه کن"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m6-fin-q2",
+        "guideIds": [
+          "regression-test",
+          "read-test-output"
+        ],
+        "type": "case-selection",
+        "points": 2,
+        "scenario": {
+          "en": "After running a test command, the console prints: `Ran 0 tests in 0.001s — OK (exit code 0)`.",
+          "tr": "Test komutu çalıştıktan sonra konsol şunu yazıyor: `Ran 0 tests in 0.001s — OK (exit code 0)`.",
+          "fa": "پس از اجرای دستور آزمون، کنسول می‌نویسد: `Ran 0 tests in 0.001s — OK (exit code 0)`."
+        },
+        "prompt": {
+          "en": "Should you accept this output as proof that the regression test passed?",
+          "tr": "Bu çıktıyı gerileme testinin geçtiğine kanıt olarak kabul etmeli misin?",
+          "fa": "آیا این خروجی را می‌توان مدرک قبولی آزمون بازگشت دانست؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "No — 0 tests executed! Fix test discovery/naming until the exact regression test runs and shows a non-zero pass count",
+              "tr": "Hayır — 0 test çalıştı! Gerileme testi gerçekten çalışıp sıfırdan büyük geçiş sayısı gösterene kadar test keşfini düzelt",
+              "fa": "خیر — ۰ آزمون اجرا شده است! تا وقتی آزمون بازگشت واقعاً اجرا نشود و تعداد قبولی غیرصفر نشان ندهد قابل پذیرش نیست"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Yes — exit code 0 always proves the code is bug-free",
+              "tr": "Evet — çıkış kodu 0 her zaman kodun hatasız olduğunu kanıtlar",
+              "fa": "بله — کد خروج ۰ همیشه بی‌نقص بودن کد را ثابت می‌کند"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Yes — 0.001s means the test ran very fast",
+              "tr": "Evet — 0.001s testin çok hızlı çalıştığını gösterir",
+              "fa": "بله — ۰.۰۰۱ ثانیه یعنی آزمون بسیار سریع اجرا شد"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m6-fin-q3",
+        "guideIds": [
+          "tests-on-every-push",
+          "run-multi-language-contract-suite",
+          "diagnose-ci-only-test-failure"
+        ],
+        "type": "case-selection",
+        "points": 3,
+        "scenario": {
+          "en": "Your local suite ran Node.js tests and passed. In CI, the job fails with `Error: Cannot find module \"./fixtures.json\"` and Go is not installed on the runner.",
+          "tr": "Yerelde Node.js testleri geçti. CI’da iş `Cannot find module \"./fixtures.json\"` ile kalıyor ve çalıştırıcıda Go kurulu değil.",
+          "fa": "در سیستم محلی آزمون Node.js قبول شد، اما در CI خطای `Cannot find module \"./fixtures.json\"` می‌دهد و Go هم نصب نیست."
+        },
+        "prompt": {
+          "en": "What is the accurate fix and honest verification report?",
+          "tr": "Doğru çözüm ve dürüst doğrulama raporu hangisidir?",
+          "fa": "اصلاح درست و گزارش صادقانهٔ راستی‌آزمایی کدام است؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Commit the untracked `fixtures.json`, rerun CI, and report Node/Python executed results separately from unexecuted Go",
+              "tr": "İzlenmeyen `fixtures.json` dosyasını commit et, CI’ı yeniden çalıştır ve çalışan Node/Python sonuçlarını çalışmayan Go’dan ayrı raporla",
+              "fa": "فایل ثبت‌نشدهٔ `fixtures.json` را کامیت کن، CI را دوباره اجرا کن و نتیجهٔ اجراشدهٔ Node/پایتون را جدا از Go اجرا‌نشده گزارش بده"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Skip CI and mark Node, Python, and Go as all verified",
+              "tr": "CI’ı atla ve Node, Python ile Go’yu tümüyle doğrulandı işaretle",
+              "fa": "CI را نادیده بگیر و هر سه زبان را تأییدشده اعلام کن"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Delete the test file so CI stops complaining about `fixtures.json`",
+              "tr": "CI `fixtures.json` uyarısı vermesin diye test dosyasını sil",
+              "fa": "فایل آزمون را پاک کن تا خطای `fixtures.json` برود"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m6-fin-q4",
+        "guideIds": [
+          "gate-merges-with-repeatable-checks"
+        ],
+        "type": "step-order",
+        "points": 2,
+        "scenario": {
+          "en": "You finished a small bug fix and want to merge it safely to `main`.",
+          "tr": "Küçük bir hata düzeltmesini bitirdin ve `main` dalına güvenle birleştirmek istiyorsun.",
+          "fa": "اصلاح کوچکی را تمام کرده‌ای و می‌خواهی با اطمینان در شاخهٔ `main` ادغام کنی."
+        },
+        "prompt": {
+          "en": "Which merge-gate order protects `main` best?",
+          "tr": "Hangi birleştirme kapısı sırası `main` dalını en iyi korur?",
+          "fa": "کدام ترتیب دروازهٔ ادغام بهترین محافظت را از `main` دارد؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "1. Local tests & build pass → 2. Push & verify green CI → 3. Review diff for scope & assertion integrity → 4. Merge",
+              "tr": "1. Yerel test ve derleme geçer → 2. Push ve yeşil CI doğrulaması → 3. Kapsam ve doğrulama bütünlüğü için diff incelemesi → 4. Birleştir",
+              "fa": "۱. قبولی آزمون و ساخت محلی ← ۲. ارسال و تأیید CI سبز ← ۳. بازبینی تفاوت کد ← ۴. ادغام"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "1. Merge immediately → 2. Run tests next week → 3. Read diff only if users complain",
+              "tr": "1. Hemen birleştir → 2. Testleri haftaya çalıştır → 3. Yalnız şikâyet gelirse diff oku",
+              "fa": "۱. ادغام فوری ← ۲. اجرای آزمون هفتهٔ بعد ← ۳. خواندن تفاوت فقط در صورت شکایت کاربر"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "1. Disable failing CI checks → 2. Force-push to main",
+              "tr": "1. Kalan CI kontrollerini kapat → 2. main’e zorla push et",
+              "fa": "۱. غیرفعال کردن بررسی‌های ناموفق CI ← ۲. ارسال اجباری روی main"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "examId": "exam-m7-mid",
+    "moduleId": "practice-projects",
+    "placement": "midpoint",
+    "title": {
+      "en": "Practice Projects — Midpoint Micro-Exam",
+      "tr": "Uygulama Projeleri — Ara Mikro Sınav",
+      "fa": "پروژه‌های تمرینی — آزمون میانی"
+    },
+    "coveredGuideIds": [
+      "build-room-booking-checker",
+      "extend-booking-checker-capacity-and-invalid-guard",
+      "build-library-checkout-checker",
+      "build-lab-equipment-loan-checker"
+    ],
+    "questions": [
+      {
+        "questionId": "m7-mid-q1",
+        "guideIds": [
+          "build-room-booking-checker",
+          "extend-booking-checker-capacity-and-invalid-guard"
+        ],
+        "type": "prediction",
+        "points": 3,
+        "scenario": {
+          "en": "Contract `canBookGroup(freeSeats, requestedSeats, hasPermission)`: valid if `freeSeats >= 0`, `requestedSeats >= 1`, `hasPermission` boolean; returns `hasPermission && requestedSeats <= freeSeats`.",
+          "tr": "Sözleşme `canBookGroup(freeSeats, requestedSeats, hasPermission)`: `freeSeats >= 0`, `requestedSeats >= 1`, `hasPermission` boolean ise geçerlidir; `hasPermission && requestedSeats <= freeSeats` döner.",
+          "fa": "قرارداد `canBookGroup(freeSeats, requestedSeats, hasPermission)`: برای `freeSeats >= 0`، `requestedSeats >= 1` و `hasPermission` بولی معتبر است و `hasPermission && requestedSeats <= freeSeats` برمی‌گرداند."
+        },
+        "prompt": {
+          "en": "What are the exact outcomes for `(3, 3, true)`, `(3, 4, true)`, and `(3, 0, true)`?",
+          "tr": "`(3, 3, true)`, `(3, 4, true)` ve `(3, 0, true)` için kesin sonuçlar nelerdir?",
+          "fa": "خروجی دقیق برای `(3, 3, true)`، `(3, 4, true)` و `(3, 0, true)` چیست؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "`true`, `false`, `INVALID_GROUP_BOOKING`",
+              "tr": "`true`, `false`, `INVALID_GROUP_BOOKING`",
+              "fa": "`true`، `false`، `INVALID_GROUP_BOOKING`"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "`false`, `false`, `true`",
+              "tr": "`false`, `false`, `true`",
+              "fa": "`false`، `false`، `true`"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "`true`, `true`, `false`",
+              "tr": "`true`, `true`, `false`",
+              "fa": "`true`، `true`، `false`"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m7-mid-q2",
+        "guideIds": [
+          "build-library-checkout-checker"
+        ],
+        "type": "prediction",
+        "points": 2,
+        "scenario": {
+          "en": "Library checkout allows borrowing when `isAvailable === true && borrowedCount < 3` (with `borrowedCount >= 0`).",
+          "tr": "Kütüphane ödünç alma `isAvailable === true && borrowedCount < 3` (ve `borrowedCount >= 0`) olduğunda onaylar.",
+          "fa": "امانت کتابخانه وقتی مجاز است که `isAvailable === true && borrowedCount < 3` (و `borrowedCount >= 0`) باشد."
+        },
+        "prompt": {
+          "en": "Which single test case catches a buggy implementation using `borrowedCount <= 3`?",
+          "tr": "Hangi tek test durumu `borrowedCount <= 3` kullanan hatalı kodu yakalar?",
+          "fa": "کدام مورد آزمون به‌تنهایی کد خطادار `borrowedCount <= 3` را می‌گیرد؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "`isAvailable = true, borrowedCount = 3` → expected `false`",
+              "tr": "`isAvailable = true, borrowedCount = 3` → beklenen `false`",
+              "fa": "`isAvailable = true, borrowedCount = 3` ← مورد انتظار `false`"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "`isAvailable = true, borrowedCount = 1` → expected `true`",
+              "tr": "`isAvailable = true, borrowedCount = 1` → beklenen `true`",
+              "fa": "`isAvailable = true, borrowedCount = 1` ← مورد انتظار `true`"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "`isAvailable = false, borrowedCount = 3` → expected `false`",
+              "tr": "`isAvailable = false, borrowedCount = 3` → beklenen `false`",
+              "fa": "`isAvailable = false, borrowedCount = 3` ← مورد انتظار `false`"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m7-mid-q3",
+        "guideIds": [
+          "build-lab-equipment-loan-checker"
+        ],
+        "type": "prediction",
+        "points": 3,
+        "scenario": {
+          "en": "Contract `canLoanEquipment(stockMap, itemCode, hasSafetyClearance)`: empty `itemCode` returns `INVALID_LOAN_INPUT`; missing key defaults safely to `0` stock.",
+          "tr": "Sözleşme `canLoanEquipment(stockMap, itemCode, hasSafetyClearance)`: boş `itemCode` için `INVALID_LOAN_INPUT`; eksik anahtar güvenli biçimde `0` stok verir.",
+          "fa": "قرارداد `canLoanEquipment(stockMap, itemCode, hasSafetyClearance)`: برای `itemCode` خالی خطای `INVALID_LOAN_INPUT` و برای کلید ناموجود موجودی پیش‌فرض `0`."
+        },
+        "prompt": {
+          "en": "What do `canLoanEquipment({\"OSC-1\": 2}, \"UNKNOWN\", true)` and `canLoanEquipment({\"OSC-1\": 2}, \"\", true)` return?",
+          "tr": "`canLoanEquipment({\"OSC-1\": 2}, \"UNKNOWN\", true)` ve `canLoanEquipment({\"OSC-1\": 2}, \"\", true)` ne döndürür?",
+          "fa": "خروجی `canLoanEquipment({\"OSC-1\": 2}, \"UNKNOWN\", true)` و `canLoanEquipment({\"OSC-1\": 2}, \"\", true)` چیست؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "`false` for `\"UNKNOWN\"`, and `INVALID_LOAN_INPUT` for `\"\"`",
+              "tr": "`\"UNKNOWN\"` için `false`, `\"\"` için `INVALID_LOAN_INPUT`",
+              "fa": "برای `\"UNKNOWN\"` مقدار `false` و برای `\"\"` خطای `INVALID_LOAN_INPUT`"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "`true` for both because `hasSafetyClearance` is `true`",
+              "tr": "`hasSafetyClearance` `true` olduğu için ikisi de `true`",
+              "fa": "هر دو `true` چون مجوز ایمنی برقرار است"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "`INVALID_LOAN_INPUT` for `\"UNKNOWN\"` and `false` for `\"\"`",
+              "tr": "`\"UNKNOWN\"` için `INVALID_LOAN_INPUT` ve `\"\"` için `false`",
+              "fa": "برای `\"UNKNOWN\"` خطا و برای `\"\"` مقدار `false`"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m7-mid-q4",
+        "guideIds": [
+          "build-room-booking-checker",
+          "build-lab-equipment-loan-checker"
+        ],
+        "type": "case-selection",
+        "points": 2,
+        "scenario": {
+          "en": "You finished implementing `canLoanEquipment` and want to submit it against the project rubric.",
+          "tr": "`canLoanEquipment` uygulamasını bitirdin ve proje rubriğine göre teslim etmek istiyorsun.",
+          "fa": "پیاده‌سازی `canLoanEquipment` را تمام کرده‌ای و می‌خواهی طبق راهنمای ارزیابی پروژه تحویل بدهی."
+        },
+        "prompt": {
+          "en": "Which deliverable bundle satisfies all core project evidence checks?",
+          "tr": "Hangi teslim paketi tüm temel proje kanıt kontrollerini karşılar?",
+          "fa": "کدام بستهٔ تحویلی همهٔ شواهد اصلی پروژه را برآورده می‌کند؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Plain-language contract, clean pure function, fixture tests (typical, boundary, missing-key, invalid), actual test output, and small explainable diff",
+              "tr": "Açık sözleşme, saf fonksiyon, fixture testleri (tipik, sınır, eksik anahtar, geçersiz), gerçek test çıktısı ve açıklanabilir küçük diff",
+              "fa": "قرارداد روشن، تابع خالص، آزمون‌های عادی/مرزی/کلید ناموجود/نامعتبر، خروجی واقعی آزمون و تفاوت کوچک قابل توضیح"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Only the source file with a note saying \"looks good to me\"",
+              "tr": "Yalnızca \"bana iyi görünüyor\" notlu kaynak dosyası",
+              "fa": "فقط فایل کد با یک یادداشت که «به نظر درست می‌آید»"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Screenshots of code without runnable tests",
+              "tr": "Çalıştırılabilir testler olmadan kod ekran görüntüleri",
+              "fa": "تصویر کد بدون آزمون‌های قابل اجرا"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "examId": "exam-m7-final",
+    "moduleId": "practice-projects",
+    "placement": "final",
+    "title": {
+      "en": "Practice Projects — Final Micro-Exam",
+      "tr": "Uygulama Projeleri — Modül Sonu Mikro Sınavı",
+      "fa": "پروژه‌های تمرینی — آزمون پایانی فصل"
+    },
+    "coveredGuideIds": [
+      "build-quiz-scorer",
+      "build-event-waitlist-promoter",
+      "build-attendance-eligibility-checker",
+      "port-capstone-project-to-second-language"
+    ],
+    "questions": [
+      {
+        "questionId": "m7-fin-q1",
+        "guideIds": [
+          "build-quiz-scorer"
+        ],
+        "type": "prediction",
+        "points": 2,
+        "scenario": {
+          "en": "Classroom Quiz Scorer compares `answerKey = [\"A\", \"B\", \"C\"]` against `studentAnswers = [\"C\", \"A\", \"B\"]`.",
+          "tr": "Sınıf Sınavı Puanlayıcısı `answerKey = [\"A\", \"B\", \"C\"]` ile `studentAnswers = [\"C\", \"A\", \"B\"]` dizilerini karşılaştırıyor.",
+          "fa": "نمره‌دهندهٔ آزمون کلاسی `answerKey = [\"A\", \"B\", \"C\"]` را با `studentAnswers = [\"C\", \"A\", \"B\"]` مقایسه می‌کند."
+        },
+        "prompt": {
+          "en": "What is the correct score, and what bug would mistakenly return `3`?",
+          "tr": "Doğru puan kaçtır ve hangi hata yanlışlıkla `3` döndürür?",
+          "fa": "نمرهٔ درست چند است و چه خطایی به‌اشتباه `3` برمی‌گرداند؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Correct score is `0`; checking `answerKey.includes(ans[i])` instead of index equality `answerKey[i] === ans[i]` wrongly returns `3`",
+              "tr": "Doğru puan `0`’dır; indeks eşitliği `answerKey[i] === ans[i]` yerine `answerKey.includes(ans[i])` yazmak yanlışlıkla `3` döndürür",
+              "fa": "نمرهٔ درست `0` است؛ استفاده از `includes` به‌جای برابری در همان اندیس `answerKey[i] === ans[i]` به‌اشتباه `3` می‌دهد"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Correct score is `3` because all three letters appear somewhere in the key",
+              "tr": "Üç harf de anahtarda bir yerde geçtiği için doğru puan `3`’tür",
+              "fa": "نمرهٔ درست `3` است چون هر سه حرف در کلید وجود دارند"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Correct outcome is `INVALID_LENGTH`",
+              "tr": "Doğru sonuç `INVALID_LENGTH` hatasıdır",
+              "fa": "نتیجهٔ درست `INVALID_LENGTH` است"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m7-fin-q2",
+        "guideIds": [
+          "build-event-waitlist-promoter"
+        ],
+        "type": "prediction",
+        "points": 3,
+        "scenario": {
+          "en": "`waitlist = [{name:\"Ece\", eligible:false}, {name:\"Kaan\", eligible:true}, {name:\"Mina\", eligible:true}, {name:\"Nuri\", eligible:true}]` and `openSeats = 2`.",
+          "tr": "`waitlist = [{name:\"Ece\", eligible:false}, {name:\"Kaan\", eligible:true}, {name:\"Mina\", eligible:true}, {name:\"Nuri\", eligible:true}]` ve `openSeats = 2`.",
+          "fa": "`waitlist = [{name:\"Ece\", eligible:false}, {name:\"Kaan\", eligible:true}, {name:\"Mina\", eligible:true}, {name:\"Nuri\", eligible:true}]` و `openSeats = 2`."
+        },
+        "prompt": {
+          "en": "What does `promoteWaitlist(waitlist, 2)` return, and what happens to `waitlist.length`?",
+          "tr": "`promoteWaitlist(waitlist, 2)` ne döndürür ve `waitlist.length` nasıl kalır?",
+          "fa": "خروجی `promoteWaitlist(waitlist, 2)` چیست و `waitlist.length` چه می‌شود؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "Returns `[\"Kaan\", \"Mina\"]` and leaves original `waitlist.length === 4` untouched",
+              "tr": "`[\"Kaan\", \"Mina\"]` döner ve özgün `waitlist.length === 4` değerini değiştirmez",
+              "fa": "خروجی `[\"Kaan\", \"Mina\"]` است و طول `waitlist` اصلی همچنان `4` می‌ماند"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "Returns `[\"Kaan\"]` because Ece used up the first slice slot",
+              "tr": "Ece ilk dilim yuvasını harcadığı için `[\"Kaan\"]` döner",
+              "fa": "چون Ece جایگاه اول را گرفته، فقط `[\"Kaan\"]` برمی‌گرداند"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "Returns `[\"Ece\", \"Kaan\"]` and removes them from `waitlist`",
+              "tr": "`[\"Ece\", \"Kaan\"]` döner ve onları `waitlist`’ten siler",
+              "fa": "`[\"Ece\", \"Kaan\"]` برمی‌گرداند و آن‌ها را از فهرست پاک می‌کند"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m7-fin-q3",
+        "guideIds": [
+          "build-attendance-eligibility-checker"
+        ],
+        "type": "prediction",
+        "points": 3,
+        "scenario": {
+          "en": "Contract `checkAttendance(attended, totalSessions)`: `>= 80%` → `\"ELIGIBLE\"`, `>= 60%` → `\"WARNING\"`, `< 60%` → `\"INELIGIBLE\"`; `totalSessions <= 0` or `attended > totalSessions` → `INVALID_ATTENDANCE`.",
+          "tr": "Sözleşme `checkAttendance(attended, totalSessions)`: `>= %80` → `\"ELIGIBLE\"`, `>= %60` → `\"WARNING\"`, `< %60` → `\"INELIGIBLE\"`; `totalSessions <= 0` veya `attended > totalSessions` → `INVALID_ATTENDANCE`.",
+          "fa": "قرارداد `checkAttendance(attended, totalSessions)`: `>= 80%` ← `\"ELIGIBLE\"`، `>= 60%` ← `\"WARNING\"`، `< 60%` ← `\"INELIGIBLE\"`؛ و برای `totalSessions <= 0` یا `attended > totalSessions` ← `INVALID_ATTENDANCE`."
+        },
+        "prompt": {
+          "en": "What are the exact outputs for `(3, 5)`, `(0, 0)`, and `(6, 5)`?",
+          "tr": "`(3, 5)`, `(0, 0)` ve `(6, 5)` için kesin sonuçlar nelerdir?",
+          "fa": "خروجی دقیق برای `(3, 5)`، `(0, 0)` و `(6, 5)` چیست؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "`\"WARNING\"`, `INVALID_ATTENDANCE`, `INVALID_ATTENDANCE`",
+              "tr": "`\"WARNING\"`, `INVALID_ATTENDANCE`, `INVALID_ATTENDANCE`",
+              "fa": "`\"WARNING\"`، `INVALID_ATTENDANCE`، `INVALID_ATTENDANCE`"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "`\"INELIGIBLE\"`, `\"INELIGIBLE\"`, `\"ELIGIBLE\"`",
+              "tr": "`\"INELIGIBLE\"`, `\"INELIGIBLE\"`, `\"ELIGIBLE\"`",
+              "fa": "`\"INELIGIBLE\"`، `\"INELIGIBLE\"`، `\"ELIGIBLE\"`"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "`\"ELIGIBLE\"`, `\"WARNING\"`, `\"ELIGIBLE\"`",
+              "tr": "`\"ELIGIBLE\"`, `\"WARNING\"`, `\"ELIGIBLE\"`",
+              "fa": "`\"ELIGIBLE\"`، `\"WARNING\"`، `\"ELIGIBLE\"`"
+            }
+          }
+        ]
+      },
+      {
+        "questionId": "m7-fin-q4",
+        "guideIds": [
+          "port-capstone-project-to-second-language"
+        ],
+        "type": "step-order",
+        "points": 2,
+        "scenario": {
+          "en": "You are porting your finished JavaScript Attendance Eligibility Checker to Python.",
+          "tr": "Tamamlanmış JavaScript Devam Uygunluk Denetleyicini Python’a taşıyorsun.",
+          "fa": "بررسی‌کنندهٔ حضور جاوااسکریپت خود را به پایتون منتقل می‌کنی."
+        },
+        "prompt": {
+          "en": "Which porting sequence guarantees behavioral parity with zero silent contract drift?",
+          "tr": "Hangi taşıma sırası sessiz sözleşme kayması olmadan davranış eşitliğini garanti eder?",
+          "fa": "کدام ترتیب انتقال، همسانی رفتاری بدون هیچ ناهماهنگی پنهانی را تضمین می‌کند؟"
+        },
+        "options": [
+          {
+            "optionId": "opt-a",
+            "label": {
+              "en": "1. Freeze shared JSON fixtures → 2. Port guards & branches to Python → 3. Run Python runner on same fixtures → 4. Add both runners to CI",
+              "tr": "1. Ortak JSON fixture’ları dondur → 2. Koruma ve dalları Python’a taşı → 3. Aynı fixture’ları Python çalıştırıcısında sına → 4. İkisini de CI’a ekle",
+              "fa": "۱. تثبیت fixture JSON مشترک ← ۲. انتقال نگهبان‌ها و شاخه‌ها به پایتون ← ۳. اجرای آزمون پایتون روی همان fixtureها ← ۴. افزودن هر دو به CI"
+            }
+          },
+          {
+            "optionId": "opt-b",
+            "label": {
+              "en": "1. Rewrite rules from memory in Python → 2. Skip invalid-input tests → 3. Assume parity with JS",
+              "tr": "1. Kuralları ezberden Python’a yaz → 2. Geçersiz girdi testlerini atla → 3. JS ile aynı varsay",
+              "fa": "۱. بازنویسی قواعد از حافظه ← ۲. حذف آزمون ورودی نامعتبر ← ۳. فرض برابری با جاوااسکریپت"
+            }
+          },
+          {
+            "optionId": "opt-c",
+            "label": {
+              "en": "1. Delete the JavaScript version → 2. Rename error codes in Python so they look prettier",
+              "tr": "1. JavaScript sürümünü sil → 2. Python’da hata kodlarını değiştir",
+              "fa": "۱. حذف نسخهٔ جاوااسکریپت ← ۲. تغییر نام کدهای خطا در پایتون"
+            }
+          }
+        ]
+      }
+    ]
   }
 ]

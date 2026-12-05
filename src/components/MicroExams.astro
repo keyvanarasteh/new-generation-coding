@@ -1,7 +1,7 @@
 ---
 import type { Locale } from '../content';
 import { assessmentCopy } from '../content/expansion/assessment-model';
-import { exams } from '../content/expansion/exams';
+import { examModules } from '../content/expansion/exams';
 import Assessment from './Assessment.astro';
 import SiteLayout from './SiteLayout.astro';
 
@@ -15,6 +15,21 @@ const copy = assessmentCopy[locale];
   <main id="main" class="frame support-page" tabindex="-1">
     <h1>{copy.exams}</h1>
     <p class="lead">{copy.intro}</p>
-    {exams.map((exam) => <Assessment assessment={exam} locale={locale} title={exam.title[locale]} />)}
+    <nav aria-label={copy.examModules} class="lesson-jumps">
+      {examModules.map(({ id, title }) => <a href={`#${id}`}>{title[locale]}</a>)}
+    </nav>
+    {examModules.map(({ id, title, exams }, index) => (
+      <details class="exam-module" id={id} open={index === 0}>
+        <summary>{title[locale]}</summary>
+        {exams.map((exam) => <Assessment assessment={exam} locale={locale} title={exam.title[locale]} />)}
+      </details>
+    ))}
   </main>
 </SiteLayout>
+
+<style>
+  .exam-module {
+    margin-block: 1rem;
+    scroll-margin-block-start: 6rem;
+  }
+</style>
