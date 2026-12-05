@@ -9,3 +9,5 @@ Keep each pull request focused, record what you verified, and follow the build a
 - Start with the [public contribution guide](../CONTRIBUTING.md) for fork setup, eligible changes, and verification. Follow the [pull request template](../.github/PULL_REQUEST_TEMPLATE.md) and [triage label standards](../docs/plans/pr-labels.md). Plan-only drafts should contain task checkboxes and acceptance cases. Use a separate PR for unrelated changes.
 
 - The [native workflow](../.github/workflows/native-apps.yml) builds installers and mobile artifacts on hosted runners. A version tag publishes signed artifacts and a verified asset manifest together. See the [native release guide](../docs/native-apps.md) for signing and store setup.
+
+- The [TestFlight workflow](../.github/workflows/testflight.yml) uses the native release environment to verify and upload the signed IPA, check Apple processing, and distribute an exact build to its configured beta groups. See the [TestFlight release guide](../docs/testflight.md) for status and handoff retries.

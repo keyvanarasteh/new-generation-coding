@@ -12,7 +12,7 @@ The Tauri 2 apps reuse the static Astro course on macOS, Windows, Linux, iOS, an
 | Windows x64 | NSIS installer with a Tauri update signature and optional SignPath Authenticode | Settings → App updates. Windows may show a SmartScreen warning for an installer that lacks Authenticode. |
 | Linux x64 | AppImage and Debian package | Use Settings → App updates in the AppImage. For the Debian package, download and install the newer package. |
 | Android 7+ | Signed universal APK and Play AAB | Google Play updates Play installs. Sideloaded copies offer a verified APK and open the system installer after confirmation. |
-| iOS 14+ | Signed App Store Connect IPA | Install and update through TestFlight or the App Store. The IPA is an upload artifact for Apple distribution. |
+| iOS 14+ | Signed App Store Connect IPA | Install and update through TestFlight. See [TestFlight release operations](testflight.md). |
 
 The desktop app checks GitHub on startup, when the connection returns, and periodically while an app window is open. Installing a signed update requires the learner to choose **Install and restart**. Prefer the matching architecture and use the same package channel for updates. A developer or CI build without the release key shows updates as unavailable.
 
@@ -42,7 +42,7 @@ Create the `native-release` GitHub environment and put the signing configuration
 
 Use a dedicated Tauri updater key pair and a distribution profile assigned to the course bundle ID. Configure a course-specific SignPath project before enabling Authenticode. The workflow verifies that signature and creates the Tauri signature after Authenticode modifies the installer. Use an App Store Connect API key with access to the course record and the required upload permissions.
 
-Set the two `PUBLISH_*` flags as repository variables so GitHub can select the store jobs before it loads environment secrets. Create the store records using the bundle identifier before enabling uploads. Play may require the first bundle to be uploaded in the console and requires Play App Signing. A Play install and a sideloaded APK may use different certificate chains. Keep each installation on the channel where it started. CI uploads to Play internal testing and App Store Connect when enabled. Promote builds and manage tester groups, store review, and production rollout in the respective consoles. [Tauri updater](https://v2.tauri.app/plugin/updater/) · [Android signing](https://v2.tauri.app/distribute/sign/android/) · [iOS signing](https://v2.tauri.app/distribute/sign/ios/)
+Set the two `PUBLISH_*` flags as repository variables so GitHub can select the store jobs before it loads environment secrets. Create the store records using the bundle identifier before enabling uploads. Play may require the first bundle to be uploaded in the console and requires Play App Signing. A Play install and a sideloaded APK may use different certificate chains. Keep each installation on the channel where it started. CI uploads to Play internal testing and runs the [TestFlight distribution workflow](testflight.md) when enabled. Promote builds and manage tester groups, store review, and production rollout in the respective consoles. [Tauri updater](https://v2.tauri.app/plugin/updater/) · [Android signing](https://v2.tauri.app/distribute/sign/android/) · [iOS signing](https://v2.tauri.app/distribute/sign/ios/)
 
 ## Ship a version
 

@@ -1,0 +1,100 @@
+name: TestFlight distribution
+
+on:
+  workflow_call:
+    inputs:
+      release_tag:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: TestFlight action
+        type: choice
+        options: [status, validate, upload, distribute, publish]
+        default: status
+        required: true
+      release_tag:
+        description: Target native release tag. Default is the workflow tag.
+        type: string
+      build_number:
+        description: Exact build number for status or handoff when a version has multiple builds
+        type: string
+      groups:
+        description: Comma-separated group override. Default is TESTFLIGHT_GROUPS or internal groups.
+        type: string
+      external_review:
+        description: Allow Beta App Review for explicitly named external groups
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testflight-${{ inputs.release_tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  testflight:
+    if: github.ref_type == 'tag'
+    runs-on: macos-15
+    environment: native-release
+    timeout-minutes: 70
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
+      OPERATION: ${{ inputs.operation || 'publish' }}
+      BUILD_NUMBER: ${{ inputs.build_number }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Verify the workflow and target release tags
+        run: |
+          pattern='^native-v[0-9]+\.[0-9]+\.[0-9]+$'
+          [[ "$GITHUB_REF_NAME" =~ $pattern && "$RELEASE_TAG" =~ $pattern ]]
+          commit=$(git rev-parse "refs/tags/${RELEASE_TAG}^{commit}")
+          git merge-base --is-ancestor HEAD origin/main
+          git merge-base --is-ancestor "$commit" origin/main
+          version=$(git show "${commit}:src-tauri/tauri.conf.json" | jq -er .version)
+          test "$RELEASE_TAG" = "native-v$version"
+      - name: Select stable Xcode
+        if: env.OPERATION != 'status' && env.OPERATION != 'distribute'
+        run: |
+          xcode=$(find /Applications -maxdepth 1 -name 'Xcode_26*.app' ! -iname '*beta*' -print | sort -V | tail -n 1)
+          test -n "$xcode"
+          sudo xcode-select --switch "$xcode/Contents/Developer"
+      - name: Get the published and checksummed IPA
+        if: env.OPERATION != 'status' && env.OPERATION != 'distribute'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          draft=$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft)
+          test "$draft" = false
+          gh release download "$RELEASE_TAG" --pattern New-Generation-Coding-iOS.ipa --pattern SHA256SUMS.txt --dir testflight-input
+      - name: Run the TestFlight operation
+        env:
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          TESTFLIGHT_APP_ID: ${{ vars.TESTFLIGHT_APP_ID }}
+          TESTFLIGHT_GROUPS: ${{ inputs.groups || vars.TESTFLIGHT_GROUPS }}
+          TESTFLIGHT_NOTES_JSON: ${{ vars.TESTFLIGHT_NOTES_JSON }}
+          TESTFLIGHT_SUBMIT_EXTERNAL_REVIEW: ${{ inputs.external_review || vars.TESTFLIGHT_SUBMIT_EXTERNAL_REVIEW == 'true' }}
+        run: |
+          args=(--version "${RELEASE_TAG#native-v}" --report testflight-report.json)
+          if [[ -n "$BUILD_NUMBER" ]]; then args+=(--build "$BUILD_NUMBER"); fi
+          if [[ "$OPERATION" != status && "$OPERATION" != distribute ]]; then
+            args+=(--ipa testflight-input/New-Generation-Coding-iOS.ipa --checksums testflight-input/SHA256SUMS.txt)
+          fi
+          node scripts/native/testflight.mjs "$OPERATION" "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: testflight-report
+          path: testflight-report.json
+          if-no-files-found: ignore

@@ -28,7 +28,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node scripts/native/release.mjs version
-      - run: node --test analytics-relay/index.test.mjs
+      - run: node --test analytics-relay/index.test.mjs scripts/native/testflight-api.test.mjs
       - name: Verify release tag is on main
         if: github.ref_type == 'tag'
         run: |
@@ -270,6 +270,7 @@ jobs:
           npm ci
           npm run tauri -- ios init --ci
           npm run tauri -- icon public/favicon.svg
+          node scripts/native/ios-icons.mjs
       - name: Build an Apple silicon simulator app
         if: github.ref_type != 'tag'
         run: |
@@ -293,7 +294,7 @@ jobs:
         run: |
           : "${IOS_CERTIFICATE:?Missing iOS distribution certificate}" "${IOS_CERTIFICATE_PASSWORD:?Missing certificate password}"
           : "${IOS_MOBILE_PROVISION:?Missing App Store provisioning profile}" "${APPLE_DEVELOPMENT_TEAM:?Missing Apple team ID}"
-          npm run tauri -- ios build --ci --target aarch64 --export-method app-store-connect
+          npm run tauri -- ios build --ci --target aarch64 --export-method app-store-connect --build-number "$GITHUB_RUN_NUMBER"
           node scripts/native/release.mjs stage-ios
       - uses: actions/upload-artifact@v4
         with:
@@ -390,22 +391,6 @@ jobs:
   testflight:
     if: needs.release.outputs.published == 'true' && vars.PUBLISH_TESTFLIGHT == 'true'
     needs: release
-    runs-on: macos-15
-    environment: native-release
-    timeout-minutes: 20
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: native-ios
-      - name: Upload the IPA to App Store Connect
-        env:
-          APP_STORE_KEY_ID: ${{ secrets.APPLE_API_KEY }}
-          APP_STORE_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER }}
-          APP_STORE_PRIVATE_KEY: ${{ secrets.APPLE_API_KEY_P8 }}
-        run: |
-          : "${APP_STORE_KEY_ID:?Missing App Store key ID}" "${APP_STORE_ISSUER_ID:?Missing App Store issuer ID}" "${APP_STORE_PRIVATE_KEY:?Missing App Store key}"
-          umask 077
-          mkdir -p "$RUNNER_TEMP/private_keys"
-          export API_PRIVATE_KEYS_DIR="$RUNNER_TEMP/private_keys"
-          printf '%s\n' "$APP_STORE_PRIVATE_KEY" > "$API_PRIVATE_KEYS_DIR/AuthKey_$APP_STORE_KEY_ID.p8"
-          xcrun altool --upload-app --type ios --file New-Generation-Coding-iOS.ipa --apiKey "$APP_STORE_KEY_ID" --apiIssuer "$APP_STORE_ISSUER_ID"
+    uses: ./.github/workflows/testflight.yml
+    with:
+      release_tag: ${{ github.ref_name }}
