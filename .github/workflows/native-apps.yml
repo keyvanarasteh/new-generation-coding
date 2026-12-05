@@ -78,6 +78,19 @@ jobs:
       - name: Build test installers
         if: github.ref_type != 'tag'
         run: npm run tauri -- build --ci --target ${{ matrix.triple }} --bundles ${{ matrix.bundles }} -- --locked
+      - name: Configure macOS notarization
+        if: github.ref_type == 'tag' && runner.os == 'macOS'
+        env:
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: |
+          : "${APPLE_API_KEY_P8:?Missing Apple API private key}"
+          : "${APPLE_API_KEY:?Missing Apple API key ID}" "${APPLE_API_ISSUER:?Missing Apple API issuer ID}"
+          umask 077
+          key="$RUNNER_TEMP/AuthKey_${APPLE_API_KEY}.p8"
+          printf '%s\n' "$APPLE_API_KEY_P8" > "$key"
+          echo "APPLE_API_KEY_PATH=$key" >> "$GITHUB_ENV"
       - name: Build and sign release installers
         if: github.ref_type == 'tag'
         shell: bash
@@ -85,22 +98,61 @@ jobs:
           TAURI_UPDATER_PUBLIC_KEY: ${{ vars.TAURI_UPDATER_PUBLIC_KEY }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-          APPLE_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
-          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
-          APPLE_SIGNING_IDENTITY: ${{ vars.MACOS_SIGNING_IDENTITY }}
-          APPLE_ID: ${{ secrets.MACOS_APPLE_ID }}
-          APPLE_PASSWORD: ${{ secrets.MACOS_APP_SPECIFIC_PASSWORD }}
-          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          APPLE_CERTIFICATE: ${{ runner.os == 'macOS' && secrets.APPLE_CERTIFICATE || '' }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ runner.os == 'macOS' && secrets.APPLE_CERTIFICATE_PASSWORD || '' }}
+          APPLE_SIGNING_IDENTITY: ${{ runner.os == 'macOS' && vars.MACOS_SIGNING_IDENTITY || '' }}
+          APPLE_API_KEY: ${{ runner.os == 'macOS' && secrets.APPLE_API_KEY || '' }}
+          APPLE_API_ISSUER: ${{ runner.os == 'macOS' && secrets.APPLE_API_ISSUER || '' }}
         run: |
           if [[ "$RUNNER_OS" == macOS ]]; then
             : "${APPLE_CERTIFICATE:?Missing Developer ID certificate}" "${APPLE_CERTIFICATE_PASSWORD:?Missing Developer ID certificate password}"
-            : "${APPLE_SIGNING_IDENTITY:?Missing Developer ID signing identity}" "${APPLE_ID:?Missing Apple ID}"
-            : "${APPLE_PASSWORD:?Missing Apple notarization password}" "${APPLE_TEAM_ID:?Missing Apple Team ID}"
+            : "${APPLE_SIGNING_IDENTITY:?Missing Developer ID signing identity}" "${APPLE_API_KEY_PATH:?Missing Apple notarization key}"
           fi
           mkdir -p src-tauri/target
           node scripts/native/release.mjs desktop-config
           npm run tauri -- build --ci --target ${{ matrix.triple }} --bundles ${{ matrix.bundles }} --config src-tauri/target/release.conf.json -- --locked
+      - name: Verify notarized macOS bundle
+        if: github.ref_type == 'tag' && runner.os == 'macOS'
+        run: |
+          app="src-tauri/target/${{ matrix.triple }}/release/bundle/macos/New Generation Coding.app"
+          codesign --verify --deep --strict "$app"
+          xcrun stapler validate "$app"
       - run: node scripts/native/release.mjs stage-desktop ${{ matrix.platform }} src-tauri/target/${{ matrix.triple }}/release/bundle
+      - name: Stage Windows installer for Authenticode
+        id: windows-unsigned
+        if: github.ref_type == 'tag' && runner.os == 'Windows' && vars.SIGNPATH_ORGANIZATION_ID != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: signpath-input
+          path: native-artifacts/New-Generation-Coding-Windows-x64-setup.exe
+          if-no-files-found: error
+      - name: Sign the Windows installer with SignPath
+        if: steps.windows-unsigned.outcome == 'success'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'new-generation-coding' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
+          github-artifact-id: ${{ steps.windows-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed-windows
+      - name: Verify Authenticode and sign the final updater payload
+        if: steps.windows-unsigned.outcome == 'success'
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          $signed = @(Get-ChildItem signed-windows -Recurse -File -Filter *.exe)
+          if ($signed.Count -ne 1) { throw "Expected exactly one Authenticode installer" }
+          if ((Get-AuthenticodeSignature $signed[0].FullName).Status -ne 'Valid') { throw "Invalid Authenticode signature" }
+          $installer = 'native-artifacts/New-Generation-Coding-Windows-x64-setup.exe'
+          Copy-Item $signed[0].FullName $installer -Force
+          Remove-Item -LiteralPath "$installer.sig"
+          $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          & ./node_modules/.bin/tauri.cmd signer sign --app-version $version $installer
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path "$installer.sig")) { throw "Missing updater signature" }
       - uses: actions/upload-artifact@v4
         with:
           name: native-${{ matrix.platform }}
@@ -274,9 +326,9 @@ jobs:
           name: native-ios
       - name: Upload the IPA to App Store Connect
         env:
-          APP_STORE_KEY_ID: ${{ vars.APP_STORE_KEY_ID }}
-          APP_STORE_ISSUER_ID: ${{ vars.APP_STORE_ISSUER_ID }}
-          APP_STORE_PRIVATE_KEY: ${{ secrets.APP_STORE_PRIVATE_KEY }}
+          APP_STORE_KEY_ID: ${{ secrets.APPLE_API_KEY }}
+          APP_STORE_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER }}
+          APP_STORE_PRIVATE_KEY: ${{ secrets.APPLE_API_KEY_P8 }}
         run: |
           : "${APP_STORE_KEY_ID:?Missing App Store key ID}" "${APP_STORE_ISSUER_ID:?Missing App Store issuer ID}" "${APP_STORE_PRIVATE_KEY:?Missing App Store key}"
           umask 077

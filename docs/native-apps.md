@@ -9,7 +9,7 @@ The Tauri 2 apps reuse the static Astro course on macOS, Windows, Linux, iOS, an
 | Platform | Release output | Update path |
 | --- | --- | --- |
 | macOS 12+ | Notarized DMGs for Apple silicon and Intel | Settings → App updates downloads and verifies a release before restarting. |
-| Windows x64 | NSIS installer with a Tauri update signature | Settings → App updates. Windows may show a SmartScreen warning for an installer that lacks Authenticode. |
+| Windows x64 | NSIS installer with a Tauri update signature and optional SignPath Authenticode | Settings → App updates. Windows may show a SmartScreen warning for an installer that lacks Authenticode. |
 | Linux x64 | AppImage and Debian package | Use Settings → App updates in the AppImage. For the Debian package, download and install the newer package. |
 | Android 7+ | Signed universal APK and Play AAB | Play installs updates for store users. APK users install the next APK signed with the same key. |
 | iOS 14+ | Signed App Store Connect IPA | Install and update through TestFlight or the App Store. The IPA is an upload artifact for Apple distribution. |
@@ -23,11 +23,14 @@ Configure the following in the course repository’s Actions settings. Keep the 
 | Scope | Actions variables | Actions secrets |
 | --- | --- | --- |
 | Desktop updater | `TAURI_UPDATER_PUBLIC_KEY` (contents of the Tauri `.key.pub` file) | `TAURI_SIGNING_PRIVATE_KEY` (contents of the private key file), `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` if set |
-| macOS | `MACOS_SIGNING_IDENTITY`, `APPLE_TEAM_ID` | `MACOS_CERTIFICATE` (base64 Developer ID Application PKCS#12), `MACOS_CERTIFICATE_PASSWORD`, `MACOS_APPLE_ID`, `MACOS_APP_SPECIFIC_PASSWORD` |
+| macOS Developer ID | `MACOS_SIGNING_IDENTITY` | `APPLE_CERTIFICATE` (base64 Developer ID Application PKCS#12), `APPLE_CERTIFICATE_PASSWORD` |
+| Apple notarization and TestFlight | `PUBLISH_TESTFLIGHT=true` to opt in to upload | `APPLE_API_KEY` (key ID), `APPLE_API_ISSUER`, `APPLE_API_KEY_P8` (App Store Connect private key contents) |
+| Windows Authenticode | `SIGNPATH_ORGANIZATION_ID`, optional `SIGNPATH_PROJECT_SLUG` and `SIGNPATH_POLICY_SLUG` | `SIGNPATH_API_TOKEN` |
 | Android | | `ANDROID_KEYSTORE` (base64), `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `ANDROID_STORE_PASSWORD` |
 | iOS | `APPLE_TEAM_ID` | `IOS_CERTIFICATE` (base64 Apple Distribution PKCS#12), `IOS_CERTIFICATE_PASSWORD`, `IOS_MOBILE_PROVISION` (base64 App Store profile for `com.keyvanarasteh.newgenerationcoding`) |
 | Play internal testing upload | `PUBLISH_GOOGLE_PLAY=true` | `GOOGLE_PLAY_SERVICE_ACCOUNT` (service account JSON with release access) |
-| TestFlight upload | `PUBLISH_TESTFLIGHT=true`, `APP_STORE_KEY_ID`, `APP_STORE_ISSUER_ID` | `APP_STORE_PRIVATE_KEY` (App Store Connect `.p8` contents) |
+
+Use a dedicated Tauri updater key pair and a distribution profile assigned to the course bundle ID. Configure a course-specific SignPath project before enabling Authenticode. The workflow verifies that signature and creates the Tauri signature after Authenticode modifies the installer. Use an App Store Connect API key with access to the course record and the required upload permissions.
 
 Create the store records using the bundle identifier before enabling uploads. Play may require the first bundle to be uploaded in the console and requires Play App Signing. A Play install and a sideloaded APK may use different certificate chains. Keep each installation on the channel where it started. CI uploads to Play internal testing and App Store Connect when enabled. Promote builds and manage tester groups, store review, and production rollout in the respective consoles. [Tauri updater](https://v2.tauri.app/plugin/updater/) · [Android signing](https://v2.tauri.app/distribute/sign/android/) · [iOS signing](https://v2.tauri.app/distribute/sign/ios/)
 
