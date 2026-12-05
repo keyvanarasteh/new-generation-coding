@@ -72,3 +72,14 @@ gh workflow run testflight.yml --ref native-v0.1.4 -f platform=macos -f operatio
 ```
 
 A release tag must contain the macOS publisher. Recover with **Re-run failed jobs**; re-running every job of an already published release skips store delivery. If a run fails after the package was attached, re-running the job reuses that package. Apple build numbers come from the Native apps run number.
+
+## App Store screenshots
+
+The [App Store screenshots workflow](../.github/workflows/app-store-screenshots.yml) builds the app with the `capture` feature and records the curriculum, a traced flowchart, a loop-debugging activity, the micro-exams, and Persian navigation on Mac, iPhone, and iPad. Release builds never enable that feature. Screens are defined in [`scripts/screenshots/screens.json`](../scripts/screenshots/screens.json).
+
+```sh
+gh workflow run app-store-screenshots.yml --ref main
+scripts/screenshots/fetch.sh RUN_ID
+```
+
+`fetch.sh` writes the PNGs and `manifest.json` to the Git-ignored `.astro/app-store-screenshots/`. Review every image before uploading it to App Store Connect.

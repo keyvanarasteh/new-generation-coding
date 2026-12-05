@@ -1,0 +1,64 @@
+name: App Store screenshots
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/screenshots/**'
+      - 'src-tauri/src/capture.rs'
+      - 'src-tauri/src/lib.rs'
+      - 'src-tauri/Cargo.toml'
+      - '.github/workflows/app-store-screenshots.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ios, macos]
+    runs-on: macos-15
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: rustup toolchain install stable --profile minimal
+      - run: npm ci
+      - name: Select Xcode 26
+        run: |
+          xcode=$(find /Applications -maxdepth 1 -name 'Xcode_26*.app' ! -iname '*beta*' -print | sort -V | tail -n 1)
+          test -n "$xcode"
+          sudo xcode-select --switch "$xcode/Contents/Developer"
+      - name: Capture the iPhone and iPad screens
+        if: matrix.platform == 'ios'
+        run: |
+          rustup target add aarch64-apple-ios-sim --toolchain stable
+          command -v xcodegen || brew install xcodegen
+          npm run tauri -- ios init --ci
+          npm run tauri -- icon public/favicon.svg
+          node scripts/native/ios-icons.mjs
+          npm run tauri -- ios build --ci --debug --target aarch64-sim --no-sign --features capture
+          app=$(find src-tauri/gen/apple -type d -name '*.app' -path '*arm64-sim*' -print -quit)
+          if [[ -z "$app" ]]; then
+            app=$(find src-tauri/gen/apple -type d -name '*.app' ! -path '*.xcarchive/*' -print -quit)
+          fi
+          test -n "$app"
+          scripts/screenshots/capture-ios.sh "$app" screenshots
+      - name: Capture the Mac screens
+        if: matrix.platform == 'macos'
+        run: |
+          npm run tauri -- icon public/favicon.svg
+          npm run tauri -- build --ci --bundles app --features capture -- --locked
+          scripts/screenshots/capture-macos.sh "src-tauri/target/release/bundle/macos/New Generation Coding.app" screenshots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-store-screenshots-${{ matrix.platform }}
+          path: screenshots/
+          if-no-files-found: error
