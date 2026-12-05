@@ -33,7 +33,7 @@ permissions:
 
 concurrency:
   group: testflight-${{ inputs.release_tag || github.ref_name }}
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   testflight:
@@ -59,7 +59,7 @@ jobs:
           [[ "$GITHUB_REF_NAME" =~ $pattern && "$RELEASE_TAG" =~ $pattern ]]
           commit=$(git rev-parse "refs/tags/${RELEASE_TAG}^{commit}")
           git merge-base --is-ancestor HEAD origin/main
-          git merge-base --is-ancestor "$commit" origin/main
+          git merge-base --is-ancestor "$commit" HEAD
           version=$(git show "${commit}:src-tauri/tauri.conf.json" | jq -er .version)
           test "$RELEASE_TAG" = "native-v$version"
       - name: Select stable Xcode
@@ -84,7 +84,7 @@ jobs:
           TESTFLIGHT_APP_ID: ${{ vars.TESTFLIGHT_APP_ID }}
           TESTFLIGHT_GROUPS: ${{ inputs.groups || vars.TESTFLIGHT_GROUPS }}
           TESTFLIGHT_NOTES_JSON: ${{ vars.TESTFLIGHT_NOTES_JSON }}
-          TESTFLIGHT_SUBMIT_EXTERNAL_REVIEW: ${{ inputs.external_review || vars.TESTFLIGHT_SUBMIT_EXTERNAL_REVIEW == 'true' }}
+          TESTFLIGHT_SUBMIT_EXTERNAL_REVIEW: ${{ (inputs.operation && inputs.external_review) || (!inputs.operation && vars.TESTFLIGHT_SUBMIT_EXTERNAL_REVIEW == 'true') }}
         run: |
           args=(--version "${RELEASE_TAG#native-v}" --report testflight-report.json)
           if [[ -n "$BUILD_NUMBER" ]]; then args+=(--build "$BUILD_NUMBER"); fi

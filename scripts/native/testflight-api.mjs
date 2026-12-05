@@ -116,6 +116,7 @@ export function selectGroups(groups, names, externalReview) {
       throw new Error(`Expected one TestFlight group matching "${name}".`);
     }
   }
+  if (!selected.length) throw new Error('No internal TestFlight groups exist. Create one or select a named group.');
   if (!externalReview && selected.some((group) => !group.attributes.isInternalGroup)) {
     throw new Error('External groups require TESTFLIGHT_SUBMIT_EXTERNAL_REVIEW=true.');
   }
@@ -186,6 +187,20 @@ export async function distributeBuild(client, build, groups, notes) {
   if (external && build.attributes.buildAudienceType === 'INTERNAL_ONLY') {
     throw new Error('Apple marked this build as internal-only.');
   }
+  const submissionRoute = `/v1/builds/${identifier(build.id)}/betaAppReviewSubmission`;
+  const submission = async () => (await client.request(submissionRoute).catch((error) => {
+    if (error.status !== 404) throw error;
+    return null;
+  }))?.data;
+  const reviewState = (review, fallback) => {
+    const state = review.attributes?.betaReviewState ?? fallback;
+    if (['REJECTED', 'EXPIRED'].includes(state)) {
+      throw new Error(`Beta App Review is ${state}. Check the build in App Store Connect.`);
+    }
+    return state;
+  };
+  const existingReview = external ? await submission() : null;
+  const result = { added: [], automatic: [], alreadyAssigned: [], review: existingReview ? reviewState(existingReview, 'already submitted') : null };
   if (groups.length || Object.keys(notes).length) {
     const details = await betaDetails(client, build);
     if (Object.values(details ?? {}).includes('MISSING_EXPORT_COMPLIANCE')) {
@@ -193,7 +208,6 @@ export async function distributeBuild(client, build, groups, notes) {
     }
     await setNotes(client, build, notes);
   }
-  const result = { added: [], automatic: [], alreadyAssigned: [], review: null };
   for (const group of groups) {
     const { name, isInternalGroup, hasAccessToAllBuilds } = group.attributes;
     if (isInternalGroup && hasAccessToAllBuilds) {
@@ -217,30 +231,20 @@ export async function distributeBuild(client, build, groups, notes) {
     }
   }
 
-  if (external) {
-    const route = `/v1/builds/${identifier(build.id)}/betaAppReviewSubmission`;
-    const submission = async () => (await client.request(route).catch((error) => {
-      if (error.status !== 404) throw error;
-      return null;
-    }))?.data;
-    const previous = await submission();
-    if (previous) {
-      result.review = previous.attributes?.betaReviewState ?? 'already submitted';
-    } else {
-      try {
-        const created = await client.request('/v1/betaAppReviewSubmissions', {
-          method: 'POST', data: { type: 'betaAppReviewSubmissions',
-            relationships: { build: { data: { type: 'builds', id: build.id } } } },
-        });
-        result.review = created?.data?.attributes?.betaReviewState ?? 'submitted';
-      } catch (error) {
-        if (error.status !== 409 || !(await submission())) throw error;
-        result.review = 'already submitted';
-      }
+  if (external && !existingReview) {
+    let review;
+    try {
+      const created = await client.request('/v1/betaAppReviewSubmissions', {
+        method: 'POST', data: { type: 'betaAppReviewSubmissions',
+          relationships: { build: { data: { type: 'builds', id: build.id } } } },
+      });
+      result.review = reviewState(created?.data ?? {}, 'submitted');
+    } catch (error) {
+      if (error.status !== 409) throw error;
+      review = await submission();
+      if (!review) throw error;
+      result.review = reviewState(review, 'already submitted');
     }
-  }
-  if (['REJECTED', 'EXPIRED'].includes(result.review)) {
-    throw new Error(`Beta App Review is ${result.review}. Check the build in App Store Connect.`);
   }
   return result;
 }

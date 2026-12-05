@@ -13,13 +13,13 @@ Keep the Apple credentials in the protected `native-release` environment. The si
 | Optional environment variable `TESTFLIGHT_APP_ID` | Confirms the numeric App Store Connect app ID. The publisher always checks the bundle ID from Tauri configuration. |
 | Optional environment variable `TESTFLIGHT_GROUPS` | Comma-separated tester-group names. The default selects internal groups. |
 | Optional environment variable `TESTFLIGHT_NOTES_JSON` | Maps App Store Connect locale codes to What to Test notes. An English note with the specific GitHub release link is used by default. Existing nonempty notes are preserved. |
-| Optional environment variable `TESTFLIGHT_SUBMIT_EXTERNAL_REVIEW=true` | Allows Beta App Review for explicitly named external groups. A manual dispatch also offers an external-review option. |
+| Optional environment variable `TESTFLIGHT_SUBMIT_EXTERNAL_REVIEW=true` | Allows the automated release to submit explicitly named external groups for Beta App Review. A manual dispatch always uses its own external-review checkbox. |
 
 Internal groups with access to all builds receive the build through Apple. The workflow assigns the remaining selected groups after Apple reports the build valid. Use a credential with permission for the intended Apple action. A Developer-role credential supports binary uploads. Tester-group assignment and external Beta App Review can require an App Manager or administrator. Export-compliance questions remain in App Store Connect. [Apple upload roles](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/) · [Tester-group roles](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-testers-to-builds)
 
 ## Run or recover a release
 
-Dispatch **TestFlight distribution** in GitHub Actions with a protected native tag that contains the workflow. The **Target native release tag** input can select an earlier release from the same repository. For example, once the workflow is released in `native-v0.1.2`:
+Dispatch **TestFlight distribution** in GitHub Actions with a protected native tag that contains the workflow. The **Target native release tag** input can select an earlier release from the same repository. Operations for a release queue behind each other. For example, once the workflow is released in `native-v0.1.2`:
 
 ```sh
 gh workflow run testflight.yml --ref native-v0.1.2 -f operation=status

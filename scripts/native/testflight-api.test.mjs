@@ -59,6 +59,7 @@ test('external groups require an explicit selection and review opt-in', () => {
   const internal = group('Internal', true);
   const external = group('External', false);
   assert.deepEqual(selectGroups([external, internal], [], true), [internal]);
+  assert.throws(() => selectGroups([external], [], true), /No internal TestFlight groups/);
   assert.throws(() => selectGroups([external, internal], ['External'], false), /require TESTFLIGHT_SUBMIT_EXTERNAL_REVIEW/);
   assert.throws(() => selectGroups([external, internal], ['typo'], true), /Expected one/);
   assert.deepEqual(selectGroups([external, internal], ['external'], true), [external]);
@@ -67,12 +68,15 @@ test('external groups require an explicit selection and review opt-in', () => {
 test('handoff preserves notes, skips assigned groups, and can be retried without duplicate writes', async () => {
   const writes = [];
   const notes = [{ id: 'note', attributes: { locale: 'en-US', whatsNew: 'Existing notes' } }];
-  const assignments = new Set(['Manual']);
+  const assignments = new Map([['Manual', new Set(['build'])], ['External', new Set(['other-build'])]]);
   let review;
   const client = {
     list: async (route, query) => {
       if (route.endsWith('/betaBuildLocalizations')) return notes;
-      if (route === '/v1/builds') return assignments.has(query['filter[betaGroups]']) ? [build()] : [];
+      if (route === '/v1/builds') {
+        assert.equal(query['filter[id]'], build().id);
+        return assignments.get(query['filter[betaGroups]'])?.has(query['filter[id]']) ? [build()] : [];
+      }
       throw new Error(`Unexpected list ${route}`);
     },
     request: async (route, options) => {
@@ -83,7 +87,9 @@ test('handoff preserves notes, skips assigned groups, and can be retried without
       if (route === '/v1/betaBuildLocalizations') {
         notes.push({ id: 'tr-note', attributes: options.data.attributes });
       } else if (route.endsWith('/relationships/builds')) {
-        assignments.add('External');
+        assert.deepEqual(options.data, [{ type: 'builds', id: build().id }]);
+        const groupId = route.split('/')[3];
+        assignments.get(groupId).add(options.data[0].id);
       } else if (route === '/v1/betaAppReviewSubmissions') {
         review = { attributes: { betaReviewState: 'WAITING_FOR_REVIEW' } };
         return { data: review };
@@ -105,6 +111,19 @@ test('handoff preserves notes, skips assigned groups, and can be retried without
   const second = await distributeBuild(client, build(), groups, translations);
   assert.deepEqual(second.alreadyAssigned, ['Manual', 'External']);
   assert.equal(writes.length, 3);
+});
+
+test('an existing rejected or expired external review stops the handoff before any write', async () => {
+  for (const betaReviewState of ['REJECTED', 'EXPIRED']) {
+    const client = {
+      request: async (route, options) => {
+        assert.equal(route, '/v1/builds/build/betaAppReviewSubmission');
+        assert.equal(options, undefined);
+        return { data: { attributes: { betaReviewState } } };
+      },
+    };
+    await assert.rejects(distributeBuild(client, build(), [group('External', false)], {}), new RegExp(betaReviewState));
+  }
 });
 
 test('export-compliance problems stop the handoff before a mutation', async () => {
