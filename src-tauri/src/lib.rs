@@ -1,5 +1,7 @@
 #[cfg(target_os = "android")]
 mod apk_updates;
+#[cfg(feature = "capture")]
+mod capture;
 mod course_cache;
 mod native_analytics;
 mod signed_updates;
@@ -62,6 +64,9 @@ pub fn run() {
                 })
                 .build(),
         );
+
+    #[cfg(feature = "capture")]
+    let builder = builder.plugin(capture::plugin());
 
     #[cfg(target_os = "android")]
     let builder = builder

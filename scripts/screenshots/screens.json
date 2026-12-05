@@ -1,0 +1,9 @@
+[
+  { "id": "01-curriculum", "locale": "en", "path": "/", "scrollTo": "#curriculum", "clicks": [] },
+  { "id": "02-flowchart-trace", "locale": "en", "path": "/learn/first-decision/", "scrollTo": "#flowchart",
+    "clicks": ["[data-trace-next]", "[data-trace-next]", "[data-trace-next]"] },
+  { "id": "03-loop-debugging", "locale": "en", "path": "/learn/diagnose-off-by-one-loop-error/", "scrollTo": "[data-activity]",
+    "clicks": ["[data-activity] [data-next-step]", "[data-activity] [data-next-step]"] },
+  { "id": "04-micro-exam", "locale": "en", "path": "/micro-exams/", "scrollTo": ".exam-module", "clicks": [] },
+  { "id": "05-persian-course", "locale": "fa", "path": "/fa/", "scrollTo": null, "clicks": [] }
+]
