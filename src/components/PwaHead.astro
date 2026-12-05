@@ -73,7 +73,7 @@ const themeKey = `ngc-color-mode:${base}/`;
     });
   }, { once: true });
 </script>
-{import.meta.env.PROD && (
+{import.meta.env.PROD && import.meta.env.PUBLIC_NATIVE_APP !== '1' && (
   <>
     <link rel="icon" href={`${base}/favicon.ico`} sizes="16x16 32x32 48x48" />
     {faviconSizes.map((size) => (

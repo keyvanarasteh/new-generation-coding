@@ -55,6 +55,10 @@ Each guide teaches one skill through a scenario, a prediction, a worked example,
 - Install the course from **Install and offline access** in the footer. Once the site reports that the lessons are ready, the three curricula, activities, exams, and downloadable fixture files are available offline.
 - Choose System, Light, or Dark in **Settings → Appearance**. Persian uses right-to-left layout and self-hosted Vazirmatn.
 
+## Native apps
+
+Use the same course offline on macOS, Windows, Linux, iOS, and Android. [App releases](https://github.com/keyvanarasteh/new-generation-coding/releases) · [Build, signing, and update guide](docs/native-apps.md)
+
 ## Run locally
 
 Requires Node.js 22.23.4 or later and npm 9.6.5 or later.

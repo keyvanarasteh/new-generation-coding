@@ -7,3 +7,9 @@ playwright-report/
 test-results/
 __pycache__/
 /plan/
+/dist-native/
+/src-tauri/target/
+/src-tauri/gen/
+/src-tauri/icons/
+/native-artifacts/
+/release-assets/

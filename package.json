@@ -12,13 +12,20 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "playwright test",
-    "test:examples": "node scripts/check-booking-demo.mjs && node --test examples/booking/booking.test.mjs examples/expanded/contracts.test.mjs && python3 examples/expanded/contracts.py && python3 examples/booking/booking.py && go run examples/booking/booking.go && go run examples/expanded/contracts.go examples/expanded/cases.json"
+    "test:examples": "node scripts/check-booking-demo.mjs && node --test examples/booking/booking.test.mjs examples/expanded/contracts.test.mjs && python3 examples/expanded/contracts.py && python3 examples/booking/booking.py && go run examples/booking/booking.go && go run examples/expanded/contracts.go examples/expanded/cases.json",
+    "tauri": "tauri",
+    "build:native": "node scripts/native/frontend.mjs"
   },
   "dependencies": {
+    "@tauri-apps/api": "2.13.0",
+    "@tauri-apps/plugin-http": "2.10.0",
+    "@tauri-apps/plugin-process": "2.4.0",
+    "@tauri-apps/plugin-updater": "2.14.1",
     "astro": "7.4.14"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0",
+    "@tauri-apps/cli": "2.13.0",
     "sharp": "0.35.6"
   }
 }

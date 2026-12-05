@@ -7,6 +7,7 @@ const basePath = `/${siteBase.replace(/^\/+|\/+$/g, '')}`.replace(/\/$/, '') + '
 
 export default defineConfig({
   testDir: './tests',
+  testIgnore: 'native.spec.ts',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   use: {

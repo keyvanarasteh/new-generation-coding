@@ -1,0 +1,15 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "course",
+  "description": "Allow the two existing course support endpoints from the bundled course window.",
+  "windows": ["main"],
+  "permissions": [
+    {
+      "identifier": "http:default",
+      "allow": [
+        { "url": "https://qrofessor.com/api/public-feedback" },
+        { "url": "https://qrofessor.com/api/telemetry/ingest" }
+      ]
+    }
+  ]
+}

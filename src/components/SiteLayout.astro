@@ -8,6 +8,7 @@ import PwaControls from './PwaControls.astro';
 import PwaHead from './PwaHead.astro';
 import Icon from './Icon.astro';
 import SiteNavigation from './SiteNavigation.astro';
+import NativeUpdateNotice from './NativeUpdateNotice.astro';
 import AnalyticsConsent from './AnalyticsConsent.astro';
 import { supportCopy } from '../support/copy';
 
@@ -27,6 +28,7 @@ const localePath = (language: Locale) => `${homePath(language)}${path}`;
 const languages = Object.keys(locales) as Locale[];
 const localizedUrl = (language: Locale) =>
   Astro.site ? new URL(localePath(language), Astro.site).href : localePath(language);
+const native = import.meta.env.PUBLIC_NATIVE_APP === '1';
 const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? localizedUrl(locale) : undefined;
 ---
 <!doctype html>
@@ -67,7 +69,7 @@ const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? local
           </nav>
         </div>
       </div>
-      {import.meta.env.PROD && <PwaStatus locale={locale} />}
+      {native ? <NativeUpdateNotice locale={locale} home={homePath(locale)} /> : import.meta.env.PROD && <PwaStatus locale={locale} />}
     </header>
 
     <MobileNavigation locale={locale} home={homePath(locale)} path={path} />
@@ -87,7 +89,7 @@ const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? local
         <a href={`${homePath(locale)}settings/`}><Icon name="settings" />{support.settings}</a>
         <a href={`${homePath(locale)}legal/`}><Icon name="file" />{support.legal}</a>
       </nav>
-      {import.meta.env.PROD && <PwaControls locale={locale} base={base} />}
+      {!native && import.meta.env.PROD && <PwaControls locale={locale} base={base} />}
     </footer>
     <script>
       if ('ResizeObserver' in window) {

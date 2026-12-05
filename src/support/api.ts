@@ -8,7 +8,11 @@ export async function submitToCore(endpoint: '/public-feedback' | '/telemetry/in
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12_000);
   try {
-    const response = await fetch(coreApi + endpoint, {
+    const native = import.meta.env.PUBLIC_NATIVE_APP === '1';
+    const request = native
+      ? (await import('@tauri-apps/plugin-http')).fetch
+      : fetch;
+    const response = await request(coreApi + endpoint, {
       method: 'POST',
       credentials: 'omit',
       redirect: 'error',
@@ -17,6 +21,7 @@ export async function submitToCore(endpoint: '/public-feedback' | '/telemetry/in
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
       signal: controller.signal,
+      ...(native ? { maxRedirections: 0, connectTimeout: 12_000 } : {}),
     });
     if (response.status === 429) return 'limited';
     if (!response.ok) return 'failed';

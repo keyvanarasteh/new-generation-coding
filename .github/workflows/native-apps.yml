@@ -1,0 +1,271 @@
+name: Native apps
+
+on:
+  pull_request:
+    paths-ignore: ['**/*.md', 'docs/**']
+  push:
+    branches: [main]
+    tags: ['native-v*']
+    paths-ignore: ['**/*.md', 'docs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+jobs:
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node scripts/native/release.mjs version
+      - run: npm run build:native
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --config playwright.native.config.mjs
+
+  desktop:
+    needs: frontend
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            triple: aarch64-apple-darwin
+            platform: darwin-aarch64
+            bundles: app,dmg
+          - runner: macos-15-intel
+            triple: x86_64-apple-darwin
+            platform: darwin-x86_64
+            bundles: app,dmg
+          - runner: windows-2025
+            triple: x86_64-pc-windows-msvc
+            platform: windows-x86_64
+            bundles: nsis
+          - runner: ubuntu-22.04
+            triple: x86_64-unknown-linux-gnu
+            platform: linux-x86_64
+            bundles: appimage,deb
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: rustup toolchain install stable --profile minimal
+      - run: rustup target add ${{ matrix.triple }} --toolchain stable
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev rpm
+      - run: npm ci
+      - run: npm run tauri -- icon public/favicon.svg
+      - name: Build test installers
+        if: github.ref_type != 'tag'
+        run: npm run tauri -- build --ci --target ${{ matrix.triple }} --bundles ${{ matrix.bundles }} -- --locked
+      - name: Build and sign release installers
+        if: github.ref_type == 'tag'
+        shell: bash
+        env:
+          TAURI_UPDATER_PUBLIC_KEY: ${{ vars.TAURI_UPDATER_PUBLIC_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          APPLE_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ vars.MACOS_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.MACOS_APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.MACOS_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            : "${APPLE_CERTIFICATE:?Missing Developer ID certificate}" "${APPLE_CERTIFICATE_PASSWORD:?Missing Developer ID certificate password}"
+            : "${APPLE_SIGNING_IDENTITY:?Missing Developer ID signing identity}" "${APPLE_ID:?Missing Apple ID}"
+            : "${APPLE_PASSWORD:?Missing Apple notarization password}" "${APPLE_TEAM_ID:?Missing Apple Team ID}"
+          fi
+          mkdir -p src-tauri/target
+          node scripts/native/release.mjs desktop-config
+          npm run tauri -- build --ci --target ${{ matrix.triple }} --bundles ${{ matrix.bundles }} --config src-tauri/target/release.conf.json -- --locked
+      - run: node scripts/native/release.mjs stage-desktop ${{ matrix.platform }} src-tauri/target/${{ matrix.triple }}/release/bundle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-${{ matrix.platform }}
+          path: native-artifacts/
+          if-no-files-found: error
+
+  android:
+    needs: frontend
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: rustup toolchain install stable --profile minimal
+      - run: rustup target add aarch64-linux-android x86_64-linux-android armv7-linux-androideabi i686-linux-android --toolchain stable
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libssl-dev
+          echo "NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
+          sdkmanager 'ndk;28.2.13676358'
+      - run: npm ci
+      - run: npm run tauri -- android init --ci
+      - name: Install the platform required by the pinned Tauri template
+        run: |
+          sdk=$(sed -nE 's/^[[:space:]]*compileSdk = ([0-9]+).*$/\1/p' src-tauri/gen/android/app/build.gradle.kts)
+          test -n "$sdk"
+          sdkmanager "platforms;android-$sdk"
+      - run: npm run tauri -- icon public/favicon.svg
+      - if: github.ref_type != 'tag'
+        run: npm run tauri -- android build --ci --debug --apk --target x86_64
+      - name: Build a signed APK and Play bundle
+        if: github.ref_type == 'tag'
+        env:
+          ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+        run: |
+          node scripts/native/android-signing.mjs
+          npm run tauri -- android build --ci --apk --aab
+      - run: node scripts/native/release.mjs stage-android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-android
+          path: native-artifacts/
+          if-no-files-found: error
+
+  ios:
+    needs: frontend
+    runs-on: macos-15
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: rustup toolchain install stable --profile minimal
+      - run: rustup target add aarch64-apple-ios aarch64-apple-ios-sim --toolchain stable
+      - name: Select Xcode 26
+        run: |
+          xcode=$(find /Applications -maxdepth 1 -name 'Xcode_26*.app' -print | sort -V | tail -n 1)
+          test -n "$xcode"
+          sudo xcode-select --switch "$xcode/Contents/Developer"
+      - run: |
+          command -v xcodegen || brew install xcodegen
+          npm ci
+          npm run tauri -- ios init --ci
+          npm run tauri -- icon public/favicon.svg
+      - name: Build an Apple silicon simulator app
+        if: github.ref_type != 'tag'
+        run: |
+          npm run tauri -- ios build --ci --debug --target aarch64-sim --no-sign
+          app=$(find src-tauri/gen/apple -type d -name '*.app' -path '*/arm64-sim/*' -print -quit)
+          if [[ -z "$app" ]]; then
+            app=$(find src-tauri/gen/apple -type d -name '*.app' ! -path '*.xcarchive/*' -print -quit)
+          fi
+          test -n "$app"
+          mkdir -p native-artifacts
+          ditto -c -k --keepParent "$app" native-artifacts/New-Generation-Coding-iOS-Simulator.zip
+      - name: Build a signed App Store IPA
+        if: github.ref_type == 'tag'
+        env:
+          IOS_CERTIFICATE: ${{ secrets.IOS_CERTIFICATE }}
+          IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+          IOS_MOBILE_PROVISION: ${{ secrets.IOS_MOBILE_PROVISION }}
+          APPLE_DEVELOPMENT_TEAM: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          : "${IOS_CERTIFICATE:?Missing iOS distribution certificate}" "${IOS_CERTIFICATE_PASSWORD:?Missing certificate password}"
+          : "${IOS_MOBILE_PROVISION:?Missing App Store provisioning profile}" "${APPLE_DEVELOPMENT_TEAM:?Missing Apple team ID}"
+          npm run tauri -- ios build --ci --target aarch64 --export-method app-store-connect
+          node scripts/native/release.mjs stage-ios
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-ios
+          path: native-artifacts/
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [desktop, android, ios]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: native-*
+          path: release-assets
+          merge-multiple: true
+      - run: node scripts/native/release.mjs manifest unused release-assets
+      - name: Publish a complete release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft); then
+            [[ "$draft" == true ]] || exit 0
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --draft --generate-notes --title "New Generation Coding ${GITHUB_REF_NAME#native-v}"
+          fi
+          gh release upload "$GITHUB_REF_NAME" release-assets/* --clobber
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest
+
+  google-play:
+    if: vars.PUBLISH_GOOGLE_PLAY == 'true'
+    needs: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-android
+      - uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
+          packageName: com.keyvanarasteh.newgenerationcoding
+          releaseFiles: New-Generation-Coding-Android.aab
+          tracks: internal
+          status: completed
+
+  testflight:
+    if: vars.PUBLISH_TESTFLIGHT == 'true'
+    needs: release
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-ios
+      - name: Upload the IPA to App Store Connect
+        env:
+          APP_STORE_KEY_ID: ${{ vars.APP_STORE_KEY_ID }}
+          APP_STORE_ISSUER_ID: ${{ vars.APP_STORE_ISSUER_ID }}
+          APP_STORE_PRIVATE_KEY: ${{ secrets.APP_STORE_PRIVATE_KEY }}
+        run: |
+          : "${APP_STORE_KEY_ID:?Missing App Store key ID}" "${APP_STORE_ISSUER_ID:?Missing App Store issuer ID}" "${APP_STORE_PRIVATE_KEY:?Missing App Store key}"
+          umask 077
+          mkdir -p "$RUNNER_TEMP/private_keys"
+          export API_PRIVATE_KEYS_DIR="$RUNNER_TEMP/private_keys"
+          printf '%s\n' "$APP_STORE_PRIVATE_KEY" > "$API_PRIVATE_KEYS_DIR/AuthKey_$APP_STORE_KEY_ID.p8"
+          xcrun altool --upload-app --type ios --file New-Generation-Coding-iOS.ipa --apiKey "$APP_STORE_KEY_ID" --apiIssuer "$APP_STORE_ISSUER_ID"
