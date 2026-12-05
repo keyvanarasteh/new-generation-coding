@@ -1,5 +1,6 @@
 ---
 import SiteLayout from './SiteLayout.astro';
+import Icon from './Icon.astro';
 import NativeAnalyticsSettings from './NativeAnalyticsSettings.astro';
 import NativeSettings from './NativeSettings.astro';
 import AnalyticsConsent from './AnalyticsConsent.astro';
@@ -17,67 +18,115 @@ const languages = Object.keys(locales) as Locale[];
 const languageKey = `ngc-language:${courseHome('en')}`;
 ---
 <SiteLayout locale={locale} path="settings/" title={copy.settings} description={copy.settingsIntro}>
-  <main id="main" class="frame support-page" tabindex="-1">
-    <header>
+  <main id="main" class="frame support-page settings-page" tabindex="-1">
+    <header class="page-header">
       <h1>{copy.settings}</h1>
-      <p class="lead">{copy.settingsIntro}</p>
     </header>
-    <section class="support-card appearance-choice" data-language-choice data-storage-key={languageKey} aria-labelledby="language-title">
-      <h2 id="language-title">{copy.language}</h2>
-      <label for="course-language" data-language-control hidden>{copy.courseLanguage}</label>
-      <select id="course-language" data-language-control hidden>
-        <option value="system">{copy.deviceLanguage}</option>
-        {languages.map((language) => (
-          <option value={language} lang={language} dir={locales[language].direction}>{locales[language].label}</option>
-        ))}
-      </select>
-      <nav class="language-links" aria-labelledby="language-title" data-language-links>
-        {languages.map((language) => (
-          <a href={`${courseHome(language)}settings/`} lang={language} dir={locales[language].direction} hreflang={language}
-            data-language={language} aria-current={language === locale ? 'page' : undefined}>
-            {locales[language].label}
-          </a>
-        ))}
-      </nav>
-      <p class="support-note">{copy.languageNote}</p>
-    </section>
-    <section class="support-card appearance-choice" data-appearance-choice aria-labelledby="appearance-title" hidden>
-      <h2 id="appearance-title">{copy.appearance}</h2>
-      <label for="color-mode">{copy.colorMode}</label>
-      <select id="color-mode">
-        <option value="system">{copy.modes.system}</option>
-        <option value="light">{copy.modes.light}</option>
-        <option value="dark">{copy.modes.dark}</option>
-      </select>
-      <p role="status" hidden>{copy.appearanceStorageUnavailable}</p>
-    </section>
-    <section class="support-card" aria-labelledby="diagnostic-title">
-      <h2 id="diagnostic-title">{copy.reports}</h2>
-      <p>{copy.purpose}</p>
-      <p class="support-note">{copy.scope}</p>
-      <div class="support-setting" data-diagnostic-settings hidden>
-        <label class="support-check">
-          <input type="checkbox" data-diagnostic-choice />
-          {copy.capture}
-        </label>
-        <p data-storage-blocked role="status" hidden>{copy.storageUnavailable}</p>
-        <p data-diagnostic-empty>{copy.none}</p>
-        <div data-diagnostic-report hidden>
-          <details>
-            <summary>{copy.preview}</summary>
-            <pre dir="ltr" tabindex="0"></pre>
-          </details>
-          <div class="support-actions">
-            <button type="button" data-send-report>{copy.sendReport}</button>
-            <button type="button" class="secondary-button" data-clear-report>{copy.clearReport}</button>
+    <section class="settings-group" data-language-choice data-storage-key={languageKey} aria-labelledby="language-title">
+      <h2 class="settings-group-title" id="language-title">{copy.language}</h2>
+      <div class="settings-card">
+        <div class="settings-row" data-language-control hidden>
+          <div class="settings-row-copy">
+            <label class="settings-row-label" for="course-language">{copy.courseLanguage}</label>
+            <p class="settings-row-detail">{copy.languageNote}</p>
+          </div>
+          <div class="settings-row-control">
+            <select id="course-language" class="settings-select">
+              <option value="system">{copy.deviceLanguage}</option>
+              {languages.map((language) => (
+                <option value={language} lang={language} dir={locales[language].direction}>{locales[language].label}</option>
+              ))}
+            </select>
           </div>
         </div>
-        <p role="status" data-support-status data-success={copy.status.success} data-failed={copy.status.failed}
-          data-offline={copy.status.offline} data-limited={copy.status.limited}></p>
+        <nav class="language-links" aria-labelledby="language-title" data-language-links>
+          {languages.map((language) => (
+            <a href={`${courseHome(language)}settings/`} lang={language} dir={locales[language].direction} hreflang={language}
+              data-language={language} aria-current={language === locale ? 'page' : undefined}>
+              {locales[language].label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </section>
+    <section class="settings-group" data-appearance-choice aria-labelledby="appearance-title" hidden>
+      <h2 class="settings-group-title" id="appearance-title">{copy.appearance}</h2>
+      <div class="settings-card">
+        <div class="settings-row">
+          <div class="settings-row-copy">
+            <label class="settings-row-label" for="color-mode">{copy.colorMode}</label>
+          </div>
+          <div class="settings-row-control">
+            <select id="color-mode" class="settings-select">
+              <option value="system">{copy.modes.system}</option>
+              <option value="light">{copy.modes.light}</option>
+              <option value="dark">{copy.modes.dark}</option>
+            </select>
+          </div>
+        </div>
+        <p class="settings-status" role="status" hidden>{copy.appearanceStorageUnavailable}</p>
+      </div>
+    </section>
+    <section class="settings-group" aria-labelledby="diagnostic-title">
+      <h2 class="settings-group-title" id="diagnostic-title">{copy.reports}</h2>
+      <div class="settings-card">
+        <div class="settings-setting" data-diagnostic-settings hidden>
+          <div class="settings-row">
+            <div class="settings-row-copy">
+              <label class="settings-row-label" for="diagnostic-capture">{copy.capture}</label>
+              <p class="settings-row-detail">{copy.purpose}</p>
+              <p class="settings-row-detail">{copy.scope}</p>
+            </div>
+            <div class="settings-row-control">
+              <input id="diagnostic-capture" class="settings-switch" type="checkbox" role="switch" data-diagnostic-choice />
+            </div>
+          </div>
+          <p class="settings-status" data-storage-blocked role="status" hidden>{copy.storageUnavailable}</p>
+          <p class="settings-row-detail settings-divider-row" data-diagnostic-empty>{copy.none}</p>
+          <div class="settings-divider-row" data-diagnostic-report hidden>
+            <details class="settings-details">
+              <summary>{copy.preview}</summary>
+              <pre dir="ltr" tabindex="0"></pre>
+            </details>
+            <div class="support-actions">
+              <button type="button" data-send-report>{copy.sendReport}</button>
+              <button type="button" class="secondary-button" data-clear-report>{copy.clearReport}</button>
+            </div>
+          </div>
+          <p class="settings-status" role="status" data-support-status data-success={copy.status.success} data-failed={copy.status.failed}
+            data-offline={copy.status.offline} data-limited={copy.status.limited}></p>
+        </div>
+        <noscript>
+          <div class="settings-row">
+            <div class="settings-row-copy">
+              <p class="settings-row-detail">{copy.purpose}</p>
+              <p class="settings-row-detail">{copy.scope}</p>
+            </div>
+          </div>
+        </noscript>
       </div>
     </section>
     {import.meta.env.PUBLIC_NATIVE_APP === '1' ? <><NativeSettings locale={locale} /><NativeAnalyticsSettings locale={locale} /></> : <AnalyticsConsent locale={locale} />}
-    <a class="text-link" href={`${home}legal/privacy/`}>{copy.privacy}</a>
+    <section class="settings-group" aria-labelledby="support-links-title">
+      <h2 class="settings-group-title" id="support-links-title">{copy.navigation}</h2>
+      <div class="settings-card settings-links-card">
+        <a class="settings-link-row" href={`${home}feedback/`}>
+          <Icon name="message" />
+          <span>{copy.feedback}</span>
+          <Icon name="chevron" class="disclosure-arrow" />
+        </a>
+        <a class="settings-link-row" href={`${home}legal/`}>
+          <Icon name="file" />
+          <span>{copy.legal}</span>
+          <Icon name="chevron" class="disclosure-arrow" />
+        </a>
+        <a class="settings-link-row" href={`${home}legal/privacy/`}>
+          <Icon name="file" />
+          <span>{copy.privacy}</span>
+          <Icon name="chevron" class="disclosure-arrow" />
+        </a>
+      </div>
+    </section>
   </main>
 </SiteLayout>
 

@@ -249,9 +249,10 @@ test('the homepage offers the first unfinished lesson in the selected language',
   await expect(home.getByRole('link', { name: 'شروع یادگیری' })).toBeVisible();
 });
 
-test('phone navigation is reachable and leaves the footer and lesson anchors unobstructed', async ({ page }) => {
+test('phone navigation is reachable and leaves content and lesson anchors unobstructed', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto('fa/learn/first-decision/');
+  await expect(page.locator('footer')).toHaveCount(0);
   const bar = page.getByRole('navigation', { name: 'پیمایش اصلی' });
   const curriculum = bar.getByRole('button', { name: 'برنامهٔ درسی' });
   await expect(curriculum).toHaveAttribute('aria-expanded', 'false');
@@ -272,11 +273,13 @@ test('phone navigation is reachable and leaves the footer and lesson anchors uno
   await expect(page).toHaveURL(/fa\/settings\/$/);
   await expect(bar.getByRole('link', { name: 'تنظیمات' })).toHaveAttribute('aria-current', 'page');
   await page.keyboard.press('End');
-  await expect(page.locator('.pwa-controls summary')).toBeInViewport();
   await expect.poll(() => bar.evaluate((nav) => {
-    const footer = document.querySelector('footer')?.getBoundingClientRect();
-    return !!footer && footer.height > 0 && footer.bottom <= nav.getBoundingClientRect().top;
+    const main = document.querySelector('main')?.getBoundingClientRect();
+    return !!main && main.height > 0 && main.bottom <= nav.getBoundingClientRect().top + 1;
   })).toBe(true);
+  await page.getByRole('button', { name: 'منو', exact: true }).click();
+  await expect(page.locator('#site-menu .pwa-controls summary')).toBeInViewport();
+  await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 1024, height: 720 });
   await expect(bar).toBeHidden();
 });

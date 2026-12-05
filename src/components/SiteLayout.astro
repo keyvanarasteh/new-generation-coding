@@ -4,7 +4,6 @@ import '../styles.css';
 import CourseSplash from './CourseSplash.astro';
 import MobileNavigation from './MobileNavigation.astro';
 import PwaStatus from './PwaStatus.astro';
-import PwaControls from './PwaControls.astro';
 import PwaHead from './PwaHead.astro';
 import Icon from './Icon.astro';
 import SiteNavigation from './SiteNavigation.astro';
@@ -38,7 +37,7 @@ const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? local
 <html lang={locale} dir={direction}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover" />
     <script is:inline define:vars={{ locale, path, languagePages, languageKey }}>
       const root = document.documentElement;
       const agent = navigator.userAgent;
@@ -90,11 +89,22 @@ const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? local
           <img src={`${base}/favicon.svg`} alt="" width="32" height="32" />
           {copy.brand}
         </a>
-        <a class="header-curriculum" href={`${homePath(locale)}#curriculum`}>
-          <Icon name="book" />{copy.curriculum}
-        </a>
+        <nav class="header-nav" aria-label={support.navigation}>
+          <a class="header-curriculum" href={`${homePath(locale)}#curriculum`}>
+            <Icon name="book" />{copy.curriculum}
+          </a>
+          <a href={`${homePath(locale)}feedback/`} aria-current={path === 'feedback/' ? 'page' : undefined}>
+            <Icon name="message" />{support.feedback}
+          </a>
+          <a href={`${homePath(locale)}settings/`} aria-current={path === 'settings/' ? 'page' : undefined}>
+            <Icon name="settings" />{support.settings}
+          </a>
+          <a href={`${homePath(locale)}legal/`} aria-current={path.startsWith('legal/') ? 'page' : undefined}>
+            <Icon name="file" />{support.legal}
+          </a>
+        </nav>
         <div class="header-tools">
-          <SiteNavigation locale={locale} home={homePath(locale)} path={path} />
+          <SiteNavigation locale={locale} home={homePath(locale)} path={path} base={base} native={native} />
         </div>
       </div>
       {native ? <NativeUpdateNotice locale={locale} home={homePath(locale)} /> : import.meta.env.PROD && <PwaStatus locale={locale} />}
@@ -104,22 +114,8 @@ const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? local
     {analyticsPage && <AnalyticsConsent locale={locale} pageUrl={analyticsPage} />}
 
     <slot />
-    <footer class="frame footer">
-      <div class="footer-brand">
-        <a class="brand" href={homePath(locale)}>
-          <img src={`${base}/favicon.svg`} alt="" width="28" height="28" />
-          {copy.brand}
-        </a>
-        <small>{copy.footer}</small>
-      </div>
-      <nav class="support-nav" aria-label={support.navigation}>
-        <a href={`${homePath(locale)}feedback/`}><Icon name="message" />{support.feedback}</a>
-        <a href={`${homePath(locale)}settings/`}><Icon name="settings" />{support.settings}</a>
-        <a href={`${homePath(locale)}legal/`}><Icon name="file" />{support.legal}</a>
-      </nav>
-      {!native && import.meta.env.PROD && <PwaControls locale={locale} base={base} />}
-    </footer>
     <script>
+      document.addEventListener('gesturestart', (event) => event.preventDefault());
       if ('ResizeObserver' in window) {
         const bars = [
           [document.querySelector<HTMLElement>('.site-header'), '--header-height'],

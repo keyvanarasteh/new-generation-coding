@@ -6,19 +6,25 @@ import { courseRepository } from '../support/links';
 const { locale } = Astro.props as { locale: Locale };
 const copy = nativeCopy[locale];
 ---
-<section class="support-card" id="app-updates" data-native-settings aria-labelledby="native-update-title">
-  <h2 id="native-update-title">{copy.title}</h2>
-  <p data-native-version hidden>{copy.version} <bdi></bdi></p>
-  <p data-native-mobile hidden>{copy.mobile}</p>
-  <p data-native-unavailable hidden>{copy.unavailable}</p>
-  <div class="support-actions">
-    <button type="button" data-native-check hidden>{copy.check}</button>
-    <button type="button" data-native-install data-apk-label={copy.apkInstall} hidden>{copy.install}</button>
-    <a href={`${courseRepository}/releases`}>{copy.releases}</a>
+<section class="settings-group" id="app-updates" data-native-settings aria-labelledby="native-update-title">
+  <h2 class="settings-group-title" id="native-update-title">{copy.title}</h2>
+  <div class="settings-card">
+    <div class="settings-row settings-row-stack">
+      <div class="settings-row-copy">
+        <p class="settings-row-label" data-native-version hidden>{copy.version} <bdi></bdi></p>
+        <p class="settings-row-detail" data-native-mobile hidden>{copy.mobile}</p>
+        <p class="settings-row-detail" data-native-unavailable hidden>{copy.unavailable}</p>
+      </div>
+      <div class="support-actions">
+        <button type="button" data-native-check hidden>{copy.check}</button>
+        <button type="button" data-native-install data-apk-label={copy.apkInstall} hidden>{copy.install}</button>
+        <a class="text-link" href={`${courseRepository}/releases`}>{copy.releases}</a>
+      </div>
+      <p class="settings-status" role="status" data-native-status
+        data-checking={copy.checking} data-current={copy.current}
+        data-available={copy.available} data-installing={copy.installing} data-failed={copy.failed}
+        data-permission={copy.apkPermission} data-confirm={copy.apkConfirm}>
+      </p>
+    </div>
   </div>
-  <p role="status" data-native-status
-    data-checking={copy.checking} data-current={copy.current}
-    data-available={copy.available} data-installing={copy.installing} data-failed={copy.failed}
-    data-permission={copy.apkPermission} data-confirm={copy.apkConfirm}>
-  </p>
 </section>
