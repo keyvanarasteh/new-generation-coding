@@ -44,7 +44,7 @@ export const curriculum: Module[] = [
       'write-boundary-example-by-hand',
       'acceptance-check',
     ]),
-    topic("Reviewing specifications", "Şartnameleri inceleme", "بازبینی مشخصات", [
+    topic("Reviewing specifications", "Gereksinimleri inceleme", "بازبینی مشخصات", [
       'check-conflicting-rules',
       'turn-edge-case-into-check',
       'review-spec-for-ambiguity',
@@ -111,7 +111,7 @@ export const curriculum: Module[] = [
   module('From Plan to Code', 'Plandan Koda', 'از برنامه تا کد', {
     en: 'Carrying one rule into different languages lets you reuse your reasoning and checks.',
     tr: 'Bir kuralı farklı dillere taşımak, mantığını ve kontrollerini yeniden kullanmanı sağlar.',
-    fa: 'انتقال یک قاعده به زبان‌های مختلف اجازه می‌دهد استدلال و آزمون‌ها را دوباره به کار ببری.',
+    fa: 'انتقال یک قانون به زبان‌های مختلف اجازه می‌دهد استدلال و آزمون‌ها را دوباره به کار ببری.',
   }, [
     topic("Pseudocode", "Sözde kod", "شبه‌کد", [
       "flowchart-to-pseudocode",
@@ -171,7 +171,7 @@ export const curriculum: Module[] = [
     topic("Boundary cases", "Sınır durumları", "حالت‌های مرزی", [
       "test-boundaries",
       "test-empty-and-single-item-lists",
-      topic("Capacity rules", "Kapasite kuralları", "قواعد ظرفیت", [
+      topic("Capacity rules", "Kapasite kuralları", "قوانین ظرفیت", [
         "last-available-seat",
         "test-upper-and-lower-capacity-limits",
       ]),

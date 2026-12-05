@@ -97,8 +97,8 @@ export const workshops = {
       'Treat the expected cases as a shared contract. After changing one implementation, rerun the same cases in both.'],
     ['Aynı Girdileri İki Dilde Kontrol Et', 'Aynı kuralın iki uygulaması tanımlanan davranışta aynı sonucu vermelidir.', 'Rezervasyon fonksiyonu bir veya daha çok boş koltuğu kabul eder. Aynı kontrolleri Python ve JavaScript’te çalıştır.', 'Her iki uygulamanın ne döndüreceğini tahmin et.',
       [['1 boş koltuk', 'İkisi de kendi dilindeki doğru değerini döndürür.'], ['0 boş koltuk', 'İkisi de kendi dilindeki yanlış değerini döndürür.'], ['2 boş koltuk', 'İkisi de doğru dönmeli. Bu durumu iki kontrol dizisine de ekle.']],
-      'Beklenen sonuçları ortak bir sözleşme olarak düşün. Bir uygulamayı değiştirince aynı durumları iki dilde tekrar çalıştır.'],
-    ['ورودی‌های یکسان را در دو زبان بررسی کن', 'دو پیاده‌سازی یک قاعده باید در رفتار تعریف‌شده با هم توافق داشته باشند.', 'تابع رزرو یک صندلی خالی یا بیشتر را می‌پذیرد. بررسی‌های یکسان را در پایتون و جاوااسکریپت اجرا کن.', 'پیش‌بینی کن هر دو پیاده‌سازی چه چیزی برمی‌گردانند.',
+      'Beklenen sonuçları ortak bir ortak kural olarak düşün. Bir uygulamayı değiştirince aynı durumları iki dilde tekrar çalıştır.'],
+    ['ورودی‌های یکسان را در دو زبان بررسی کن', 'دو پیاده‌سازی یک قانون باید در رفتار تعریف‌شده با هم توافق داشته باشند.', 'تابع رزرو یک صندلی خالی یا بیشتر را می‌پذیرد. بررسی‌های یکسان را در پایتون و جاوااسکریپت اجرا کن.', 'پیش‌بینی کن هر دو پیاده‌سازی چه چیزی برمی‌گردانند.',
       [['۱ صندلی خالی', 'هر دو مقدار بولی درستِ زبان خود را برمی‌گردانند.'], ['۰ صندلی خالی', 'هر دو مقدار بولی نادرستِ زبان خود را برمی‌گردانند.'], ['۲ صندلی خالی', 'هر دو باید درست برگردانند. این مورد را به بررسی‌های هر دو زبان اضافه کن.']],
-      'نمونه‌های مورد انتظار را قرارداد مشترک بدان. پس از تغییر یک پیاده‌سازی، همان موارد را در هر دو زبان دوباره اجرا کن.'], [python, javascript]),
+      'نمونه‌های مورد انتظار را قوانین مشترک بدان. پس از تغییر یک پیاده‌سازی، همان موارد را در هر دو زبان دوباره اجرا کن.'], [python, javascript]),
 };

@@ -7,7 +7,7 @@ export const expandedPractice = {
   "separate-rule-from-ui": {
     en: ["Mixing colors or button labels into the acceptance criteria of a calculation function.", "From a library checkout note, separate \"max 3 borrowed books\" and \"highlight overdue count in bold text\" into rule vs. screen detail.", "The 3-book limit is marked as a core rule; bold text styling is marked as a screen detail."],
     tr: ["Renk veya düğme metinlerini hesaplama fonksiyonunun kabul kriterine karıştırmak.", "Bir kütüphane notunda \"en fazla 3 ödünç kitap\" ile \"gecikme sayısını kalın yaz\" ifadelerini kural ve ekran ayrıntısı olarak ayır.", "3 kitap sınırı temel kural; kalın yazı ekran ayrıntısı olarak ayrılır."],
-    fa: ["آمیختن رنگ یا متن دکمه با معیار پذیرش تابع تصمیم.", "در یادداشت کتابخانه، «حداکثر ۳ کتاب امانتی» و «نمایش تعداد دیرکرد با خط پررنگ» را به قاعده و جزئیات صفحه تفکیک کن.", "سقف ۳ کتاب به‌عنوان قاعدهٔ اصلی و خط پررنگ به‌عنوان جزئیات صفحه مشخص شده است."],
+    fa: ["آمیختن رنگ یا متن دکمه با معیار پذیرش تابع تصمیم.", "در یادداشت کتابخانه، «حداکثر ۳ کتاب امانتی» و «نمایش تعداد دیرکرد با خط پررنگ» را به قانون و جزئیات صفحه تفکیک کن.", "سقف ۳ کتاب به‌عنوان قانون اصلی و خط پررنگ به‌عنوان جزئیات صفحه مشخص شده است."],
   },
   "state-assumptions-constraints": {
     en: ["Leaving out whether zero seats or fractional numbers like 1.5 are allowed.", "List two explicit constraints for a study-room seat count input (e.g., whole integer, maximum room capacity 12).", "Two written constraints naming allowed type and numeric bounds."],
@@ -32,7 +32,7 @@ export const expandedPractice = {
   "pair-positive-negative-examples": {
     en: ["Changing both book availability and borrowed count in the same declining example.", "Write a clean positive/negative pair for the Library Checkout rule that isolates the 3-book limit.", "(available=true, borrowed=2) → true paired with (available=true, borrowed=3) → false."],
     tr: ["Ret örneğinde hem kitabın rafta olmasını hem ödünç sayısını aynı anda değiştirmek.", "Kütüphane ödünç alma kuralında 3 kitap sınırını yalıtan temiz bir kabul/ret çifti yaz.", "(available=true, borrowed=2) → true ile (available=true, borrowed=3) → false."],
-    fa: ["تغییر دادن هم‌زمان موجودی کتاب و تعداد کتاب امانتی در نمونهٔ رد.", "برای قاعدهٔ امانت کتابخانه یک جفت پذیرش/رد بنویس که فقط سقف ۳ کتاب را آزمایش کند.", "(available=true, borrowed=2) ← true در کنار (available=true, borrowed=3) ← false."],
+    fa: ["تغییر دادن هم‌زمان موجودی کتاب و تعداد کتاب امانتی در نمونهٔ رد.", "برای قانون امانت کتابخانه یک جفت پذیرش/رد بنویس که فقط سقف ۳ کتاب را آزمایش کند.", "(available=true, borrowed=2) ← true در کنار (available=true, borrowed=3) ← false."],
   },
   "trace-state-before-and-after": {
     en: ["Incrementing borrowed count even when the second request is declined at the limit.", "Trace a library reader starting at borrowed = 2 through two consecutive checkout requests for available books.", "After request 1: Accept, borrowed = 3. After request 2: Decline, borrowed stays 3."],
@@ -56,8 +56,8 @@ export const expandedPractice = {
   },
   "review-spec-for-ambiguity": {
     en: ["Leaving \"good enough\" or the valid score range (0..100) undefined.", "Audit \"Students pass when their score is good enough\" and rewrite it into an unambiguous 2-sentence contract.", "Input integer score in 0..100; score < 0 or > 100 returns INVALID_SCORE; score >= 60 returns Pass, else Try again."],
-    tr: ["\"Yeterince iyi\" eşiğini ya da 0..100 geçerli aralığını tanımsız bırakmak.", "\"Puanı yeterince iyi olan öğrenci geçer\" cümlesini denetleyip belirsizliği olmayan 2 cümlelik sözleşmeye çevir.", "Girdi 0..100 tam sayı score; aralık dışı INVALID_SCORE; score >= 60 Geçti, aksi Tekrar dene."],
-    fa: ["تعریف نکردن مرز «به اندازهٔ کافی خوب» یا بازهٔ معتبر ۰ تا ۱۰۰.", "جملهٔ «دانشجو وقتی نمره‌اش به اندازهٔ کافی خوب باشد قبول است» را بازبینی و به قرارداد ۲ جمله‌ای بی‌ابهام تبدیل کن.", "ورودی عدد صحیح در بازهٔ 0..100؛ خارج از بازه INVALID_SCORE؛ score >= 60 قبول وگرنه تلاش دوباره."],
+    tr: ["\"Yeterince iyi\" eşiğini ya da 0..100 geçerli aralığını tanımsız bırakmak.", "\"Puanı yeterince iyi olan öğrenci geçer\" cümlesini denetleyip belirsizliği olmayan 2 cümlelik ortak kurallara çevir.", "Girdi 0..100 tam sayı score; aralık dışı INVALID_SCORE; score >= 60 Geçti, aksi Tekrar dene."],
+    fa: ["تعریف نکردن مرز «به اندازهٔ کافی خوب» یا بازهٔ معتبر ۰ تا ۱۰۰.", "جملهٔ «دانشجو وقتی نمره‌اش به اندازهٔ کافی خوب باشد قبول است» را بازبینی و به قانون مشترک ۲ جمله‌ای بی‌ابهام تبدیل کن.", "ورودی عدد صحیح در بازهٔ 0..100؛ خارج از بازه INVALID_SCORE؛ score >= 60 قبول وگرنه تلاش دوباره."],
   },
   "find-missing-step-in-sequence": {
     en: ["Adding a second check instead of adding the missing state update (writing roomStatus = booked).", "Compare a 4-step study-room booking sequence (1. Read roomStatus, 2. Confirm roomStatus is free, 3. Print ticket, 4. End) against what happens when two students book the same room, and write down the exact missing step and where it belongs.", "Identify Step 3.5 as 'Set roomStatus = booked' placed immediately before printing the ticket or ending the sequence."],
@@ -127,7 +127,7 @@ export const expandedPractice = {
   "use-named-constants-for-limits": {
     en: ["Naming constants NUM_1 and NUM_2 instead of describing the rule.", "Replace the magic numbers in \"score >= 60 and score <= 100\" with two well-named constants.", "PASSING_SCORE = 60 and MAX_QUIZ_SCORE = 100; score >= PASSING_SCORE and score <= MAX_QUIZ_SCORE."],
     tr: ["Kuralı anlatmak yerine NUM_1 ve NUM_2 gibi anlamsız adlar koymak.", "\"score >= 60 and score <= 100\" içindeki ham sayıları iki açık sabit adıyla değiştir.", "PASSING_SCORE = 60 ve MAX_QUIZ_SCORE = 100."],
-    fa: ["گذاشتن نام‌های بی‌معنی مثل NUM_1 و NUM_2 به‌جای بیان قاعده.", "عددهای خام در «score >= 60 and score <= 100» را با دو ثابت نام‌دار جایگزین کن.", "PASSING_SCORE = 60 و MAX_QUIZ_SCORE = 100."],
+    fa: ["گذاشتن نام‌های بی‌معنی مثل NUM_1 و NUM_2 به‌جای بیان قانون.", "عددهای خام در «score >= 60 and score <= 100» را با دو ثابت نام‌دار جایگزین کن.", "PASSING_SCORE = 60 و MAX_QUIZ_SCORE = 100."],
   },
   "avoid-string-number-mismatch": {
     en: ["Relying on loose coercion so \"60\" silently passes in one language and crashes in Python or Go.", "Explain why \"60\" === 60 is false in strict comparison and write one test case that catches string score input.", "Input score = \"60\" -> rejected with INVALID_SCORE (not silently coerced)."],
@@ -161,8 +161,8 @@ export const expandedPractice = {
   },
   "compare-list-vs-map-lookup": {
     en: ["Using a map for a queue where arrival order is the core rule.", "Pick list or map for (a) storing each student’s remaining print quota by studentId, and (b) keeping the daily print job queue.", "(a) Map keyed by studentId; (b) Ordered list for the print queue."],
-    tr: ["Geliş sırasının kural olduğu bir kuyruk için eşleme seçmek.", "(a) studentId ile kalan baskı kotası sorgusu ve (b) günlük baskı kuyruğu için liste mi eşleme mi seçeceğini yaz.", "(a) studentId anahtarlı eşleme; (b) baskı kuyruğu için sıralı liste."],
-    fa: ["استفاده از نگاشت برای صفی که ترتیب ورود در آن قاعدهٔ اصلی است.", "برای (الف) سهمیهٔ چاپ هر دانشجو بر اساس studentId و (ب) صف روزانهٔ چاپ، فهرست یا نگاشت را انتخاب کن.", "(الف) نگاشت با کلید studentId؛ (ب) فهرست مرتب برای صف چاپ."],
+    tr: ["Geliş sırasının kural olduğu bir kuyruk için anahtar-değer tablosu seçmek.", "(a) studentId ile kalan baskı kotası sorgusu ve (b) günlük baskı kuyruğu için liste mi anahtar-değer tablosu mi seçeceğini yaz.", "(a) studentId anahtarlı anahtar-değer tablosu; (b) baskı kuyruğu için sıralı liste."],
+    fa: ["استفاده از جدول کلید-مقدار برای صفی که ترتیب ورود در آن قانون اصلی است.", "برای (الف) سهمیهٔ چاپ هر دانشجو بر اساس studentId و (ب) صف روزانهٔ چاپ، فهرست یا جدول کلید-مقدار را انتخاب کن.", "(الف) جدول کلید-مقدار با کلید studentId؛ (ب) فهرست مرتب برای صف چاپ."],
   },
   "separate-calculation-from-display": {
     en: ["Leaving print() inside did_pass and forgetting return.", "Refactor \"def did_pass(score): print(score >= 60)\" so a test can assert did_pass(60) is True.", "def did_pass(score): return score >= 60."],
@@ -197,7 +197,7 @@ export const expandedPractice = {
   "boolean-and-or-python-js-go": {
     en: ["Writing && in Python or using a single & instead of && in JavaScript/Go.", "Write \"hasStudentCard OR hasGuestPass\" in Python, JavaScript, and Go.", "Python: has_student_card or has_guest_pass; JS/Go: hasStudentCard || hasGuestPass."],
     tr: ["Python’da && yazmak veya JS/Go’da çift yerine tek & kullanmak.", "\"hasStudentCard VEYA hasGuestPass\" kuralını Python, JavaScript ve Go’da yaz.", "Python: has_student_card or has_guest_pass; JS/Go: hasStudentCard || hasGuestPass."],
-    fa: ["نوشتن && در پایتون یا استفاده از تک & در جاوااسکریپت و Go.", "قاعدهٔ «hasStudentCard OR hasGuestPass» را به پایتون، جاوااسکریپت و Go بنویس.", "Python: has_student_card or has_guest_pass؛ JS/Go: hasStudentCard || hasGuestPass."],
+    fa: ["نوشتن && در پایتون یا استفاده از تک & در جاوااسکریپت و Go.", "قانون «hasStudentCard OR hasGuestPass» را به پایتون، جاوااسکریپت و Go بنویس.", "Python: has_student_card or has_guest_pass؛ JS/Go: hasStudentCard || hasGuestPass."],
   },
   "write-list-loop-python": {
     en: ["Indenting return inside the for loop.", "Write count_passing(scores) in Python using a for loop and add 3 assert lines for [], [60], and [59, 60, 85].", "assert count_passing([]) == 0; assert count_passing([60]) == 1; assert count_passing([59, 60, 85]) == 2."],
@@ -321,8 +321,8 @@ export const expandedPractice = {
   },
   "run-multi-language-contract-suite": {
     en: ["Running only JavaScript tests in CI while claiming Python and Go are also verified.", "Add a step name and command to the workflow YAML for running a Python contract test script alongside `npm test`.", "Two explicit steps: `run: npm test` and `run: python3 scripts/verify-python-contracts.py`, reporting each runner’s result separately."],
-    tr: ["CI’da yalnız JavaScript çalıştırıp Python ve Go’nun da doğrulandığını iddia etmek.", "İş akışı YAML dosyasına `npm test` yanında Python sözleşme test betiğini çalıştıran bir adım ekle.", "`run: npm test` ve `run: python3 scripts/verify-python-contracts.py` adımları ve ayrı raporlama."],
-    fa: ["اجرای فقط آزمون جاوااسکریپت در CI و ادعای تأیید پایتون و Go.", "به YAML جریان CI در کنار `npm test` گامی برای اجرای اسکریپت آزمون قرارداد پایتون اضافه کن.", "دو گام صریح `run: npm test` و `run: python3 scripts/verify-python-contracts.py` با گزارش جداگانه."],
+    tr: ["CI’da yalnız JavaScript çalıştırıp Python ve Go’nun da doğrulandığını iddia etmek.", "İş akışı YAML dosyasına `npm test` yanında Python ortak kural test betiğini çalıştıran bir adım ekle.", "`run: npm test` ve `run: python3 scripts/verify-python-contracts.py` adımları ve ayrı raporlama."],
+    fa: ["اجرای فقط آزمون جاوااسکریپت در CI و ادعای تأیید پایتون و Go.", "به YAML جریان CI در کنار `npm test` گامی برای اجرای اسکریپت آزمون قانون مشترک پایتون اضافه کن.", "دو گام صریح `run: npm test` و `run: python3 scripts/verify-python-contracts.py` با گزارش جداگانه."],
   },
   "diagnose-ci-only-test-failure": {
     en: ["Re-running tests with old `node_modules` and untracked local files still sitting in the folder.", "Write a 2-step checklist to reproduce a clean CI build locally before pushing.", "Check `git status` for untracked fixtures/files, then run clean install (`npm ci` / `npm install`) + `npm test` + `npm run build`."],
@@ -331,7 +331,7 @@ export const expandedPractice = {
   },
   "gate-merges-with-repeatable-checks": {
     en: ["Merging immediately after pushing without waiting for CI checks to finish.", "Write a 3-item merge checklist for porting new course guides back into the main repository.", "Checklist requiring (1) passing validation & contract tests, (2) clean production build in CI, and (3) diff review confirming baseline IDs are unchanged."],
-    tr: ["CI kontrollerinin bitmesini beklemeden push sonrası hemen birleştirmek.", "Yeni kurs kılavuzlarını ana depoya taşırken kullanılacak 3 maddelik birleştirme kontrol listesi yaz.", "(1) doğrulama ve sözleşme testleri, (2) temiz CI derlemesi, (3) temel ID’lerin korunduğunu gösteren diff incelemesi."],
+    tr: ["CI kontrollerinin bitmesini beklemeden push sonrası hemen birleştirmek.", "Yeni kurs kılavuzlarını ana depoya taşırken kullanılacak 3 maddelik birleştirme kontrol listesi yaz.", "(1) doğrulama ve ortak kural testleri, (2) temiz CI derlemesi, (3) temel ID’lerin korunduğunu gösteren diff incelemesi."],
     fa: ["ادغام فوری پس از push بدون انتظار برای پایان بررسی‌های CI.", "یک فهرست ۳ موردی برای ادغام راهنماهای جدید در مخزن اصلی بنویس.", "فهرست شامل (۱) قبولی آزمون‌ها و اعتبارسنج، (۲) ساخت تمیز در CI و (۳) بازبینی تفاوت برای حفظ شناسه‌های پایه."],
   },
   "extend-booking-checker-capacity-and-invalid-guard": {
@@ -357,6 +357,6 @@ export const expandedPractice = {
   "port-capstone-project-to-second-language": {
     en: ["Writing brand-new informal tests in the second language that omit invalid-input cases from the first language.", "Port one Module 7 project (`checkAttendance` or `canLoanEquipment`) into a second language and run both implementations against the same fixture JSON.", "Two language files, one shared fixture suite, and separate recorded pass counts from both actual language runners."],
     tr: ["İkinci dilde geçersiz girdi durumlarını dışarıda bırakan yeni ve eksik testler yazmak.", "Modül 7 projelerinden birini (`checkAttendance` veya `canLoanEquipment`) ikinci bir dile taşı ve iki uygulamayı aynı fixture JSON ile çalıştır.", "İki dil dosyası, bir ortak fixture paketi ve her iki çalıştırıcıdan ayrı ayrı kaydedilmiş geçiş sayıları."],
-    fa: ["نوشتن آزمون‌های تازه و ناقص در زبان دوم که حالت‌های ورودی نامعتبر زبان اول را جا می‌اندازد.", "یکی از پروژه‌های فصل ۷ (`checkAttendance` یا `canLoanEquipment`) را به زبان دوم منتقل کن و هر دو را با یک fixture JSON مشترک اجرا کن.", "دو فایل کد، یک فایل fixture مشترک و شمارش جداگانهٔ آزمون‌های قبول‌شده از هر دو اجراکننده."],
+    fa: ["نوشتن آزمون‌های تازه و ناقص در زبان دوم که حالت‌های ورودی نامعتبر زبان اول را جا می‌اندازد.", "یکی از پروژه‌های فصل ۷ (`checkAttendance` یا `canLoanEquipment`) را به زبان دوم منتقل کن و هر دو را با یک fixture JSON مشترک اجرا کن.", "دو فایل کد، یک فایل fixture مشترک و شمارش جداگانهٔ آزمون‌های قبول‌شده از هر دو سرور اجرا."],
   },
 } as const;

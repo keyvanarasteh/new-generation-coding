@@ -1,0 +1,77 @@
+---
+import type { Locale } from '../../content';
+import type { Guide } from '../../content/guides/model';
+import { activityCopy } from '../../content/activity-copy';
+
+interface Props {
+  guide: Guide;
+  locale: Locale;
+  ordered: Array<{ label: string; outcome: string; index: number }>;
+}
+
+const { guide, locale, ordered } = Astro.props;
+const labels = activityCopy[locale];
+const [firstCategory, secondCategory] = guide.classificationLabels?.[locale] ?? [labels.input, labels.output];
+const number = new Intl.NumberFormat(locale);
+const visualLabels = {
+  en: { title: 'Visual model', input: 'Selected choice', rule: 'Rule', output: 'Result', pick: 'Pick a choice below', sort: 'Card' },
+  tr: { title: 'Görsel model', input: 'Seçilen durum', rule: 'Kural', output: 'Sonuç', pick: 'Aşağıdan bir seçenek seç', sort: 'Kart' },
+  fa: { title: 'نمای دیداری', input: 'گزینهٔ انتخابی', rule: 'قانون', output: 'نتیجه', pick: 'یکی از گزینه‌های پایین را انتخاب کن', sort: 'کارت' },
+}[locale];
+---
+<figure class="micro-visual" data-micro-visual={guide.mode} aria-label={visualLabels.title}>
+  {guide.mode === 'compare' && (
+    <div class="mv-flow" data-visual-state="idle">
+      <div class="mv-node mv-input">
+        <span class="mv-kicker">{visualLabels.input}</span>
+        <strong data-visual-input dir="auto">{visualLabels.pick}</strong>
+      </div>
+      <div class="mv-wire" aria-hidden="true"><span class="mv-pulse"></span></div>
+      <div class="mv-diamond" aria-hidden="true"><span>{visualLabels.rule}</span></div>
+      <div class="mv-wire" aria-hidden="true"><span class="mv-pulse"></span></div>
+      <div class="mv-node mv-output">
+        <span class="mv-kicker">{visualLabels.output}</span>
+        <strong data-visual-output dir="auto">—</strong>
+      </div>
+    </div>
+  )}
+  {guide.mode === 'trace' && (
+    <ol class="mv-stepper" data-visual-stepper>
+      {ordered.map(({ label }, index) => (
+        <li class="mv-step" data-visual-step={index} aria-current={index === 0 ? 'step' : undefined}>
+          <span class="mv-dot">{number.format(index + 1)}</span>
+          <span class="mv-step-label" dir="auto">{label}</span>
+        </li>
+      ))}
+    </ol>
+  )}
+  {guide.mode === 'order' && (
+    <ol class="mv-stepper mv-order-flow" data-visual-order>
+      {ordered.map((_, index) => (
+        <li class="mv-step" data-visual-slot={index}>
+          <span class="mv-dot">{number.format(index + 1)}</span>
+          <span class="mv-step-label" data-visual-slot-label dir="auto">…</span>
+        </li>
+      ))}
+    </ol>
+  )}
+  {guide.mode === 'classify' && (
+    <div class="mv-split" data-visual-split>
+      <div class="mv-node mv-source">
+        <span class="mv-kicker">{visualLabels.sort}</span>
+        <strong data-visual-remaining>{number.format(ordered.length)}</strong>
+      </div>
+      <div class="mv-wire" aria-hidden="true"><span class="mv-pulse"></span></div>
+      <div class="mv-buckets">
+        <div class="mv-bucket" data-visual-bucket="input">
+          <span>{firstCategory}</span>
+          <strong data-visual-count="input">{number.format(0)}</strong>
+        </div>
+        <div class="mv-bucket" data-visual-bucket="output">
+          <span>{secondCategory}</span>
+          <strong data-visual-count="output">{number.format(0)}</strong>
+        </div>
+      </div>
+    </div>
+  )}
+</figure>

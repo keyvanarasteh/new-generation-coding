@@ -12,7 +12,7 @@
         "reasoning": {
           "en": "Option B names the actor, action, and two exact measurable conditions (freeBikes > 0 and valid photo ID); A and C omit the approval rule.",
           "tr": "B seçeneği kişiyi, eylemi ve iki ölçülebilir koşulu belirtir; A ve C onay kuralını vermez.",
-          "fa": "گزینهٔ B شخص، عمل و دو شرط دقیق و سنجش‌پذیر را بیان می‌کند؛ گزینه‌های A و C قاعدهٔ تصمیم ندارند."
+          "fa": "گزینهٔ B شخص، عمل و دو شرط دقیق و سنجش‌پذیر را بیان می‌کند؛ گزینه‌های A و C قانون تصمیم ندارند."
         }
       },
       {
@@ -289,7 +289,7 @@
         "reasoning": {
           "en": "A map looks up keys directly by room code and a safe default (`0`) prevents crashes on unknown rooms.",
           "tr": "Harita oda kodunu doğrudan bulur; güvenli varsayılan (`0`) bilinmeyen odalarda çökmeyi önler.",
-          "fa": "نگاشت دسترسی مستقیم با کد اتاق می‌دهد و پیش‌فرض امن `0` از خطای کلید ناموجود جلوگیری می‌کند."
+          "fa": "جدول کلید-مقدار دسترسی مستقیم با کد اتاق می‌دهد و پیش‌فرض امن `0` از خطای کلید ناموجود جلوگیری می‌کند."
         }
       },
       {
@@ -311,7 +311,7 @@
         "reasoning": {
           "en": "Returning a fresh array leaves caller state intact so calling the function twice with the same inputs produces identical results.",
           "tr": "Yeni bir dizi döndürmek çağıranın durumunu korur ve aynı girdide her zaman aynı sonucu üretir.",
-          "fa": "ساخت آرایهٔ تازه وضعیت فراخواننده را دست‌نخورده نگه می‌دارد تا فراخوانی تکراری خروجی یکسان بدهد."
+          "fa": "ساخت آرایهٔ تازه وضعیت کد فراخوانی‌کننده را دست‌نخورده نگه می‌دارد تا فراخوانی تکراری خروجی یکسان بدهد."
         }
       }
     ]
@@ -463,8 +463,8 @@
         "remediationGuideId": "verify-agent-assumptions-before-edit",
         "reasoning": {
           "en": "Fixing a silent clamping assumption in the plan takes seconds and avoids writing code that contradicts the contract.",
-          "tr": "Plandaki sessiz sabitleme varsayımını düzeltmek saniyeler sürer ve sözleşmeye aykırı kod yazılmasını önler.",
-          "fa": "اصلاح فرض پنهان در مرحلهٔ برنامه از نوشتن کدی که با قرارداد در تضاد است جلوگیری می‌کند."
+          "tr": "Plandaki sessiz sabitleme varsayımını düzeltmek saniyeler sürer ve ortak kurallara aykırı kod yazılmasını önler.",
+          "fa": "اصلاح فرض پنهان در مرحلهٔ برنامه از نوشتن کدی که با قانون مشترک در تضاد است جلوگیری می‌کند."
         }
       }
     ]
@@ -492,8 +492,8 @@
         "remediationGuideId": "spot-silent-test-weakening-in-diff",
         "reasoning": {
           "en": "Changing an expected `INVALID_FREE_SEATS` error into `false` weakens the contract test instead of fixing the buggy function.",
-          "tr": "Beklenen `INVALID_FREE_SEATS` hatasını `false` yapmak hatalı fonksiyonu düzeltmek yerine sözleşme testini zayıflatır.",
-          "fa": "تغییر انتظار خطای `INVALID_FREE_SEATS` به `false` به‌جای اصلاح تابع، آزمون قرارداد را تضعیف کرده است."
+          "tr": "Beklenen `INVALID_FREE_SEATS` hatasını `false` yapmak hatalı fonksiyonu düzeltmek yerine ortak kural testini zayıflatır.",
+          "fa": "تغییر انتظار خطای `INVALID_FREE_SEATS` به `false` به‌جای اصلاح تابع، آزمون قانون مشترک را تضعیف کرده است."
         }
       },
       {
@@ -617,7 +617,7 @@
         "reasoning": {
           "en": "Local verification, green clean-environment CI, and human diff review together form a reliable merge gate.",
           "tr": "Yerel doğrulama, temiz ortamda yeşil CI ve insan diff incelemesi birlikte güvenilir bir birleştirme kapısı oluşturur.",
-          "fa": "تأیید محلی، CI سبز در محیط تمیز و بازبینی تفاوت کد در کنار هم دروازهٔ ادغام مطمئن می‌سازند."
+          "fa": "تأیید محلی، CI سبز در محیط تمیز و بازبینی تغییرات کد (diff) در کنار هم دروازهٔ ادغام مطمئن می‌سازند."
         }
       }
     ]
@@ -656,7 +656,7 @@
         "remediationGuideId": "build-lab-equipment-loan-checker",
         "reasoning": {
           "en": "Unknown equipment code defaults safely to `0` stock (`false`), whereas an empty string violates the input contract (`INVALID_LOAN_INPUT`).",
-          "tr": "Bilinmeyen kod güvenli biçimde `0` stok (`false`) verir; boş metin ise girdi sözleşmesini ihlal eder (`INVALID_LOAN_INPUT`).",
+          "tr": "Bilinmeyen kod güvenli biçimde `0` stok (`false`) verir; boş metin ise girdi ortak kurallarını ihlal eder (`INVALID_LOAN_INPUT`).",
           "fa": "کد ناشناخته به‌صورت امن به موجودی `0` (`false`) می‌رود، اما رشتهٔ خالی خطای `INVALID_LOAN_INPUT` برمی‌گرداند."
         }
       },
@@ -668,7 +668,7 @@
         "reasoning": {
           "en": "Complete project evidence pairs the clear rule and pure code with runnable fixtures, real test output, and a reviewable diff.",
           "tr": "Eksiksiz proje kanıtı; açık kural, saf kod, çalıştırılabilir fixture testleri, gerçek test çıktısı ve incelenebilir diff’i birlikte sunar.",
-          "fa": "مدرک کامل پروژه شامل قرارداد روشن، کد خالص، آزمون‌های قابل اجرا، خروجی واقعی آزمون و تفاوت کد قابل بازبینی است."
+          "fa": "مدرک کامل پروژه شامل قانون مشترک روشن، کد خالص، آزمون‌های قابل اجرا، خروجی واقعی آزمون و تغییرات کد (diff) قابل بازبینی است."
         }
       }
     ]
@@ -718,7 +718,7 @@
         "remediationGuideId": "port-capstone-project-to-second-language",
         "reasoning": {
           "en": "Freezing shared fixtures first, running the second language against those exact cases, and gating both in CI prevents contract drift.",
-          "tr": "Ortak fixture’ları dondurup ikinci dili aynı durumlarla sınamak ve ikisini CI’a eklemek sözleşme kaymasını önler.",
+          "tr": "Ortak fixture’ları dondurup ikinci dili aynı durumlarla sınamak ve ikisini CI’a eklemek ortak kural kaymasını önler.",
           "fa": "تثبیت fixture مشترک، اجرای زبان دوم روی دقیقاً همان موارد و افزودن هر دو به CI جلوی ناهماهنگی را می‌گیرد."
         }
       }

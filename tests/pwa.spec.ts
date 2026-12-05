@@ -90,11 +90,19 @@ test('unvisited lessons open offline with activities and localized fallback', as
   expect(font).toBe(true);
   await page.locator('[data-compare]').nth(1).click();
   await expect(page.locator('[data-case-row][data-selected]')).toContainText('قبول');
+  await page.locator('[data-wizard-next]').click();
+  await page.locator('[data-wizard-next]').click();
   await page.getByRole('checkbox').check();
   await page.reload();
+  await page.locator('[data-compare]').nth(1).click();
+  await page.locator('[data-wizard-next]').click();
+  await page.locator('[data-wizard-next]').click();
   await expect(page.getByRole('checkbox')).toBeChecked();
   await page.goto('tr/learn/test-boundaries/?offline-test=1');
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+  await page.locator('[data-compare]').nth(1).click();
+  await page.locator('[data-wizard-next]').click();
+  await page.locator('[data-wizard-next]').click();
   await expect(page.getByRole('checkbox')).toBeChecked();
   const result = await page.goto('tr/learn/route-not-in-the-release/');
   expect(result?.status()).toBe(503);
@@ -104,6 +112,9 @@ test('unvisited lessons open offline with activities and localized fallback', as
 test('a waiting update applies by choice without clearing progress or another cache', async ({ page, context, baseURL }) => {
   await page.goto('learn/first-decision/');
   await waitForWorker(page);
+  await page.locator('[data-trace-next]').click();
+  await page.locator('[data-wizard-next]').click();
+  await page.locator('[data-wizard-next]').click();
   await page.getByRole('checkbox').check();
   await page.evaluate(() => caches.open('unrelated-app-cache'));
   await context.addCookies([{ name: 'pwa-test-revision', value: '2', url: baseURL! }]);
@@ -119,6 +130,7 @@ test('a waiting update applies by choice without clearing progress or another ca
   await expect(update).toBeEnabled();
   await expect(page.getByRole('checkbox')).toBeChecked();
   await Promise.all([page.waitForEvent('load'), update.click()]);
+  await page.locator('[data-wizard-pill="2"]').click();
   await expect(page.getByRole('checkbox')).toBeChecked();
   expect(await page.evaluate(async () => (await caches.keys()).includes('unrelated-app-cache'))).toBe(true);
 });

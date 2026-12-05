@@ -49,12 +49,18 @@ test('keyboard sorting updates bins and progress survives a language change', as
   await expect(page.locator('[data-bin="output"] li')).toHaveCount(1);
   await page.getByRole('button', { name: 'Check your choices' }).click();
   await expect(page.locator('[data-outcome]')).toHaveText('Correct');
+  await expect(page.locator('[data-micro-visual="classify"]')).toBeVisible();
+  await expect(page.locator('[data-wizard-step="1"]')).toBeHidden();
+  await page.locator('[data-wizard-next]').click();
+  await expect(page.locator('[data-wizard-step="1"]')).toBeVisible();
+  await page.locator('[data-wizard-next]').click();
 
   const dashboard = await context.newPage();
   await dashboard.goto('./');
   await page.getByRole('checkbox').check();
   await expect(dashboard.locator('progress')).toHaveAttribute('value', '1');
   await page.reload();
+  await page.locator('[data-wizard-pill="2"]').click();
   await expect(page.getByRole('checkbox')).toBeChecked();
   const settings = await context.newPage();
   await settings.goto('settings/');
@@ -62,6 +68,7 @@ test('keyboard sorting updates bins and progress survives a language change', as
   await expect(settings).toHaveURL(/\/fa\/settings\/$/);
   await page.reload();
   await expect(page).toHaveURL(/\/fa\/learn\/name-inputs-outputs\/$/);
+  await page.locator('[data-wizard-pill="2"]').click();
   await expect(page.getByRole('checkbox')).toBeChecked();
   await page.getByRole('checkbox').uncheck();
   await expect(dashboard.locator('progress')).toHaveAttribute('value', '0');
@@ -133,7 +140,7 @@ test('mobile Persian and reduced motion keep content and diagrams usable', async
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }
   await page.goto('fa/learn/repeat-until-done/');
-  expect(await page.locator('[aria-current="step"]').evaluate((node) => getComputedStyle(node).animationName)).toBe('none');
+  expect(await page.locator('.micro-trace [aria-current="step"]').evaluate((node) => getComputedStyle(node).animationName)).toBe('none');
 });
 
 test('guide explanations and practice evidence remain available without JavaScript', async ({ browser, baseURL }) => {
@@ -170,6 +177,9 @@ test('lesson curriculum opens as a modal overlay and unlocks micro-guides progre
   await expect(trigger).toBeFocused();
 
   // Completing the first micro-guide unlocks the next one.
+  await page.locator('[data-compare]').first().click();
+  await page.locator('[data-wizard-next]').click();
+  await page.locator('[data-wizard-next]').click();
   await page.getByRole('checkbox').check();
   await trigger.click();
   await expect(modal.locator('progress')).toHaveAttribute('value', '1');
@@ -202,19 +212,20 @@ test('home cards and the guided sequence work with the keyboard and without Java
   }
 });
 
-test('lesson jumps clear the sticky header and previous and next links remain usable', async ({ page }) => {
+test('lesson wizard steps keep one section in view and next lesson link remains usable', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 760 });
   await page.goto('fa/learn/build-room-booking-checker/');
-  const header = page.locator('.site-header');
-  const jump = page.getByRole('navigation', { name: 'رفتن به بخش‌های درس' }).locator('a[href="#task-title"]');
-  await jump.press('Enter');
-  await expect(page).toHaveURL(/#task-title$/);
-  const task = page.locator('#task-title');
-  await expect(task).toBeFocused();
-  const taskBounds = (await task.boundingBox())!;
-  const headerBounds = (await header.boundingBox())!;
-  expect(taskBounds.y).toBeGreaterThanOrEqual(headerBounds.y + headerBounds.height);
+  await expect(page.locator('[data-wizard-step="0"]')).toBeVisible();
+  await expect(page.locator('[data-wizard-step="1"]')).toBeHidden();
+  await expect(page.locator('[data-wizard-step="2"]')).toBeHidden();
+  await expect(page.locator('[data-micro-visual="compare"]')).toBeVisible();
+  await expect(page.locator('[data-wizard-next]')).toBeDisabled();
+  await page.locator('[data-compare]').first().click();
+  await expect(page.locator('[data-wizard-next]')).toBeEnabled();
+  await page.locator('[data-wizard-next]').click();
+  await expect(page.locator('#task-title')).toBeVisible();
   await expect(page.getByRole('button', { name: 'منو' })).toBeInViewport();
+  await page.locator('[data-wizard-next]').click();
   await page.locator('.lesson-navigation a').last().click();
   await expect(page).toHaveURL(/learn\/extend-booking-checker-capacity-and-invalid-guard\/$/);
 });
@@ -240,6 +251,9 @@ test('localized curriculum search opens matches and restores topics when cleared
 
 test('the homepage offers the first unfinished lesson in the selected language', async ({ page, context }) => {
   await page.goto('learn/describe-the-problem/');
+  await page.locator('[data-compare]').first().click();
+  await page.locator('[data-wizard-next]').click();
+  await page.locator('[data-wizard-next]').click();
   await page.getByRole('checkbox').check();
   const home = await context.newPage();
   await home.goto('fa/');
@@ -296,6 +310,9 @@ test('new guides show the matching activity and a separate retrieval score', asy
   await expect(page.locator('[data-step-state]').nth(1)).toContainText('3 remain');
 
   await page.goto('learn/spot-missing-rule/');
+  await page.locator('[data-compare]').first().click();
+  await page.locator('[data-wizard-next]').click();
+  await page.locator('[data-wizard-next]').click();
   const check = page.locator('[data-assessment]');
   await expect(check.locator('[data-assessment-answer]')).not.toHaveAttribute('open');
   await check.locator('input[value="b"]').check();

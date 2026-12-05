@@ -14,7 +14,7 @@ const checks = {
         "prompt": {
           "en": "Which addition turns \"Let readers reserve study tablets\" into a checkable rule?",
           "tr": "\"Okurların tablet ayırtmasını sağla\" cümlesini hangisi kontrol edilebilir bir kurala dönüştürür?",
-          "fa": "کدام مورد جملهٔ «اجازه بده خوانندگان تبلت رزرو کنند» را به قاعده‌ای قابل بررسی تبدیل می‌کند؟"
+          "fa": "کدام مورد جملهٔ «اجازه بده خوانندگان تبلت رزرو کنند» را به قانونی قابل بررسی تبدیل می‌کند؟"
         },
         "options": [
           {
@@ -70,7 +70,7 @@ const checks = {
         "prompt": {
           "en": "Why should the quiz passing rule (score >= 60) be written independently of the screen design?",
           "tr": "Sınav geçme kuralı (score >= 60) neden ekran tasarımından bağımsız yazılmalıdır?",
-          "fa": "چرا قاعدهٔ قبولی آزمون (score >= 60) باید مستقل از طراحی صفحه نوشته شود؟"
+          "fa": "چرا قانون قبولی آزمون (score >= 60) باید مستقل از طراحی صفحه نوشته شود؟"
         },
         "options": [
           {
@@ -78,7 +78,7 @@ const checks = {
             "label": {
               "en": "So the same rule and test cases work in any language or interface",
               "tr": "Aynı kural ve test durumları her dilde ve arayüzde çalışabilsin diye",
-              "fa": "تا همان قاعده و آزمون‌ها در هر زبان و رابطی قابل استفاده باشند"
+              "fa": "تا همان قانون و آزمون‌ها در هر زبان و رابطی قابل استفاده باشند"
             }
           },
           {
@@ -94,7 +94,7 @@ const checks = {
             "label": {
               "en": "So you never have to write tests for the rule",
               "tr": "Kural için hiç test yazmamak amacıyla",
-              "fa": "تا نیازی به نوشتن آزمون برای قاعده نباشد"
+              "fa": "تا نیازی به نوشتن آزمون برای قانون نباشد"
             }
           }
         ]
@@ -125,7 +125,7 @@ const checks = {
         "points": 1,
         "prompt": {
           "en": "What happens when a hidden assumption (like \"scores cannot exceed 100\") is left out of the specification?",
-          "tr": "\"Puan 100’ü geçemez\" gibi gizli bir varsayım şartnamede yazılmazsa ne olur?",
+          "tr": "\"Puan 100’ü geçemez\" gibi gizli bir varsayım gereksinimde yazılmazsa ne olur?",
           "fa": "اگر فرض پنهان «نمره از ۱۰۰ بیشتر نمی‌شود» در مشخصات نوشته نشود چه رخ می‌دهد؟"
         },
         "options": [
@@ -237,8 +237,8 @@ const checks = {
         "points": 1,
         "prompt": {
           "en": "Why should freeSeats = 0 and freeSeats = -1 be treated differently when the contract requires explicit invalid-input errors?",
-          "tr": "Sözleşme açık geçersiz girdi hatası istediğinde freeSeats = 0 ile freeSeats = -1 neden farklı ele alınır?",
-          "fa": "وقتی قرارداد برای دادهٔ نامعتبر خطای صریح می‌خواهد، چرا freeSeats = 0 و freeSeats = -1 متفاوتند؟"
+          "tr": "Ortak kural açık geçersiz girdi hatası istediğinde freeSeats = 0 ile freeSeats = -1 neden farklı ele alınır?",
+          "fa": "وقتی قانون مشترک برای دادهٔ نامعتبر خطای صریح می‌خواهد، چرا freeSeats = 0 و freeSeats = -1 متفاوتند؟"
         },
         "options": [
           {
@@ -358,7 +358,7 @@ const checks = {
             "label": {
               "en": "It proves that specific rule actually changes the decision",
               "tr": "Kararı gerçekten o tek kuralın değiştirdiğini kanıtlar",
-              "fa": "ثابت می‌کند همان قاعدهٔ مشخص تصمیم را عوض می‌کند"
+              "fa": "ثابت می‌کند همان قانون مشخص تصمیم را عوض می‌کند"
             }
           },
           {
@@ -374,7 +374,7 @@ const checks = {
             "label": {
               "en": "It allows skipping tests for the other rule",
               "tr": "Diğer kural için test yazmayı gereksiz kılar",
-              "fa": "نیاز به آزمودن قاعدهٔ دیگر را از بین می‌برد"
+              "fa": "نیاز به آزمودن قانون دیگر را از بین می‌برد"
             }
           }
         ]
@@ -526,7 +526,7 @@ const checks = {
             "label": {
               "en": "Declare an explicit rule priority and record the expected overlap case",
               "tr": "Açık bir kural önceliği tanımlayıp kesişim örneğini kaydetmekle",
-              "fa": "اولویت دقیق قواعد را اعلام و نمونهٔ هم‌پوشانی را ثبت می‌کنی"
+              "fa": "اولویت دقیق قوانین را اعلام و نمونهٔ هم‌پوشانی را ثبت می‌کنی"
             }
           },
           {
@@ -534,7 +534,7 @@ const checks = {
             "label": {
               "en": "Let each programming language choose whichever rule is easier",
               "tr": "Her dilin kolay olan kuralı seçmesine izin vermekle",
-              "fa": "اجازه می‌دهی هر زبان برنامه‌نویسی قاعدهٔ ساده‌تر را انتخاب کند"
+              "fa": "اجازه می‌دهی هر زبان برنامه‌نویسی قانون ساده‌تر را انتخاب کند"
             }
           },
           {
@@ -629,7 +629,7 @@ const checks = {
         "points": 1,
         "prompt": {
           "en": "What is the clearest sign that a specification is free of ambiguity?",
-          "tr": "Bir şartnamenin belirsizlikten arındığının en açık göstergesi nedir?",
+          "tr": "Bir gereksinimin belirsizlikten arındığının en açık göstergesi nedir?",
           "fa": "روشن‌ترین نشانهٔ بی‌ابهام بودن یک مشخصات چیست؟"
         },
         "options": [
@@ -645,7 +645,7 @@ const checks = {
             "optionId": "b",
             "label": {
               "en": "The specification is at least five pages long",
-              "tr": "Şartnamenin en az beş sayfa olması",
+              "tr": "Gereksinimin en az beş sayfa olması",
               "fa": "مشخصات دست‌کم پنج صفحه طول دارد"
             }
           },
@@ -668,7 +668,7 @@ const checks = {
         "remediationGuideId": "review-spec-for-ambiguity",
         "reasoning": {
           "en": "Independent agreement across typical, boundary, and invalid cases proves the specification is unambiguous.",
-          "tr": "Normal, sınır ve geçersiz durumlarda bağımsız fikir birliği şartnamenin net olduğunu gösterir.",
+          "tr": "Normal, sınır ve geçersiz durumlarda bağımsız fikir birliği gereksinimin net olduğunu gösterir.",
           "fa": "توافق مستقل در حالت‌های عادی، مرزی و نامعتبر نشان می‌دهد ابهامی باقی نمانده است."
         }
       }
@@ -798,7 +798,7 @@ const checks = {
         "prompt": {
           "en": "An attendance checker states: 'To earn a certificate, attendance must be at least 80%.' Which condition matches this rule?",
           "tr": "Bir yoklama kontrolcüsü şöyle der: 'Sertifika kazanmak için katılım en az %80 olmalıdır.' Bu kurala hangi koşul uyar?",
-          "fa": "یک بررسی‌کننده حضور و غیاب می‌گوید: «برای دریافت گواهی، حضور باید دست‌کم ۸۰٪ باشد.» کدام شرط با این قانون مطابقت دارد؟"
+          "fa": "یک برنامهٔ بررسی حضور و غیاب می‌گوید: «برای دریافت گواهی، حضور باید دست‌کم ۸۰٪ باشد.» کدام شرط با این قانون مطابقت دارد؟"
         },
         "options": [
           {
@@ -854,7 +854,7 @@ const checks = {
         "prompt": {
           "en": "An attendance checker blocks checkout if a student's card is flagged. Given isSuspended = false, what is the value of NOT isSuspended?",
           "tr": "Bir yoklama kontrolcüsü öğrencinin kartı işaretliyse çıkışı engeller. isSuspended = false verildiğinde DEĞİL isSuspended değeri nedir?",
-          "fa": "یک بررسی‌کننده حضور و غیاب در صورت علامت‌دار بودن کارت دانشجو خروج را مسدود می‌کند. اگر isSuspended = false باشد، مقدار NOT isSuspended چیست؟"
+          "fa": "یک برنامهٔ بررسی حضور و غیاب در صورت علامت‌دار بودن کارت دانشجو خروج را مسدود می‌کند. اگر isSuspended = false باشد، مقدار NOT isSuspended چیست؟"
         },
         "options": [
           {
@@ -1765,8 +1765,8 @@ const checks = {
             "optionId": "b",
             "label": {
               "en": "Because maps cannot store the number 0",
-              "tr": "Eşlemeler 0 sayısını saklayamadığı için",
-              "fa": "چون نگاشت نمی‌تواند عدد ۰ نگه دارد"
+              "tr": "Anahtar-değer tablosuler 0 sayısını saklayamadığı için",
+              "fa": "چون جدول کلید-مقدار نمی‌تواند عدد ۰ نگه دارد"
             }
           },
           {
@@ -1813,8 +1813,8 @@ const checks = {
             "optionId": "a",
             "label": {
               "en": "A key-value map keyed by barcode",
-              "tr": "Barkod anahtarlı bir anahtar-değer eşlemesi",
-              "fa": "یک نگاشت کلید-مقدار با کلید بارکد"
+              "tr": "Barkod anahtarlı bir anahtar-değer anahtar-değer tablosusi",
+              "fa": "یک جدول کلید-مقدار کلید-مقدار با کلید بارکد"
             }
           },
           {
@@ -1900,8 +1900,8 @@ const checks = {
         "remediationGuideId": "separate-calculation-from-display",
         "reasoning": {
           "en": "Without a return statement, the caller receives None rather than the boolean result.",
-          "tr": "return olmadan çağıran taraf boolean sonuç yerine None alır.",
-          "fa": "بدون دستور return، فراخواننده به‌جای مقدار بولی، None دریافت می‌کند."
+          "tr": "return olmadan fonksiyonu çağıran kod boolean sonuç yerine None alır.",
+          "fa": "بدون دستور return، کد فراخوانی‌کننده به‌جای مقدار بولی، None دریافت می‌کند."
         }
       }
     ]
@@ -2437,8 +2437,8 @@ const checks = {
             "optionId": "b",
             "label": {
               "en": "Because Go maps crash on missing keys",
-              "tr": "Go eşlemeleri eksik anahtarda çöktüğü için",
-              "fa": "چون نگاشت‌های Go روی کلید ناموجود کرش می‌کنند"
+              "tr": "Go anahtar-değer tablosuleri eksik anahtarda çöktüğü için",
+              "fa": "چون جدول‌های کلید-مقدار Go روی کلید ناموجود کرش می‌کنند"
             }
           },
           {
@@ -2684,8 +2684,8 @@ const checks = {
         "remediationGuideId": "port-rule-across-three-languages",
         "reasoning": {
           "en": "Shared contract fixtures verify identical runtime behavior regardless of syntax conventions.",
-          "tr": "Ortak sözleşme testleri sözdizimi farklarına rağmen özdeş davranışı doğrular.",
-          "fa": "آزمون‌های قرارداد مشترک رفتار یکسان در زمان اجرا را مستقل از نحو زبان ثابت می‌کنند."
+          "tr": "ortak kural testleri sözdizimi farklarına rağmen özdeş davranışı doğrular.",
+          "fa": "آزمون‌های قوانین مشترک رفتار یکسان در زمان اجرا را مستقل از نحو زبان ثابت می‌کنند."
         }
       }
     ]
@@ -2765,8 +2765,8 @@ const checks = {
             "optionId": "a",
             "label": {
               "en": "To keep the diff small, explainable, and focused solely on the requested behavior",
-              "tr": "Kod farkını küçük, açıklanabilir ve yalnızca istenen davranışa odaklı tutmak için",
-              "fa": "تا تفاوت کد کوچک، قابل توضیح و متمرکز بر همان رفتار خواسته‌شده بماند"
+              "tr": "Kod değişikliğini (diff) küçük, açıklanabilir ve yalnızca istenen davranışa odaklı tutmak için",
+              "fa": "تا تغییرات کد (diff) کوچک، قابل توضیح و متمرکز بر همان رفتار خواسته‌شده بماند"
             }
           },
           {
@@ -2909,7 +2909,7 @@ const checks = {
         "reasoning": {
           "en": "Fixing assumptions in the plan prevents wasted edits and broken contracts.",
           "tr": "Planda düzeltme yapmak boşa harcanan düzenlemeleri önler.",
-          "fa": "اصلاح فرض در مرحلهٔ برنامه از ویرایش‌های بیهوده و شکستن قرارداد جلوگیری می‌کند."
+          "fa": "اصلاح فرض در مرحلهٔ برنامه از ویرایش‌های بیهوده و شکستن قانون مشترک جلوگیری می‌کند."
         }
       }
     ]
@@ -2925,7 +2925,7 @@ const checks = {
         "points": 1,
         "prompt": {
           "en": "Why should you verify a new regression test FAILS before applying the bug fix?",
-          "tr": "Yeni bir gerileme testinin düzeltmeden önce KALDIĞINI doğrulamak neden önemlidir?",
+          "tr": "Yeni bir regresyon testinin düzeltmeden önce KALDIĞINI doğrulamak neden önemlidir?",
           "fa": "چرا باید پیش از اعمال اصلاح، مطمئن شد که آزمون بازگشت جدید شکست می‌خورد؟"
         },
         "options": [
@@ -3038,7 +3038,7 @@ const checks = {
         "prompt": {
           "en": "Which diff change is a red flag for silent test weakening?",
           "tr": "Sessiz test zayıflatması için hangi fark değişikliği kırmızı bayraktır?",
-          "fa": "کدام تغییر در تفاوت کد نشانهٔ هشدار تضعیف پنهان آزمون است؟"
+          "fa": "کدام تغییر در تغییرات کد (diff) نشانهٔ هشدار تضعیف پنهان آزمون است؟"
         },
         "options": [
           {
@@ -3093,8 +3093,8 @@ const checks = {
         "points": 1,
         "prompt": {
           "en": "What is cross-file contract drift?",
-          "tr": "Dosyalar arası sözleşme kayması nedir?",
-          "fa": "ناهماهنگی قرارداد میان فایل‌ها به چه معناست؟"
+          "tr": "Dosyalar arası ortak kural kayması nedir?",
+          "fa": "ناهماهنگی قانون مشترک میان فایل‌ها به چه معناست؟"
         },
         "options": [
           {
@@ -3102,7 +3102,7 @@ const checks = {
             "label": {
               "en": "One file reflects a new rule while sibling implementations, fixtures, or docs still follow the old rule",
               "tr": "Bir dosya yeni kuralı uygularken kardeş dosyaların, testlerin veya belgelerin eski kuralda kalması",
-              "fa": "یک فایل قاعدهٔ جدید را اجرا می‌کند در حالی که فایل‌های هم‌تراز، آزمون‌ها یا مستندات روی قاعدهٔ قدیم مانده‌اند"
+              "fa": "یک فایل قانون جدید را اجرا می‌کند در حالی که فایل‌های هم‌تراز، آزمون‌ها یا مستندات روی قانون قدیم مانده‌اند"
             }
           },
           {
@@ -3133,7 +3133,7 @@ const checks = {
         "reasoning": {
           "en": "Drift happens when copies of a shared rule fall out of sync across files.",
           "tr": "Ortak bir kuralın kopyaları dosyalarda eşzamanlı güncellenmediğinde kayma oluşur.",
-          "fa": "وقتی نسخه‌های یک قرارداد مشترک هم‌زمان به‌روزرسانی نشوند ناهماهنگی رخ می‌دهد."
+          "fa": "وقتی نسخه‌های یک قوانین مشترک هم‌زمان به‌روزرسانی نشوند ناهماهنگی رخ می‌دهد."
         }
       }
     ]
@@ -3334,7 +3334,7 @@ const checks = {
             "label": {
               "en": "Because test runners ignore generic errors",
               "tr": "Test çalıştırıcıları genel hataları yok saydığı için",
-              "fa": "چون اجراکنندهٔ آزمون خطاهای عمومی را نادیده می‌گیرد"
+              "fa": "چون سرور اجرأ آزمون خطاهای عمومی را نادیده می‌گیرد"
             }
           },
           {
@@ -3541,7 +3541,7 @@ const checks = {
         "points": 1,
         "prompt": {
           "en": "Why should you rerun the full fixture suite—not only the new regression test—after editing code?",
-          "tr": "Kod düzenlemesinden sonra neden yalnızca yeni gerileme testini değil tüm test paketini çalıştırmalısın?",
+          "tr": "Kod düzenlemesinden sonra neden yalnızca yeni regresyon testini değil tüm test paketini çalıştırmalısın?",
           "fa": "چرا پس از اصلاح کد باید کل مجموعهٔ آزمون‌ها اجرا شود نه فقط آزمون بازگشت جدید؟"
         },
         "options": [
@@ -3710,7 +3710,7 @@ const checks = {
         "prompt": {
           "en": "Why is diff review still needed when every automated CI check passes?",
           "tr": "Tüm otomatik CI kontrolleri geçtiğinde neden hâlâ diff incelemesi gerekir?",
-          "fa": "چرا حتی با سبز شدن همهٔ بررسی‌های CI هنوز بازبینی تفاوت کد لازم است؟"
+          "fa": "چرا حتی با سبز شدن همهٔ بررسی‌های CI هنوز بازبینی تغییرات کد (diff) لازم است؟"
         },
         "options": [
           {
@@ -3821,8 +3821,8 @@ const checks = {
         "points": 1,
         "prompt": {
           "en": "What should `canLoanEquipment({ \"OSC-1\": 2 }, \"SCOPE-99\", true)` return under this contract?",
-          "tr": "Bu sözleşmeye göre `canLoanEquipment({ \"OSC-1\": 2 }, \"SCOPE-99\", true)` ne döndürmelidir?",
-          "fa": "طبق این قرارداد خروجی `canLoanEquipment({ \"OSC-1\": 2 }, \"SCOPE-99\", true)` چیست؟"
+          "tr": "Bu ortak kurallara göre `canLoanEquipment({ \"OSC-1\": 2 }, \"SCOPE-99\", true)` ne döndürmelidir?",
+          "fa": "طبق این قانون مشترک خروجی `canLoanEquipment({ \"OSC-1\": 2 }, \"SCOPE-99\", true)` چیست؟"
         },
         "options": [
           {
@@ -3933,8 +3933,8 @@ const checks = {
         "points": 1,
         "prompt": {
           "en": "Why is `attended * 100 >= 80 * totalSessions` safer than floating-point division in cross-language contracts?",
-          "tr": "Diller arası sözleşmelerde `attended * 100 >= 80 * totalSessions` neden ondalık bölmeden daha güvenlidir?",
-          "fa": "چرا `attended * 100 >= 80 * totalSessions` در قراردادهای چندزبانه امن‌تر از تقسیم اعشاری است؟"
+          "tr": "Diller arası ortak kurallerde `attended * 100 >= 80 * totalSessions` neden ondalık bölmeden daha güvenlidir?",
+          "fa": "چرا `attended * 100 >= 80 * totalSessions` در قانون مشترکهای چندزبانه امن‌تر از تقسیم اعشاری است؟"
         },
         "options": [
           {
@@ -3998,7 +3998,7 @@ const checks = {
             "label": {
               "en": "Both language runners execute the exact same shared fixture suite (including invalid cases) and pass",
               "tr": "Her iki dil çalıştırıcısının da geçersiz durumlar dahil aynı ortak fixture paketini çalıştırıp geçmesi",
-              "fa": "اجرا و قبولی هر دو اجراکننده روی دقیقاً همان مجموعهٔ fixture مشترک (شامل موارد نامعتبر)"
+              "fa": "اجرا و قبولی هر دو سرور اجرا روی دقیقاً همان مجموعهٔ fixture مشترک (شامل موارد نامعتبر)"
             }
           },
           {
