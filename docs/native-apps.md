@@ -27,7 +27,7 @@ Create the `native-release` GitHub environment and put the signing configuration
 | Apple notarization and TestFlight | `PUBLISH_TESTFLIGHT=true` to opt in to upload | `APPLE_API_KEY` (key ID), `APPLE_API_ISSUER`, `APPLE_API_KEY_P8` (App Store Connect private key contents) |
 | Windows Authenticode | `SIGNPATH_ORGANIZATION_ID`, optional `SIGNPATH_PROJECT_SLUG` and `SIGNPATH_POLICY_SLUG` | `SIGNPATH_API_TOKEN` |
 | Android | | `ANDROID_KEYSTORE` (base64), `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `ANDROID_STORE_PASSWORD` |
-| iOS | `APPLE_TEAM_ID` | `IOS_CERTIFICATE` (base64 Apple Distribution PKCS#12), `IOS_CERTIFICATE_PASSWORD`, `IOS_MOBILE_PROVISION` (base64 App Store profile for `com.keyvanarasteh.newgenerationcoding`) |
+| iOS | `APPLE_TEAM_ID` | `IOS_CERTIFICATE` (base64 Apple Distribution PKCS#12), `IOS_CERTIFICATE_PASSWORD`, `IOS_MOBILE_PROVISION` (base64 App Store profile for `com.qrofessor.coding`) |
 | Play internal testing upload | `PUBLISH_GOOGLE_PLAY=true` | `GOOGLE_PLAY_SERVICE_ACCOUNT` (service account JSON with release access) |
 
 Use a dedicated Tauri updater key pair and a distribution profile assigned to the course bundle ID. Configure a course-specific SignPath project before enabling Authenticode. The workflow verifies that signature and creates the Tauri signature after Authenticode modifies the installer. Use an App Store Connect API key with access to the course record and the required upload permissions.

@@ -333,7 +333,7 @@ jobs:
       - uses: r0adkll/upload-google-play@eb49699984a39f23558439581660aa6f088acfd6 # v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
-          packageName: com.keyvanarasteh.newgenerationcoding
+          packageName: com.qrofessor.coding
           releaseFiles: New-Generation-Coding-Android.aab
           tracks: internal
           status: completed

@@ -3,7 +3,7 @@
   "productName": "New Generation Coding",
   "mainBinaryName": "new-generation-coding",
   "version": "0.1.0",
-  "identifier": "com.keyvanarasteh.newgenerationcoding",
+  "identifier": "com.qrofessor.coding",
   "build": {
     "frontendDist": "../dist-native",
     "beforeBuildCommand": "npm run build:native"
