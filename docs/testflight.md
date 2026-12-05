@@ -1,5 +1,7 @@
 # TestFlight release operations
 
+The same workflow and App Store Connect client deliver iOS and macOS. Both use bundle ID `com.qrofessor.coding` on the **New Generation Coding** record. iOS is the default platform. See [macOS delivery](#macos-delivery) for the Mac App Store package.
+
 The [TestFlight distribution workflow](../.github/workflows/testflight.yml) uses the signed App Store Connect IPA published by the native release workflow. GitHub Actions builds the IPA with stable Xcode 26 and an opaque iOS asset catalog. The native workflow sets `CFBundleVersion` to its GitHub run number and verifies the signed IPA before staging it. The publisher checks the GitHub release checksum and the IPA’s bundle ID, marketing version, build number, and platform before sending it to Apple.
 
 ## Configuration
@@ -36,3 +38,30 @@ gh workflow run testflight.yml --ref native-v0.1.3 -f operation=distribute -f bu
 | `publish` | Validates the IPA identity and release checksum, uploads if Apple lacks the exact build, waits for processing, and runs distribution. |
 
 Choose the exact build number from **status** when a marketing version has multiple builds. A failed, invalid, or expired build requires a new build number. A processing timeout can be retried with **distribute** while Apple finishes. Each run attaches a `testflight-report` artifact with the selected version, upload result, and handoff status. Successful upload and Beta App Review approval are separate App Store Connect states.
+
+## macOS delivery
+
+Set the repository variable `PUBLISH_MACOS_TESTFLIGHT=true` to enable it. After the GitHub release publishes, the `macos-testflight` job builds a universal, App Sandbox-enabled app, signs it and its installer, verifies both, and attaches `New-Generation-Coding-macOS-AppStore.pkg` with `SHA256SUMS-macOS-AppStore.txt` to the release. The package is for Apple only; learners install Developer ID DMGs or use TestFlight. A failure here leaves the other installers and their update feeds published.
+
+| `native-release` setting | Value |
+| --- | --- |
+| Secret `MACOS_APP_STORE_PROVISION_PROFILE` | Base64 Mac App Store Connect profile **New Generation Coding macOS App Store** (expires 2027-07-12). |
+| Secrets `MACOS_APP_STORE_APP_CERTIFICATE`, `MACOS_APP_STORE_APP_CERTIFICATE_PASSWORD` | Base64 Apple Distribution PKCS#12 and its export password. |
+| Secrets `MACOS_APP_STORE_INSTALLER_CERTIFICATE`, `MACOS_APP_STORE_INSTALLER_CERTIFICATE_PASSWORD` | Base64 Mac Installer Distribution PKCS#12 and its export password. |
+| Variables `MACOS_APP_STORE_APP_SIGNING_IDENTITY`, `MACOS_APP_STORE_INSTALLER_SIGNING_IDENTITY` | Full Keychain names of the two identities. |
+
+It also reuses `APPLE_TEAM_ID` and the three App Store Connect key secrets. To store the five secrets:
+
+1. In [Apple Developer profiles](https://developer.apple.com/account/resources/profiles/list), download **New Generation Coding macOS App Store** to a folder outside the repository.
+2. In Keychain Access, under **My Certificates**, export **Apple Distribution: Keyvan Arasteh** and **3rd Party Mac Developer Installer: Keyvan Arasteh** as two password-protected `.p12` files.
+3. Run `scripts/native/set-macos-appstore-secrets.sh PROFILE APP.p12 INSTALLER.p12`, then move the `.p12` files to encrypted storage or delete them.
+
+The Apple Distribution certificate, installer certificate, and profile expire in July 2027.
+
+`status`, `validate`, `upload`, `distribute`, and `publish` accept `-f platform=macos` and select only macOS builds:
+
+```sh
+gh workflow run testflight.yml --ref native-v0.1.4 -f platform=macos -f operation=status
+```
+
+A release tag must contain the macOS publisher. If a run fails after the package was attached, re-running the job reuses that package. Apple build numbers come from the Native apps run number.

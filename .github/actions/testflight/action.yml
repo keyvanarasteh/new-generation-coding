@@ -1,4 +1,4 @@
-name: Deliver an iOS build to TestFlight
+name: Deliver an Apple build to TestFlight
 description: Verify and deliver a native release using the caller’s protected Apple credentials.
 inputs:
   release-tag:
@@ -7,6 +7,11 @@ inputs:
   operation:
     description: TestFlight operation to run.
     required: true
+  platform:
+    description: ios or macos.
+    default: ios
+  team-id:
+    description: Apple team ID used to verify the macOS package.
   build-number:
     description: Exact build number for status or recovery.
   apple-key:
@@ -52,20 +57,28 @@ runs:
         xcode=$(find /Applications -maxdepth 1 -name 'Xcode_26*.app' ! -iname '*beta*' -print | sort -V | tail -n 1)
         test -n "$xcode"
         sudo xcode-select --switch "$xcode/Contents/Developer"
-    - name: Get the published and checksummed IPA
+    - name: Get the published and checksummed package
       if: inputs.operation != 'status' && inputs.operation != 'distribute'
       env:
         GH_TOKEN: ${{ github.token }}
         RELEASE_TAG: ${{ inputs.release-tag }}
+        PLATFORM: ${{ inputs.platform }}
       shell: bash
       run: |
+        case "$PLATFORM" in
+          ios) package=New-Generation-Coding-iOS.ipa; sums=SHA256SUMS.txt ;;
+          macos) package=New-Generation-Coding-macOS-AppStore.pkg; sums=SHA256SUMS-macOS-AppStore.txt ;;
+          *) echo "Unknown platform" >&2; exit 1 ;;
+        esac
         draft=$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft)
         test "$draft" = false
-        gh release download "$RELEASE_TAG" --pattern New-Generation-Coding-iOS.ipa --pattern SHA256SUMS.txt --dir testflight-input
+        gh release download "$RELEASE_TAG" --pattern "$package" --pattern "$sums" --dir testflight-input
     - name: Run the TestFlight operation
       env:
         RELEASE_TAG: ${{ inputs.release-tag }}
         OPERATION: ${{ inputs.operation }}
+        PLATFORM: ${{ inputs.platform }}
+        APPLE_TEAM_ID: ${{ inputs.team-id }}
         BUILD_NUMBER: ${{ inputs.build-number }}
         APPLE_API_KEY: ${{ inputs.apple-key }}
         APPLE_API_ISSUER: ${{ inputs.apple-issuer }}
@@ -76,15 +89,19 @@ runs:
         TESTFLIGHT_SUBMIT_EXTERNAL_REVIEW: ${{ inputs.external-review }}
       shell: bash
       run: |
-        args=(--version "${RELEASE_TAG#native-v}" --report testflight-report.json)
+        args=(--version "${RELEASE_TAG#native-v}" --platform "$PLATFORM" --report testflight-report.json)
         if [[ -n "$BUILD_NUMBER" ]]; then args+=(--build "$BUILD_NUMBER"); fi
         if [[ "$OPERATION" != status && "$OPERATION" != distribute ]]; then
-          args+=(--ipa testflight-input/New-Generation-Coding-iOS.ipa --checksums testflight-input/SHA256SUMS.txt)
+          if [[ "$PLATFORM" == macos ]]; then
+            args+=(--package testflight-input/New-Generation-Coding-macOS-AppStore.pkg --checksums testflight-input/SHA256SUMS-macOS-AppStore.txt)
+          else
+            args+=(--package testflight-input/New-Generation-Coding-iOS.ipa --checksums testflight-input/SHA256SUMS.txt)
+          fi
         fi
         node scripts/native/testflight.mjs "$OPERATION" "${args[@]}"
     - uses: actions/upload-artifact@v4
       if: always()
       with:
-        name: testflight-report
+        name: testflight-report-${{ inputs.platform }}
         path: testflight-report.json
         if-no-files-found: ignore
