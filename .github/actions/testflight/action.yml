@@ -1,0 +1,90 @@
+name: Deliver an iOS build to TestFlight
+description: Verify and deliver a native release using the caller’s protected Apple credentials.
+inputs:
+  release-tag:
+    description: Native tag containing the target marketing version.
+    required: true
+  operation:
+    description: TestFlight operation to run.
+    required: true
+  build-number:
+    description: Exact build number for status or recovery.
+  apple-key:
+    description: App Store Connect key ID.
+    required: true
+  apple-issuer:
+    description: App Store Connect issuer ID.
+    required: true
+  apple-private-key:
+    description: App Store Connect private key.
+    required: true
+  app-id:
+    description: Expected App Store Connect numeric app ID.
+  groups:
+    description: Optional comma-separated beta groups.
+  notes:
+    description: Optional What to Test notes keyed by locale.
+  external-review:
+    description: Whether to allow Beta App Review.
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v6
+      with:
+        node-version: 24
+    - name: Verify the workflow and target release tags
+      env:
+        RELEASE_TAG: ${{ inputs.release-tag }}
+      shell: bash
+      run: |
+        pattern='^native-v[0-9]+\.[0-9]+\.[0-9]+$'
+        [[ "$GITHUB_REF_NAME" =~ $pattern && "$RELEASE_TAG" =~ $pattern ]]
+        commit=$(git rev-parse "refs/tags/${RELEASE_TAG}^{commit}")
+        git merge-base --is-ancestor HEAD origin/main
+        git merge-base --is-ancestor "$commit" HEAD
+        version=$(git show "${commit}:src-tauri/tauri.conf.json" | jq -er .version)
+        test "$RELEASE_TAG" = "native-v$version"
+    - name: Select stable Xcode
+      if: inputs.operation != 'status' && inputs.operation != 'distribute'
+      shell: bash
+      run: |
+        xcode=$(find /Applications -maxdepth 1 -name 'Xcode_26*.app' ! -iname '*beta*' -print | sort -V | tail -n 1)
+        test -n "$xcode"
+        sudo xcode-select --switch "$xcode/Contents/Developer"
+    - name: Get the published and checksummed IPA
+      if: inputs.operation != 'status' && inputs.operation != 'distribute'
+      env:
+        GH_TOKEN: ${{ github.token }}
+        RELEASE_TAG: ${{ inputs.release-tag }}
+      shell: bash
+      run: |
+        draft=$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft)
+        test "$draft" = false
+        gh release download "$RELEASE_TAG" --pattern New-Generation-Coding-iOS.ipa --pattern SHA256SUMS.txt --dir testflight-input
+    - name: Run the TestFlight operation
+      env:
+        RELEASE_TAG: ${{ inputs.release-tag }}
+        OPERATION: ${{ inputs.operation }}
+        BUILD_NUMBER: ${{ inputs.build-number }}
+        APPLE_API_KEY: ${{ inputs.apple-key }}
+        APPLE_API_ISSUER: ${{ inputs.apple-issuer }}
+        APPLE_API_KEY_P8: ${{ inputs.apple-private-key }}
+        TESTFLIGHT_APP_ID: ${{ inputs.app-id }}
+        TESTFLIGHT_GROUPS: ${{ inputs.groups }}
+        TESTFLIGHT_NOTES_JSON: ${{ inputs.notes }}
+        TESTFLIGHT_SUBMIT_EXTERNAL_REVIEW: ${{ inputs.external-review }}
+      shell: bash
+      run: |
+        args=(--version "${RELEASE_TAG#native-v}" --report testflight-report.json)
+        if [[ -n "$BUILD_NUMBER" ]]; then args+=(--build "$BUILD_NUMBER"); fi
+        if [[ "$OPERATION" != status && "$OPERATION" != distribute ]]; then
+          args+=(--ipa testflight-input/New-Generation-Coding-iOS.ipa --checksums testflight-input/SHA256SUMS.txt)
+        fi
+        node scripts/native/testflight.mjs "$OPERATION" "${args[@]}"
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: testflight-report
+        path: testflight-report.json
+        if-no-files-found: ignore

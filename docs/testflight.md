@@ -4,7 +4,7 @@ The [TestFlight distribution workflow](../.github/workflows/testflight.yml) uses
 
 ## Configuration
 
-Keep the Apple credentials in the protected `native-release` environment. The signed native release provisions the IPA with the separate certificate and profile listed in the [native release guide](native-apps.md).
+Keep the Apple credentials in the protected `native-release` environment. Both the automatic release job and the manual TestFlight job load credentials directly from that environment and use the same publishing action. The signed native release provisions the IPA with the separate certificate and profile listed in the [native release guide](native-apps.md).
 
 | Setting | Purpose |
 | --- | --- |
