@@ -22,7 +22,7 @@ Check every item before task 1. Each check reads LocalLM `master` or this branch
 - [ ] Phase 5 results: the panel's RTL and `:lang()` font rules are compared with the course's Persian (Vazirmatn, RTL) handling, and any rule the course should share is added to tasks 3 and 15. PWA and release changes are read for theme-color and manifest color only; course PWA behavior stays out of scope.
 - [ ] Phase 6.3 results: `panel/lat.md/ux-adoption.md` and `panel/lat.md/` component pages are read. Where the adoption guide's recipe differs from these tasks, the tasks follow the guide unless a course constraint in Scope says otherwise; each difference is noted in the PR body.
 - [ ] Brand check: the Step by Step artwork uses the panel colors (`#0071e3`, `#2997ff`, `#1d1d1f`, `#f5f5f7`). If the token diff changed any of these, the mark is re-exported with `node scripts/export-brand-assets.mjs` as part of task 13.
-- [ ] Branch is current: rebased on the latest `origin/main`, the working tree is clean (commit or drop uncommitted work such as `scripts/native/icons.mjs` first), and `private` and `origin` point at the same commit.
+- [ ] Rebase before start: fetch and rebase this branch on the latest `origin/main` right before task 1, then push to `private` and `origin`. The working tree is clean (commit or drop uncommitted work such as `scripts/native/icons.mjs` first), and `private` and `origin` point at the same commit.
 - [ ] Baseline: the last CI run on `main` is green. Use it as the before-state; do not re-run the suites locally to get one.
 
 ## Scope and constraints
@@ -72,15 +72,19 @@ Work order: implement every task first, then run the verification once at the en
 17. [ ] Reverse parity: list course patterns the panel does not have (for example the lesson wizard, micro-exams, and flowchart) as a proposal for the panel component catalog. Keep the proposal outside this repository; nothing from it is committed here.
 18. [ ] Update `lat.md/experience.md` to describe the new token language.
 
+19. [ ] Rebase before merge: fetch and rebase on the latest `origin/main`, resolve conflicts, and push with `--force-with-lease` to `private` and `origin`. Then run the verification below.
+
 ## Verification
 
-Run once, after all tasks, in this order, one after another (not in parallel, so timing-sensitive checks do not flake). When a step fails, fix it and re-run from that step only.
+Run once, after the pre-merge rebase (task 19), in this order, one after another (not in parallel, so timing-sensitive checks do not flake). When a step fails, fix it and re-run from that step only.
 
 1. `npm run test:examples`
 2. Pages-base production build (`SITE_BASE` set)
 3. Browser suite (`npm test`)
 4. Native build (`PUBLIC_NATIVE_APP=1`) and native suite
 5. `lat check`
+
+If `origin/main` moves again before the merge, rebase once more and re-run only the steps that cover the files the new `main` commits changed.
 
 ## Acceptance cases
 
