@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { cp, mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -29,11 +29,40 @@ await Promise.all([
   writeFile(new URL('icons.json', sources), JSON.stringify(manifest)),
 ]);
 
-const result = spawnSync(process.execPath, [cli, 'icon', fileURLToPath(new URL('icons.json', sources)), '--output', fileURLToPath(iconRoot)], { stdio: 'inherit' });
-if (result.error) throw result.error;
-if (result.status !== 0) process.exit(result.status ?? 1);
+async function exists(path) {
+  try {
+    await stat(path);
+    return true;
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    return false;
+  }
+}
 
-const android = fileURLToPath(new URL('android/', iconRoot));
+const launcher = 'mipmap-anydpi-v26/ic_launcher.xml';
+async function generatePortableIcons() {
+  const stage = await mkdtemp(fileURLToPath(new URL('.portable-', iconRoot)));
+  try {
+    const result = spawnSync(process.execPath, [cli, 'icon', fileURLToPath(new URL('icons.json', sources)), '--output', stage], { stdio: 'inherit' });
+    if (result.error) throw result.error;
+    if (result.status !== 0) throw new Error(`Tauri icon generation exited with status ${result.status}`);
+
+    const android = await exists(join(stage, 'android', launcher));
+    const ios = await exists(join(stage, 'ios'));
+    for (const entry of await readdir(stage)) {
+      await cp(join(stage, entry), join(fileURLToPath(iconRoot), entry), { recursive: true });
+    }
+    return { android, ios };
+  } finally {
+    await rm(stage, { recursive: true, force: true });
+  }
+}
+
+// Tauri can send icons directly to an initialized native project even with --output.
+const portable = await generatePortableIcons();
+const androidProject = new URL('../../src-tauri/gen/android/app/src/main/res/', import.meta.url);
+const portableAndroid = new URL('android/', iconRoot);
+const android = fileURLToPath(portable.android ? portableAndroid : androidProject);
 const adaptive26 = join(android, 'mipmap-anydpi-v26');
 const adaptive33 = join(android, 'mipmap-anydpi-v33');
 const adaptive = await readFile(join(adaptive26, 'ic_launcher.xml'), 'utf8');
@@ -63,15 +92,11 @@ for (const density of (await readdir(android)).filter((name) => /^mipmap-[a-z]+d
   }
 }
 
-// Explicit output keeps the portable files in one location, even after either
-// mobile project is initialized. Copy the matching platform into native builds.
-for (const [platform, target] of [
-  ['android', '../../src-tauri/gen/android/app/src/main/res/'],
-  ['ios', '../../src-tauri/gen/apple/Assets.xcassets/AppIcon.appiconset/'],
-]) {
-  const project = new URL(target, import.meta.url);
-  const generated = await stat(project).catch((error) => {
-    if (error.code !== 'ENOENT') throw error;
-  });
-  if (generated?.isDirectory()) await cp(new URL(`${platform}/`, iconRoot), project, { recursive: true });
+if (portable.android && await exists(androidProject)) {
+  await cp(portableAndroid, androidProject, { recursive: true });
+}
+const iosProject = new URL('../../src-tauri/gen/apple/Assets.xcassets/AppIcon.appiconset/', import.meta.url);
+const portableIos = new URL('ios/', iconRoot);
+if (portable.ios && await exists(iosProject)) {
+  await cp(portableIos, iosProject, { recursive: true });
 }
