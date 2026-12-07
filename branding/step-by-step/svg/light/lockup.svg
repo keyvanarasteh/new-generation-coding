@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="452" height="112" viewBox="0 0 452 112" role="img">
+  <title>New Generation Coding Step by Step logo, light</title>
+  <svg x="0" y="0" width="112" height="112" viewBox="0 0 64 64">
+
+  <g transform="scale(.444444444444)">
+    <path id="steps" d="M27 104H51V83H73V62H95" fill="none" stroke="#1d1d1f" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+    <rect id="milestone" x="94" y="35" width="22" height="22" fill="#0071e3"/>
+  </g>
+</svg>
+
+  <text x="119" y="49" fill="#1d1d1f" font-family="Arial, sans-serif" font-weight="700" font-size="36" letter-spacing="-1">New Generation<tspan x="119" dy="38">Coding</tspan></text>
+</svg>

@@ -1,0 +1,21 @@
+---
+import { loadIconArtwork } from '../../scripts/icon-artwork.mjs';
+
+interface Props {
+  size: 28 | 72;
+}
+
+const { size } = Astro.props;
+const { favicon } = await loadIconArtwork();
+const mark = favicon
+  .replace('width="1024" height="1024"', `width="${size}" height="${size}"`)
+  .replaceAll(' id="', ' data-icon-layer="');
+---
+<span class="course-mark" aria-hidden="true" set:html={mark} />
+
+<style>
+  .course-mark { display: inline-flex; }
+  .course-mark :global([data-icon-layer="tile"]) { fill: light-dark(#ffffff, #161617); }
+  .course-mark :global([data-icon-layer="steps"]) { stroke: light-dark(#1d1d1f, #f5f5f7); }
+  .course-mark :global([data-icon-layer="milestone"]) { fill: light-dark(#0071e3, #2997ff); }
+</style>

@@ -1,14 +1,16 @@
 # New Generation Coding by Qrofessor
 
-![Transparent logo, browser icon, three Apple appearances, and 16, 32, and 48 pixel favicon samples](media/course-icons.png)
+![Step by Step icon in light, dark, tinted, and favicon sizes](media/course-icons.png)
 
-The Q links the course to the Qrofessor product family. The diamond is the decision symbol learners use in their first flowcharts. It uses the UX palette’s pale-gold highlight `#f3e4ac` alongside ivory `#f7f5ed` and the iUX Q-Core ink `#171c24`. The circular Q and diagonal tail take cues from the iQ family’s Q-Core and q-toefl marks. The artwork was drawn for this course.
-
-The Q spans 39.56 units on a 64-unit square, approximately 61.8% of the canvas. The diamond measures about 15 units corner to corner before rounding, another two golden-ratio steps down from the Q. The wordmark sits beside the icon in the course header, in the learner’s language.
+**Step by Step** was selected from the 0–100 micro-guide concepts. The three steps represent building one skill at a time. The blue square marks a milestone. The artwork uses localLM’s light and dark panel colors.
 
 | Surface | Artwork |
 | --- | --- |
-| Logo | The Astro build exports a transparent mark for light surfaces at `dist/pwa/brand-mark.svg`. |
-| Browser | [The SVG master](../public/favicon.svg) is also the browser favicon. The build outputs 16, 32, and 48 px PNGs and ICO entries, plus a monochrome Safari pinned-tab mark. |
-| Home screen | The Astro build generates regular, maskable, and Apple touch icons. Maskable artwork is inset within the central 80% safe circle. |
-| Native | `npm run icons:native` generates desktop and Android launcher assets. Android uses a separate adaptive foreground and monochrome layer. The iOS asset catalog uses opaque, full-bleed squares with default, dark, and tinted appearances. Apple applies the corner mask. [Apple app icon guidance](https://developer.apple.com/design/human-interface-guidelines/app-icons) |
+| Logo | [Light, dark, and monochrome SVGs](../branding/step-by-step/svg), with editable background, steps, and milestone layers. The course header and splash pair the mark with each locale’s course name or accessible name. |
+| Browser | [The SVG master](../public/favicon.svg) also drives the generated light and dark SVG and PNG favicons, legacy ICO, and monochrome Safari pin. |
+| Home screen | The Astro build generates regular and maskable install icons, Apple touch icons, and light and dark startup artwork. |
+| Apple | [Icon Composer and asset catalog](../branding/step-by-step/apple) sources provide default, dark, and tinted appearances. The Tauri iOS pipeline renders the opaque asset catalog, and the desktop bundle uses the ICNS. |
+| Android | [Launcher resources](../branding/step-by-step/android) include standard and round artwork, day and night variants, adaptive foregrounds, monochrome artwork for themed icons, and the Play listing image. |
+| Desktop | The [desktop files](../branding/step-by-step/desktop) include Mac ICNS, Windows ICO and Store tiles, and PNGs for Linux and other surfaces. |
+
+For a refresh, run `SITE_BASE=/new-generation-coding/ npm run build`, `npm run icons:native`, and `node scripts/export-brand-assets.mjs`. The export command packages the same generated artwork the builds use. The [native build guide](native-apps.md) covers region and signing setup.

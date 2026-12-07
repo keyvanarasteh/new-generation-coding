@@ -14,7 +14,7 @@ Restyle the course's visual language — color tokens, surfaces, typography role
 ## Scope and constraints
 
 - In scope: `src/styles.css`, the scoped styles in `CourseSplash`, `Flowchart`, `Assessment`, `AnalyticsConsent`, `PwaControls`, and `MicroExams`, component markup where chrome changes, inline scripts that hardcode UI timings, theme-color and manifest/startup assets, tests, and the [experience LAT node](../../lat.md/experience.md).
-- Out of scope: curriculum content, lesson IDs, PWA and progress behavior, network timeouts, native Rust code, the [course mark](../../docs/brand.md), and LocalLM branding assets.
+- Out of scope: curriculum content, lesson IDs, PWA and progress behavior, network timeouts, native Rust code and LocalLM branding assets. The separately approved [Step by Step course mark](../../docs/brand.md) is included on this branch.
 - Keep: the System/Light/Dark choice with `data-color-mode`; platform typography (Apple text roles with SF and Dynamic Type, Material 3 roles with Roboto, Vazirmatn with natural spacing for Persian); logical properties for RTL; `prefers-reduced-motion` gating; `forced-colors` support in the flowchart; visible focus and keyboard operation; core content readable without JavaScript; contrast targets enforced by the browser suite.
 
 ## Panel values to replicate

@@ -41,7 +41,7 @@ async function generateIcons(root) {
   const folder = join(root, 'pwa');
   const launchFolder = join(folder, 'startup');
   await mkdir(launchFolder, { recursive: true });
-  const { favicon, glyph, background, logo, monochrome, apple } = await loadIconArtwork();
+  const { favicon, faviconDark, glyph, background, logo, logoDark, monochrome, apple } = await loadIconArtwork();
   const opaque = [...manifestIcons, ...touchSizes.map((size) => ({ file: `apple-touch-icon-${size}.png`, size }))];
 
   for (const { file, size, purpose } of opaque) {
@@ -55,14 +55,18 @@ async function generateIcons(root) {
     const png = await sharp(Buffer.from(favicon)).resize(size, size).png().toBuffer();
     favicons.push({ size, png });
     await writeFile(join(folder, `favicon-${size}.png`), png);
+    const darkPng = await sharp(Buffer.from(faviconDark)).resize(size, size).png().toBuffer();
+    await writeFile(join(folder, `favicon-${size}-dark.png`), darkPng);
   }
   await writeFile(join(root, 'favicon.ico'), ico(favicons));
   await writeFile(join(root, 'apple-touch-icon.png'), await readFile(join(folder, 'apple-touch-icon-180.png')));
   await writeFile(join(folder, 'safari-pinned-tab.svg'), monochrome);
   await writeFile(join(folder, 'brand-mark.svg'), logo);
+  await writeFile(join(folder, 'brand-mark-dark.svg'), logoDark);
+  await writeFile(join(folder, 'favicon-dark.svg'), faviconDark);
 
   for (const { width, height, file, mode } of launchImages) {
-    await writeFile(join(launchFolder, file), await image(width, height, favicon, 0.21, theme[mode]));
+    await writeFile(join(launchFolder, file), await image(width, height, mode === 'dark' ? faviconDark : favicon, 0.21, theme[mode]));
   }
 }
 

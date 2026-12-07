@@ -1,0 +1,79 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "srgb:1.00000000,1.00000000,1.00000000,1.0"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "srgb:0.08627451,0.08627451,0.09019608,1.0"
+      }
+    },
+    {
+      "appearance": "tinted",
+      "value": {
+        "solid": "srgb:0.08627451,0.08627451,0.09019608,1.0"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "Step by Step",
+      "layers": [
+        {
+          "name": "steps",
+          "image-name": "steps.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.11372549,0.11372549,0.12156863,1.0"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.96078431,0.96078431,0.96862745,1.0"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "srgb:0.96078431,0.96078431,0.96862745,1.0"
+              }
+            }
+          ]
+        },
+        {
+          "name": "milestone",
+          "image-name": "milestone.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.00000000,0.44313725,0.89019608,1.0"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.16078431,0.59215686,1.00000000,1.0"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "srgb:0.82352941,0.82352941,0.84313725,1.0"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}

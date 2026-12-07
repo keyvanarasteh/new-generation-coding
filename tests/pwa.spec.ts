@@ -13,6 +13,14 @@ test('manifests share an install ID and use the correct locale, paths, and icons
   ]) {
     await page.goto(prefix);
     await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', scope + manifest);
+    const headerMark = page.locator('.brand [data-icon-layer="milestone"]');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(headerMark).toHaveCSS('fill', 'rgb(0, 113, 227)');
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect(headerMark).toHaveCSS('fill', 'rgb(41, 151, 255)');
+    const darkFavicon = page.locator('link[rel="icon"][media="(prefers-color-scheme: dark)"]');
+    await expect(darkFavicon).toHaveAttribute('href', scope + 'pwa/favicon-dark.svg');
+    expect((await request.get('pwa/favicon-dark.svg')).ok()).toBe(true);
     const response = await request.get(manifest);
     expect(response.ok()).toBe(true);
     expect(response.headers()['content-type']).toContain('application/manifest+json');

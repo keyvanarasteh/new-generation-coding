@@ -14,6 +14,6 @@ Keep the course readable on small and large screens. Let the learner reach their
 
 ## Course identity
 
-The [Qrofessor course mark](../docs/brand.md) combines a Q with a flowchart decision diamond. The wordmark uses the localized course name.
+The [Step by Step course mark](../docs/brand.md) represents progress through micro-guides with a blue milestone. The header and splash artwork follows the learner’s selected light or dark mode.
 
-The [SVG artwork](../public/favicon.svg) supplies the header, splash, favicon, generated PWA and Apple touch icons, and native launchers. Android uses separate adaptive foreground and monochrome artwork. iOS uses a full-bleed square with dark and tinted variants. See the [native build guide](../docs/native-apps.md).
+The [SVG artwork](../public/favicon.svg) supplies the header, splash, favicon, generated PWA and Apple touch icons, and native launchers. The [shared header and splash component](../src/components/CourseMark.astro) uses the same mark. Android uses adaptive foregrounds, day and night resources, and monochrome artwork. iOS uses a full-bleed square with dark and tinted variants. See the [native build guide](../docs/native-apps.md).

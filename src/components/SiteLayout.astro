@@ -2,6 +2,7 @@
 import { locales, type Locale } from '../content';
 import '../styles.css';
 import CourseSplash from './CourseSplash.astro';
+import CourseMark from './CourseMark.astro';
 import MobileNavigation from './MobileNavigation.astro';
 import PwaStatus from './PwaStatus.astro';
 import PwaHead from './PwaHead.astro';
@@ -86,7 +87,7 @@ const analyticsPage = Astro.site && (!path || path.startsWith('learn/')) ? local
     <header class="site-header">
       <div class="frame header-content">
         <a class="brand" href={homePath(locale)} aria-label={copy.brand}>
-          <img src={`${base}/favicon.svg`} alt="" width="28" height="28" />
+          <CourseMark size={28} />
         </a>
         <nav class="header-nav" aria-label={support.navigation}>
           <a class="header-curriculum" href={`${homePath(locale)}#curriculum`}>

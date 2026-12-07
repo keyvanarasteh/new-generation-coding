@@ -99,3 +99,6 @@ const themeKey = `ngc-color-mode:${base}/`;
   </>
 )}
 <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" sizes="any" />
+{import.meta.env.PROD && import.meta.env.PUBLIC_NATIVE_APP !== '1' && (
+  <link rel="icon" href={`${base}/pwa/favicon-dark.svg`} type="image/svg+xml" sizes="any" media="(prefers-color-scheme: dark)" />
+)}

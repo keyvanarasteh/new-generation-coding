@@ -3,7 +3,7 @@ export const theme = {
   dark: '#101714',
 };
 
-export const iconInk = '#171c24';
+export const iconInk = '#1d1d1f';
 
 export const touchSizes = [120, 152, 167, 180];
 export const faviconSizes = [16, 32, 48];
