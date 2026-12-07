@@ -1,15 +1,29 @@
 # Align course UX with the LocalLM panel design system
 
-Status: plan-only draft awaiting implementation.
+Status: plan-only draft. Implementation starts when every item in the start gate below is checked.
 
 Restyle the course's visual language — color tokens, surfaces, typography roles, radii, shadows, control styling, navigation chrome, and motion — so every view matches the LocalLM panel design system (an apple.com-derived `--sk-*` token language), while keeping all existing course behavior. Implementation replicates token values and styling patterns only; no external source is committed to this repository.
 
 ## Reference
 
 - Values in this plan were checked against the panel at LocalLM `master` `701356d` (2026-12-08): `panel/src/styles/` (`apple-tokens.css`, `motion.css`, `focus.css`, `typography.css`, `ui-controls.css`), `panel/src/lib/timing.ts`, and the specs in `panel/docs/`.
-- Two upstream changes are pending and are rechecked in task 1: the component and parity work in LocalLM PR #31 (adds a global `[hidden]` reset and more components), and the panel's accessibility and QA phase, which may change focus and contrast rules.
+- LocalLM PR #31 (component and parity work, global `[hidden]` reset, deterministic snapshot capture) merged as `c80d80e`, and PR #41 (LocalLM's Local Grid branding) as `b99e344`. Neither changed the values in the table below.
+- Still pending upstream: the panel's Phase 4 (accessibility and QA), Phase 5 (i18n, RTL, PWA, release), and the Phase 6.3 knowledge-graph re-sync, which updates `panel/lat.md/ux-adoption.md`, the panel's guide for applying its UX to another repository. See the start gate.
 - The LocalLM "Local Grid" branding (LocalLM PR #41) is LocalLM's own identity. It is not imported here; the [course mark](../../docs/brand.md) stays.
 - Mapping, not copying: the panel themes with `.theme-dark` and `.theme-light` classes plus `prefers-color-scheme`; the course keeps its `data-color-mode` attribute and `light-dark()` tokens and only takes the panel's values.
+
+## Start gate
+
+Check every item before task 1. Each check reads LocalLM `master` or this branch; none of them runs a build or test suite.
+
+- [ ] LocalLM Phases 4 (4.1 and 4.2), 5 (5.1 and 5.2), and 6.3 are merged: their PRs are closed as merged and `PLAN.md` marks them shipped. Record the LocalLM `master` commit here as the new reference.
+- [ ] Token diff: `git diff 701356d..<new master> -- panel/src/styles panel/src/lib/timing.ts panel/docs` is reviewed, and every changed value is copied into the table below (and nothing else).
+- [ ] Phase 4 results: the contrast audit's final light and dark values (AA body, AAA headlines), any focus or keyboard rule it changed, and the patterns axe flagged in the panel are applied to the table and tasks 2, 8, and 15.
+- [ ] Phase 5 results: the panel's RTL and `:lang()` font rules are compared with the course's Persian (Vazirmatn, RTL) handling, and any rule the course should share is added to tasks 3 and 15. PWA and release changes are read for theme-color and manifest color only; course PWA behavior stays out of scope.
+- [ ] Phase 6.3 results: `panel/lat.md/ux-adoption.md` and `panel/lat.md/` component pages are read. Where the adoption guide's recipe differs from these tasks, the tasks follow the guide unless a course constraint in Scope says otherwise; each difference is noted in the PR body.
+- [ ] Brand check: the Step by Step artwork uses the panel colors (`#0071e3`, `#2997ff`, `#1d1d1f`, `#f5f5f7`). If the token diff changed any of these, the mark is re-exported with `node scripts/export-brand-assets.mjs` as part of task 13.
+- [ ] Branch is current: rebased on the latest `origin/main`, the working tree is clean (commit or drop uncommitted work such as `scripts/native/icons.mjs` first), and `private` and `origin` point at the same commit.
+- [ ] Baseline: the last CI run on `main` is green. Use it as the before-state; do not re-run the suites locally to get one.
 
 ## Scope and constraints
 
@@ -39,7 +53,7 @@ Restyle the course's visual language — color tokens, surfaces, typography role
 
 Work order: implement every task first, then run the verification once at the end (see Verification). Do not run the build, browser suite, or native suite after each task.
 
-1. [ ] Recheck the panel reference: compare `panel/src/styles/`, `panel/src/lib/timing.ts`, and `panel/docs/` at the current LocalLM `master` with the table above, and update the table if they changed. Repeat after LocalLM PR #31 merges and after the panel accessibility phase lands.
+1. [ ] Re-pin the reference: replace `701356d` in Reference with the commit recorded in the start gate, and confirm the table matches it. If LocalLM `master` moves again during implementation, re-check only `panel/src/styles` and `panel/src/lib/timing.ts`.
 2. [ ] Add the panel token layer to `src/styles.css`: the `--sk-*` fills, glyphs, accent and status colors, focus, and button tokens as `light-dark()` values on `:root`, themed by `data-color-mode` and `color-scheme`. Re-point the existing course tokens (`--canvas`, `--paper`, `--elevated`, `--ink`, `--muted`, `--accent`, `--soft`, `--line`, `--control-line`, `--focus`, the status and surface pairs, and the button tokens) at the new values so scoped styles keep working.
 3. [ ] Align the default type scale (`--text-*`, `--leading-*`, `--tracking-*`, `--weight-*`) with the panel roles in the table, keeping the Apple and Material 3 platform overrides and the Persian Vazirmatn override (natural letter spacing, no negative tracking) intact.
 4. [ ] Adopt the panel radii, spacing, and elevation from the table: no card shadows; shadows only for flyouts, modals, the segmented thumb, and scrims.
