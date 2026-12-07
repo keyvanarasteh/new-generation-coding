@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { loadIconArtwork } from '../icon-artwork.mjs';
 
-const sources = new URL('../../src-tauri/icons/source/', import.meta.url);
+const iconRoot = new URL('../../src-tauri/icons/', import.meta.url);
+const sources = new URL('source/', iconRoot);
 const cli = fileURLToPath(new URL('../../node_modules/@tauri-apps/cli/tauri.js', import.meta.url));
 const { glyph, logoDark, monochrome, background, backgroundDark, faviconDark } = await loadIconArtwork();
 const manifest = {
@@ -28,11 +29,11 @@ await Promise.all([
   writeFile(new URL('icons.json', sources), JSON.stringify(manifest)),
 ]);
 
-const result = spawnSync(process.execPath, [cli, 'icon', fileURLToPath(new URL('icons.json', sources))], { stdio: 'inherit' });
+const result = spawnSync(process.execPath, [cli, 'icon', fileURLToPath(new URL('icons.json', sources)), '--output', fileURLToPath(iconRoot)], { stdio: 'inherit' });
 if (result.error) throw result.error;
 if (result.status !== 0) process.exit(result.status ?? 1);
 
-const android = fileURLToPath(new URL('../../src-tauri/icons/android/', import.meta.url));
+const android = fileURLToPath(new URL('android/', iconRoot));
 const adaptive26 = join(android, 'mipmap-anydpi-v26');
 const adaptive33 = join(android, 'mipmap-anydpi-v33');
 const adaptive = await readFile(join(adaptive26, 'ic_launcher.xml'), 'utf8');
@@ -62,8 +63,15 @@ for (const density of (await readdir(android)).filter((name) => /^mipmap-[a-z]+d
   }
 }
 
-const androidProject = new URL('../../src-tauri/gen/android/app/src/main/res/', import.meta.url);
-const generated = await stat(androidProject).catch((error) => {
-  if (error.code !== 'ENOENT') throw error;
-});
-if (generated?.isDirectory()) await cp(android, androidProject, { recursive: true });
+// Explicit output keeps the portable files in one location, even after either
+// mobile project is initialized. Copy the matching platform into native builds.
+for (const [platform, target] of [
+  ['android', '../../src-tauri/gen/android/app/src/main/res/'],
+  ['ios', '../../src-tauri/gen/apple/Assets.xcassets/AppIcon.appiconset/'],
+]) {
+  const project = new URL(target, import.meta.url);
+  const generated = await stat(project).catch((error) => {
+    if (error.code !== 'ENOENT') throw error;
+  });
+  if (generated?.isDirectory()) await cp(new URL(`${platform}/`, iconRoot), project, { recursive: true });
+}
