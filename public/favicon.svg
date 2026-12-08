@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 64 64">
-  <rect id="tile" width="64" height="64" rx="14" fill="#171c24"/>
-  <g fill="none" stroke="#f7f5ed" stroke-width="7.1" stroke-linecap="round">
-    <circle cx="31.77" cy="31.77" r="16"/>
-    <path d="m43.08 43.08 5.15 5.15"/>
+  <rect id="tile" width="64" height="64" rx="14" fill="#ffffff"/>
+  <g transform="scale(.444444444444)">
+    <path id="steps" d="M27 104H51V83H73V62H95" fill="none" stroke="#1d1d1f" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+    <rect id="milestone" x="94" y="35" width="22" height="22" fill="#0071e3"/>
   </g>
-  <rect x="26.42" y="26.42" width="10.7" height="10.7" rx="1.2" fill="#f3e4ac" transform="rotate(45 31.77 31.77)"/>
 </svg>

@@ -1,6 +1,7 @@
 ---
 import { locales, type Locale } from '../content';
 import { pwaCopy } from '../pwa/copy';
+import CourseMark from './CourseMark.astro';
 
 interface Props {
   locale: Locale;
@@ -11,7 +12,7 @@ const { locale, base } = Astro.props;
 const { copy } = locales[locale];
 ---
 <div class="course-splash" data-course-splash data-scope={base} hidden aria-hidden="true">
-  <img src={`${base}/favicon.svg`} alt="" width="72" height="72" />
+  <CourseMark size={72} />
   <strong>{copy.brand}</strong>
   <span>{pwaCopy[locale].loading}</span>
 </div>
@@ -57,7 +58,7 @@ const { copy } = locales[locale];
   .course-splash strong { font-size: var(--text-title-2); line-height: var(--leading-title-2); font-weight: var(--weight-strong); }
   .course-splash span { color: var(--muted); }
   @media (prefers-reduced-motion: no-preference) {
-    .course-splash img { animation: course-appear .22s ease-out both; }
+    .course-splash :global(.course-mark) { animation: course-appear .22s ease-out both; }
     @keyframes course-appear { from { opacity: .5; transform: translateY(.2rem); } }
   }
 </style>

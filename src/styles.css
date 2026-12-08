@@ -270,7 +270,7 @@ h2 + p, h3 + p { margin-block-start: .8rem; }
   border-radius: .6rem;
 }
 .brand:hover { background: var(--soft); }
-.brand img { flex: none; inline-size: 1.75rem; block-size: 1.75rem; }
+.brand .course-mark { flex: none; }
 .header-nav {
   display: flex;
   align-items: center;
