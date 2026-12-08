@@ -1,5 +1,41 @@
 # Align course UX with the LocalLM panel design system
 
+## MOST CRITICAL: core-ux-guidelines (blocking rules)
+
+> Added 2026-12-08 at the owner's request. These rules govern the **UX part** of this work. They do
+> **not** remove, disable or shrink any engine or backend feature already added and tested here: those
+> stay exactly as they are.
+
+**Here this means:** every course view this plan restyles, plus its copy, navigation, feedback and accessibility. Existing course behaviour stays, as Scope already says.
+
+**Source of truth:** LocalLM [`docs/core-ux-guidelines.md`](https://github.com/keyvanarasteh/localLM/blob/master/docs/core-ux-guidelines.md) (lands on LocalLM `master` with the
+Phase 6 PR, branch `docs/phase6-lat-sync`). Principle names, taglines and rule names come from Apple's
+[Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines), Design
+principles; the guidance and checks are LocalLM's own.
+
+| Principle | Rules (every rule is blocking) |
+|---|---|
+| Purpose: "Make something meaningful." | Create value · Keep focused · Find new ways to solve the problem |
+| Agency: "Let people do things their own way." | Stay out of the way · Give people the freedom to explore · Help people recover from mistakes |
+| Responsibility: "Act in people's best interest." | Be fully transparent about what your product does and why · Keep people's information safe |
+| Familiarity: "Build on what people know." | Use concepts that people know · Keep visuals and interactions consistent · Provide clear feedback |
+| Flexibility: "Adapt to diverse contexts and needs." | Design for everyone · Preserve a person's context · Consider a variety of input methods · Approach every platform with intention |
+| Simplicity: "Be clear and direct." | Include just what's necessary · Be concise · Establish hierarchy |
+| Craft: "Care about every detail." | Quality sets the tone · Experiment and iterate · Maintain your craft |
+| Delight: "Make it human." | Identify the emotion you want to inspire · Create defining moments · Don't mistake delight for decoration · Consider the whole |
+
+**How to apply (double check):**
+
+1. Every task or TODO item below that touches the UX part gets two checks, each with evidence
+   (file:line, command output, screenshot path or a real response):
+   - [ ] **UX check 1** (while implementing): the rules it touches and how it meets each.
+   - [ ] **UX check 2** (a separate review of the running result): the same rules, re-checked.
+
+   An item with no UX part says `UX: n/a, <reason>`.
+2. An item is done only when both checks have evidence. The PR description carries a **Core UX review**
+   table: rule | ok / n-a / exception | evidence.
+3. A broken rule blocks the item unless the PR states the reason and the owner accepts it.
+
 Status: plan-only draft. Implementation starts when every item in the start gate below is checked.
 
 Restyle the course's visual language — color tokens, surfaces, typography roles, radii, shadows, control styling, navigation chrome, and motion — so every view matches the LocalLM panel design system (an apple.com-derived `--sk-*` token language), while keeping all existing course behavior. Implementation replicates token values and styling patterns only; no external source is committed to this repository.
